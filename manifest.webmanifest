@@ -1,6 +1,6 @@
 {
-  "name": "Pizzarechner",
-  "short_name": "Pizza",
+  "name": "Pizzaiolo",
+  "short_name": "Pizzaiolo",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
