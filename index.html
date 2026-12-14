@@ -397,7 +397,7 @@ html.tabs .tabs-view{display:block}
 html.tabs .num{height:44px}
 .pane{display:none}
 .pane.on{display:block}
-.pane>*+*{margin-top:18px}
+.pane>*+*{margin-top:14px}
 .pane .sec-head{margin-bottom:12px}
 .pane .recipe{padding-top:16px;padding-bottom:14px}
 .pane .rx-title{font-size:24px}
@@ -405,8 +405,23 @@ html.tabs .num{height:44px}
 .pane [aria-labelledby="h-menge"] .sec-head{display:none}
 .pane .facts{grid-template-columns:repeat(3,auto);gap:4px 22px;margin:8px 0 8px}
 .pane .facts>div:nth-child(4){display:none}
-.pane .ing li{padding:2px 0}
-.pane .actions{flex-wrap:nowrap;margin-top:12px;padding-top:12px}
+.pane .ing li{padding:var(--ingpad,2px) 0}
+.rx-sum{display:none}
+.pane .rx-title{display:flex;align-items:baseline;gap:8px}
+.pane .rx-title .badge{margin-left:0;vertical-align:0}
+.pane .rx-sum{display:block;margin-left:auto;font-size:15px;font-weight:650;font-stretch:100%;letter-spacing:0;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pane .facts{display:none}
+.pane [aria-labelledby="h-teig"] .sec-head{display:none}
+.pane #stages.dense .ing .v{font-size:18px}
+.pane #stages.dense .ing li{padding:0}
+.pane #stages.dense .st-head{margin-bottom:2px}
+.pane #stages.dense .stage+.stage{margin-top:10px}
+.pane #stages.dense .ing li.add{margin-top:2px;padding-top:6px}
+.pane #yHint,.pane .pre-fields .hint{display:none}
+.pane .fgrid .opt{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:0;margin:0}
+.pane .fgrid .opt .lab{margin:0 0 7px}
+.pane .fgrid .opt .seg button{height:38px}
+.pane .actions{flex-wrap:nowrap;margin-top:10px;padding-top:10px}
 .pane .actions .btn.primary{flex:1 1 auto}
 .pane #print{flex:none;width:44px;padding:0}
 .pane #print span{display:none}
@@ -506,7 +521,7 @@ html.tabs:not([data-tab="teig"]) .dock{display:none}
           <div class="f" id="sugarWrap"><label class="lab" for="sugar">Zucker / Honig</label>
             <div class="num"><span class="in"><input id="sugar" type="number" min="0" max="10" step="0.5" inputmode="decimal"><span class="u">%</span></span></div></div>
         </div>
-        <div class="opt">
+        <div class="opt" id="yTypeRow">
           <span class="lab" id="yTypeLbl">Hefeart</span>
           <div class="seg" role="group" aria-labelledby="yTypeLbl">
             <button type="button" id="yFresh" aria-pressed="true">Frisch</button><button type="button" id="yDry" aria-pressed="false">Trocken</button>
@@ -718,7 +733,7 @@ html.tabs:not([data-tab="teig"]) .dock{display:none}
     if(state.preset!=="ny") state.sugar=0;
     $("sugarWrap").hidden = state.preset!=="ny";
     $("doughRow").classList.toggle("c4", state.preset==="ny");
-    $("resTitle").innerHTML = p.name + (isModified()?" <span class='badge'>angepasst</span>":"");
+    $("resTitle").innerHTML = p.name + (isModified()?" <span class='badge'>angepasst</span>":"") + "<span class='rx-sum'>"+g(r.dough).replace(" ",NB)+"</span>";
 
     $("summary").innerHTML =
       fact("Teiglinge", r.n+NB+"×"+NB+g(r.perBall)) +
@@ -1276,12 +1291,12 @@ html.tabs:not([data-tab="teig"]) .dock{display:none}
   var root=document.documentElement, printing=false;
   var DESK_MQ=window.matchMedia("(min-width:1500px) and (min-height:860px)"), TABS_MQ=window.matchMedia("(max-width:879px)"), layMode="flow", curTab="rezept", prevTab="rezept";
   var LN={};
-  [["presets","#presets"],["menge","[aria-labelledby='h-menge']"],["teig","[aria-labelledby='h-teig']"],["inputs",".inputs"],["zones",".zones"],["results",".results"],["bandHead",".band-head"],["profile",".profile"],["sug","#ySuggest"],["q10","#q10hint"],["planSheet",".plan-sheet"],["tips",".tips-box"],["store",".store"]].forEach(function(x){
+  [["presets","#presets"],["ytype","#yTypeRow"],["menge","[aria-labelledby='h-menge']"],["teig","[aria-labelledby='h-teig']"],["inputs",".inputs"],["zones",".zones"],["results",".results"],["bandHead",".band-head"],["profile",".profile"],["sug","#ySuggest"],["q10","#q10hint"],["planSheet",".plan-sheet"],["tips",".tips-box"],["store",".store"]].forEach(function(x){
     var n=document.querySelector(x[1]), ph=document.createComment(""); n.parentNode.insertBefore(ph,n); LN[x[0]]={n:n,ph:ph};
   });
   var LAYOUTS={flow:[],
     desk:[["inputs","colA"],["zones","colA"],["results","colB"],["bandHead","colB"],["sug","colB"],["profile","colB"],["q10","colB"],["planSheet","colC"],["tips","planSheet"],["store","colC"]],
-    tabs:[["presets","pane-rezept"],["menge","pane-rezept"],["results","pane-rezept"],["teig","pane-teig"],["sug","pane-gaer"],["profile","pane-gaer"],["zones","pane-gaer"],["q10","pane-gaer"],["planSheet","pane-plan"],["store","pane-mehr"],["tips","pane-mehr"]]};
+    tabs:[["ytype","doughRow"],["presets","pane-rezept"],["menge","pane-rezept"],["results","pane-rezept"],["teig","pane-teig"],["sug","pane-gaer"],["profile","pane-gaer"],["zones","pane-gaer"],["q10","pane-gaer"],["planSheet","pane-plan"],["store","pane-mehr"],["tips","pane-mehr"]]};
   function applyLayout(){
     var m=printing?"flow":TABS_MQ.matches?"tabs":DESK_MQ.matches?"desk":"flow"; if(m===layMode) return; layMode=m;
     Object.keys(LN).forEach(function(k){ var o=LN[k]; o.ph.parentNode.insertBefore(o.n,o.ph.nextSibling); });
@@ -1299,11 +1314,17 @@ html.tabs:not([data-tab="teig"]) .dock{display:none}
     fitChart();
   }
   function fitChart(){
-    var ch=$("chart");
-    if(layMode!=="tabs"||curTab!=="gaer"){ ch.style.height=""; return; }
-    ch.style.height="";
-    var h=ch.clientHeight-(document.documentElement.scrollHeight-window.innerHeight);
-    ch.style.height=Math.max(110,Math.min(240,Math.floor(h)))+"px";
+    var ch=$("chart"), st=$("stages"), w=document.querySelector(".wrap");
+    ch.style.height=""; st.style.removeProperty("--ingpad"); st.classList.remove("dense"); w.style.paddingBottom="";
+    if(layMode!=="tabs") return;
+    if(curTab==="teig"){ var d=$("dock"); if(d.offsetHeight) w.style.paddingBottom=(window.innerHeight-d.offsetTop+12)+"px"; return; }
+    var free=window.innerHeight-w.offsetHeight;
+    if(curTab==="gaer") ch.style.height=Math.max(110,Math.min(240,Math.floor(ch.clientHeight+free)))+"px";
+    else if(curTab==="rezept"){
+      var n=st.querySelectorAll(".ing li").length;
+      if(free<0){ st.classList.add("dense"); free=window.innerHeight-w.offsetHeight; }
+      if(free>0 && n && !st.classList.contains("dense")) st.style.setProperty("--ingpad",Math.min(12,2+Math.floor(free/(2*n)))+"px");
+    }
   }
   $("tabbar").innerHTML=[["rezept","Rezept","<path d='M8.5 7h10.5M8.5 12h10.5M8.5 17h10.5M4.6 7h.01M4.6 12h.01M4.6 17h.01'/>"],
     ["teig","Teig","<path d='M4.5 7.5h7M16.5 7.5h3M4.5 16.5h3M12.5 16.5h7'/><circle cx='14' cy='7.5' r='2.4'/><circle cx='10' cy='16.5' r='2.4'/>"],
