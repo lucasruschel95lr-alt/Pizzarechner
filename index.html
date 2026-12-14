@@ -1323,7 +1323,7 @@ html.tabs:not([data-tab="teig"]) .dock{display:none}
     else if(curTab==="rezept"){
       var n=st.querySelectorAll(".ing li").length;
       if(free<0){ st.classList.add("dense"); free=window.innerHeight-w.offsetHeight; }
-      if(free>0 && n && !st.classList.contains("dense")) st.style.setProperty("--ingpad",Math.min(12,2+Math.floor(free/(2*n)))+"px");
+      if(free>0 && n && !st.classList.contains("dense")) st.style.setProperty("--ingpad",Math.min(6,2+Math.floor(free/(2*n)))+"px");
     }
   }
   $("tabbar").innerHTML=[["rezept","Rezept","<path d='M8.5 7h10.5M8.5 12h10.5M8.5 17h10.5M4.6 7h.01M4.6 12h.01M4.6 17h.01'/>"],
