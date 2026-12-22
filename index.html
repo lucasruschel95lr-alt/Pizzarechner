@@ -631,7 +631,7 @@ html[data-linie="grau"] .top::after{height:1px;border-radius:0;background:var(--
 .theme-row+.theme-row{margin-top:20px}
 
 .ghead,.gset,#ballC{display:none}
-html.gnew #pane-gaer.on{display:flex;flex-direction:column;gap:12px}
+html.gnew #pane-gaer.on{display:flex;flex-direction:column;gap:var(--gg,12px)}
 html.gnew #pane-gaer>*{margin:0;flex:none}
 html.gnew .profile{order:1;padding:16px 8px 4px 4px}
 html.gnew .gset{order:2;display:grid;gap:8px}
@@ -645,7 +645,7 @@ html.gnew .ghead{display:flex;justify-content:space-between;gap:16px;padding:0 8
 .ghead b{display:block;font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ghead b.late{color:var(--warn)}
 .ghead div+div{text-align:right}
-html.gnew #ballC{display:block;position:absolute;pointer-events:none;top:calc(12px + (100% - 42px)/3 + 4px);width:auto;height:min(96px,calc((100% - 42px)/3 - 2px))}
+html.gnew #ballC{display:block;position:absolute;pointer-events:none;top:calc(var(--gy) + 4px);width:auto;height:min(96px,calc(var(--gs) - 2px))}
 #ballC canvas,#ballC svg{display:block;width:auto;height:100%;aspect-ratio:110/86;overflow:visible}
 .gr{display:none}
 .gr>b{font-size:15px;font-weight:600}
@@ -1284,7 +1284,7 @@ html[data-linie="grau"][data-theme="dark"]:root{--cold:#68acf0;--cold-ink:#8fc2f
     function X(t){ return pl+(t-t0)/span*w; }
     var Tmx=0; CH.segs.forEach(function(q){ if(q.T>Tmx) Tmx=q.T; });
     var Tmax=Math.max(30,Math.ceil((Tmx+1)/10)*10), n=Tmax/10;
-    function Y(T){ return pt+h-Math.max(0,T)/Tmax*h; }
+    function Y(T){ return pt+h-Math.max(0,T)/top*h; }
     var pts=[], m=0;
     CH.segs.forEach(function(q){
       if(q.ph==="pre") return;
@@ -1293,12 +1293,13 @@ html[data-linie="grau"][data-theme="dark"]:root{--cold:#68acf0;--cold-ink:#8fc2f
       pts.push([q.b,m]);
     });
     var ms=0.5; while(n*ms<m*1.05) ms*=2;
-    var Mmax=n*ms;
-    function YM(v){ return pt+h-v/Mmax*h; }
+    var top=Math.min(Tmax,Math.max(20,Tmx,m/ms*10)+2.5);
+    function YM(v){ return Y(v/ms*10); }
+    box.style.setProperty("--gy",f1(Y(20))+"px"); box.style.setProperty("--gs",f1(Y(10)-Y(20))+"px");
     var o=[], y0=f1(Y(0)), i;
     o.push("<svg width='"+W+"' height='"+H+"' viewBox='0 0 "+W+" "+H+"' aria-hidden='true'>");
     o.push("<defs><pattern id='hatch' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect class='hatch' width='2.4' height='6'/></pattern></defs>");
-    for(i=0;i<=n;i++){
+    for(i=0;i*10<=top;i++){
       var gy=f1(Y(i*10)), mv=i*ms;
       o.push("<line class='gl"+(i?"":" gl0")+"' x1='"+pl+"' x2='"+(pl+w)+"' y1='"+gy+"' y2='"+gy+"'/>");
       o.push("<text class='ax' x='"+(pl-8)+"' y='"+(gy+4)+"' text-anchor='end'>"+(i*10)+NB+"°C</text>");
@@ -1750,11 +1751,11 @@ html[data-linie="grau"][data-theme="dark"]:root{--cold:#68acf0;--cold-ink:#8fc2f
   }
   function fitChart(){
     var ch=$("chart"), st=$("stages"), w=document.querySelector(".wrap");
-    ch.style.height=""; st.style.removeProperty("--ingpad"); st.classList.remove("dense"); w.style.paddingBottom="";
+    ch.style.height=""; $("pane-gaer").style.removeProperty("--gg"); st.style.removeProperty("--ingpad"); st.classList.remove("dense"); w.style.paddingBottom="";
     if(layMode!=="tabs") return;
     if(curTab==="teig"){ var d=$("dock"); if(d.offsetHeight) w.style.paddingBottom=(window.innerHeight-d.offsetTop+12)+"px"; return; }
     var free=window.innerHeight-w.offsetHeight;
-    if(curTab==="gaer"){ ch.style.height=Math.max(110,Math.min(gNew()?340:240,Math.floor(ch.clientHeight+free)))+"px"; if(CH&&CH.g&&CH.g.H!==ch.clientHeight) drawChart(); }
+    if(curTab==="gaer"){ ch.style.height=Math.max(110,Math.min(gNew()?280:240,Math.floor(ch.clientHeight+free)))+"px"; free=window.innerHeight-w.offsetHeight; if(free>0) $("pane-gaer").style.setProperty("--gg",Math.min(20,12+Math.floor(free/3))+"px"); if(CH&&CH.g&&CH.g.H!==ch.clientHeight) drawChart(); }
     else if(curTab==="rezept"){
       var n=st.querySelectorAll(".ing li").length;
       if(free<0){ st.classList.add("dense"); free=window.innerHeight-w.offsetHeight; }
