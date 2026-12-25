@@ -508,10 +508,6 @@ html.tabs #ballC{display:block;position:absolute;pointer-events:none;top:calc(va
 .gr .days{order:-1;gap:2px}
 .wake .sun{opacity:0;transition:opacity .16s}
 .wake[aria-pressed="true"] .sun{opacity:1}
-html.tabs .wake:not([hidden]){margin-left:auto;flex:none;width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;border-radius:10px}
-html.tabs .wake>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-html.tabs .wake svg{width:24px;height:24px}
-html.tabs .wake[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--paper)}
 .wtip{position:fixed;z-index:40;right:16px;top:72px;padding:8px 12px;border-radius:8px;background:var(--ink);color:var(--paper);font-size:14px;opacity:0;visibility:hidden;transition:opacity .16s,visibility .16s;pointer-events:none}
 .wtip.on{opacity:1;visibility:visible}
 @media print{.wtip{display:none}}
@@ -650,7 +646,6 @@ html.quer .top::after{bottom:9px}
 html.quer .brand{font-size:22px}
 html.quer .bsub{display:none}
 html.quer .logo{width:28px;height:28px}
-html.quer .wake:not([hidden]){width:36px;height:36px}
 html.quer .wtip{top:52px;right:max(16px,env(safe-area-inset-right))}
 html.quer .tabbar{top:0;right:auto;width:calc(68px + env(safe-area-inset-left));flex-direction:column;justify-content:center;padding:max(4px,env(safe-area-inset-top)) 4px max(4px,env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left));border-top:0;border-right:1px solid var(--line)}
 html.quer .tabbar button{flex:0 1 68px;justify-content:center;padding:2px}
@@ -757,12 +752,37 @@ html.quer .erdlg li{padding:4px 0}
 html.quer .erdlg #erTx{padding:6px 0 10px}
 @media print{.erin,.steps .tt svg{display:none!important}}
 html.desk .dock{display:none!important}
-.tbh{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.tbh .btn{margin-block:-8px}
+.kopf{margin-left:auto}
+#zahn,.tabbar [data-tab="tage"],#h-ein{display:none}
+html.desk .top .btn{height:40px}
+html.tabs .kopf{order:2;flex:none;width:44px;height:44px;padding:0}
+html.tabs .wake,#setWach{display:none}
+html.tabs #setWach:not([hidden]){display:grid}
+html.tabs .kopf span{display:none}
+html.tabs .kopf svg{width:23px;height:23px}
+html.tabs .kopf[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+html.quer .kopf{width:36px;height:36px}
+html.tabs #zahn{border-color:transparent;background:none;color:var(--muted);margin-right:-10px}
+html.tabs #zahn[aria-pressed="true"]{color:var(--accent-tx)}
+html.tabs #tbOffen{display:none}
+html.tabs #zahn{display:inline-flex}
+html.tabs .tabbar [data-tab="mehr"]{display:none}
+html.tabs .tabbar [data-tab="tage"]{display:flex}
+html.tabs #h-ein{display:block;margin-bottom:16px}
+html.tabs .store .reset-row{margin-top:0!important}
+html.tabs .store{display:flex;flex-direction:column}
+html.tabs .store .sets{order:1;margin:0 0 16px;gap:12px!important}
+html.tabs .store .reset-row{order:2}
+html.quer #pane-mehr .store{display:flex;max-width:520px}
+html.quer .tbk1{margin-bottom:12px!important}
+#tbRez .save-row{margin-top:0!important}
+#tbRez .h2{display:none}
+.tbk1{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tbk1 .seg{flex:1}
+.tbk1 .btn{height:44px}
+#tbIn .tble{padding-top:56px}
 .tbrow{padding:0 0 18px}
 .tbrow .btn{width:100%}
-html.tabs .tbh .btn{height:44px;margin-block:-4px}
-html.quer .tbh .btn{height:38px;margin-block:-3px}
 .tbd{width:min(500px,calc(100vw - 32px));max-width:none;max-height:min(860px,calc(100dvh - 48px));padding:0;overflow:hidden}
 .tbd[open]{display:flex;flex-direction:column}
 #tbL{width:min(940px,calc(100vw - 48px));height:min(760px,calc(100dvh - 64px));background:var(--bg)}
@@ -792,10 +812,38 @@ html.quer .tbh .btn{height:38px;margin-block:-3px}
 .stern{display:inline-flex;gap:1px;color:var(--line-2)}
 .stern svg{width:17px;height:17px}
 .stern .an{color:var(--warm)}
-.tbw{display:flex;flex-wrap:wrap;gap:8px}
-.tbw button,.tbw span{height:40px;padding:0 13px;border:1px solid var(--line-2);border-radius:99px;background:var(--well);color:var(--ink-2);font-size:14.5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.tbw span{height:auto;padding:4px 11px;cursor:auto}
-.tbw button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tbp .bild{height:176px}
+.tbst{display:grid;justify-items:center}
+.tbst output{min-height:21px;font-size:15px;font-weight:600;line-height:21px;color:var(--ink-2)}
+.tbw{display:grid}
+.sk{display:grid;grid-template-columns:46px minmax(0,1fr) 94px;align-items:center;gap:0 12px;font-size:14px}
+.sk>b{font-weight:600}
+.sk output{font-size:15.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.sk output.gut{color:var(--ok)}
+.sk.ruht output{font-weight:450;color:var(--muted)}
+.bahn{position:relative;display:flex;height:30px;touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bahn::before{content:"";position:absolute;left:10%;right:10%;top:14px;height:2px;border-radius:1px;background:var(--line-2)}
+.bahn button,.bahn i{position:relative;flex:1 1 0;min-width:0;padding:0;border:0;background:none;display:grid;place-items:center;cursor:inherit}
+.bahn button::after{content:"";position:absolute;inset:-2px 0 -18px}
+.bahn button::before,.bahn i::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--track);transition:width .12s,height .12s,background-color .12s}
+.bahn>:nth-child(3)::before{width:14px;height:14px;background:var(--bg);border:2px solid var(--ok)}
+.bahn>.da::before{width:22px!important;height:22px!important;background:var(--warm)!important;border:0!important;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.bahn>.da.gut::before{background:var(--ok)!important}
+.ruht .bahn>:nth-child(3)::before{width:22px;height:22px;background:color-mix(in srgb,var(--ok) 22%,var(--bg))}
+.enden{grid-column:2;display:flex;justify-content:space-between;font-size:13px;line-height:16px;color:var(--muted);pointer-events:none;white-space:nowrap}
+.frage{font-size:15px;font-weight:600;line-height:20px}
+#tbW{gap:7px}
+.tbi .tbw{gap:6px}
+.tbi .bahn{height:22px;cursor:auto}
+.tbi .bahn::before{top:10px}
+.tbi .bahn i::before{width:5px;height:5px}
+.tbi .bahn>:nth-child(3)::before{width:11px;height:11px}
+.tbi .bahn>.da::before{width:16px!important;height:16px!important;box-shadow:none}
+.tbi .sk output{font-size:14px}
+html.tabs:not(.quer) .tbp .bild{height:142px}
+html.tabs:not(.quer) .tbp .wahl{height:92px}
+html.tabs #tbEd .tbb{gap:10px}
+html.tabs #tbN{min-height:62px}
 textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 13px;line-height:1.4;resize:none}
 #tbL .tbb{padding:16px}
 .tbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
@@ -838,8 +886,8 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   #tbEd .tbb,#tbV .tbb.mit{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 20px}
   #tbEd .tbr,#tbEd .tbp{grid-column:1}
   #tbEd .tbp{grid-row:2/5}
-  #tbEd .tbs,#tbEd .tbw,#tbEd textarea,#tbEd .warn{grid-column:2}
-  #tbEd .tbs{grid-row:1}
+  #tbEd .tbst,#tbEd .tbw,#tbEd textarea,#tbEd .warn{grid-column:2}
+  #tbEd .tbst{grid-row:1}
   #tbEd .tbw{grid-row:2}
   #tbEd textarea{grid-row:3}
 }
@@ -855,9 +903,10 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       <div class="brandtx"><h1 class="brand" aria-label="Pizzaiolo">P<span class="i">i</span>zza<span class="i g">i</span>olo</h1><p class="bsub">Impasto · Lievitazione · Forno</p></div>
     </div>
     <div class="styles" id="presets" role="group" aria-label="Pizzastil"></div>
+    <button class="btn kopf" id="tbOffen" type="button" aria-label="Backtagebuch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.8C10.3 5.4 7.6 4.8 4 5v13.3c3.6-.2 6.3.4 8 1.7 1.7-1.3 4.4-1.9 8-1.7V5c-3.6-.2-6.3.4-8 1.8zM12 6.8V20"/></svg><span>Backtagebuch</span></button><button class="btn kopf" id="zahn" type="button" aria-label="Einstellungen" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M10.3 3.5h3.4l.5 2.4 1.7 1 2.3-.8 1.7 2.9-1.8 1.6v2l1.8 1.6-1.7 2.9-2.3-.8-1.7 1-.5 2.4h-3.4l-.5-2.4-1.7-1-2.3.8-1.7-2.9 1.8-1.6v-2L4.1 9l1.7-2.9 2.3.8 1.7-1z"/></svg></button>
   </header>
   <div class="deskgrid" id="deskgrid"><div class="col" id="colA"></div><div class="col" id="colB"></div><div class="col" id="colC"></div></div>
-  <div class="tabs-view"><div class="pane" id="pane-rezept"></div><div class="pane" id="pane-teig"></div><div class="pane" id="pane-gaer"></div><div class="pane" id="pane-plan"></div><div class="pane" id="pane-mehr"></div></div>
+  <div class="tabs-view"><div class="pane" id="pane-rezept"></div><div class="pane" id="pane-teig"></div><div class="pane" id="pane-gaer"></div><div class="pane" id="pane-plan"></div><div class="pane" id="pane-tage"><div class="tbk1"><div class="seg" id="tbSeg" role="group" aria-label="Tagebuch"><button type="button" data-s="back">Gebacken</button><button type="button" data-s="rez">Rezepte</button></div><button class="btn" id="tbPlus2" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Eintrag</button></div><div id="tbIn"></div><div id="tbRez"></div></div><div class="pane" id="pane-mehr"></div></div>
 
   <div class="main">
     <div class="inputs">
@@ -974,12 +1023,12 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   </section>
 
   <section class="store" id="sec-store" aria-labelledby="h-store">
-    <div class="tbh"><h2 class="h2" id="h-store">Gespeichert</h2><button class="btn sm" id="tbOffen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.8C10.3 5.4 7.6 4.8 4 5v13.3c3.6-.2 6.3.4 8 1.7 1.7-1.3 4.4-1.9 8-1.7V5c-3.6-.2-6.3.4-8 1.8zM12 6.8V20"/></svg>Backtagebuch</button></div>
+    <div id="stRez"><h2 class="h2" id="h-store">Gespeichert</h2>
     <div class="save-row">
       <input id="saveName" class="txt" type="text" maxlength="40" placeholder="Name (optional)" aria-label="Name für die aktuellen Einstellungen">
       <button class="btn primary" id="saveBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><span>Speichern</span></button>
     </div>
-    <ul class="saves" id="saves"></ul>
+    <ul class="saves" id="saves"></ul></div><h2 class="h2" id="h-ein">Einstellungen</h2>
     <div class="reset-row">
       <button class="btn" id="reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Auf Standard zurücksetzen</button>
     </div>
@@ -989,16 +1038,17 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       <div class="set"><span class="lab" id="ofenLbl">Mein Ofen</span><div class="seg" id="ofenSeg" role="group" aria-labelledby="ofenLbl"><button type="button" data-o="beide">Beide</button><button type="button" data-o="pizza">Pizzaofen</button><button type="button" data-o="haus">Haushaltsofen</button></div></div>
       <div class="set"><span class="lab" id="lineLbl">Farben</span><div class="seg" id="lineSeg" role="group" aria-labelledby="lineLbl"><button type="button" data-l="flagge">Nach Pizzastil</button><button type="button" data-l="grau">Neutral</button></div></div>
       <div class="set"><span class="lab" id="themeLbl">Darstellung</span><div class="seg" id="themeSeg" role="group" aria-labelledby="themeLbl"><button type="button" data-m="auto">Automatisch</button><button type="button" data-m="light">Hell</button><button type="button" data-m="dark">Dunkel</button></div></div>
+      <div class="set" id="setWach" hidden><span class="lab" id="wachLbl">Bildschirm</span><div class="seg" id="wachSeg" role="group" aria-labelledby="wachLbl"><button type="button" data-w="aus">Normal</button><button type="button" data-w="an">Bleibt an</button></div></div>
       <div class="set"><span class="lab" id="datLbl">Daten</span><div class="dat" role="group" aria-labelledby="datLbl"><button class="btn" id="sichern" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/></svg><span>Sichern</span></button><button class="btn" id="laden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9M5 19.5h14"/></svg><span>Laden</span></button><input id="datei" type="file" accept=".json,application/json" hidden></div></div>
     </div>
   </section>
 
 </main>
 <div class="wtip" id="wtip" role="status"></div>
-<nav class="tabbar" id="tabbar" aria-label="Bereiche"><button type="button" data-tab="rezept" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7h10.5M8.5 12h10.5M8.5 17h10.5M4.6 7h.01M4.6 12h.01M4.6 17h.01"/></svg><span>Rezept</span></button><button type="button" data-tab="teig" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7.5h7M16.5 7.5h3M4.5 16.5h3M12.5 16.5h7"/><circle cx="14" cy="7.5" r="2.4"/><circle cx="10" cy="16.5" r="2.4"/></svg><span>Teig</span></button><button type="button" data-tab="gaer" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5v15h15"/><path d="M7.5 15.5l3.5-4 3 2 4.5-6.5"/></svg><span>Gärung</span></button><button type="button" data-tab="plan" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Anleitung</span></button><button type="button" data-tab="mehr" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Mehr</span></button></nav>
+<nav class="tabbar" id="tabbar" aria-label="Bereiche"><button type="button" data-tab="rezept" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7h10.5M8.5 12h10.5M8.5 17h10.5M4.6 7h.01M4.6 12h.01M4.6 17h.01"/></svg><span>Rezept</span></button><button type="button" data-tab="teig" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7.5h7M16.5 7.5h3M4.5 16.5h3M12.5 16.5h7"/><circle cx="14" cy="7.5" r="2.4"/><circle cx="10" cy="16.5" r="2.4"/></svg><span>Teig</span></button><button type="button" data-tab="gaer" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5v15h15"/><path d="M7.5 15.5l3.5-4 3 2 4.5-6.5"/></svg><span>Gärung</span></button><button type="button" data-tab="plan" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Anleitung</span></button><button type="button" data-tab="tage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.8C10.3 5.4 7.6 4.8 4 5v13.3c3.6-.2 6.3.4 8 1.7 1.7-1.3 4.4-1.9 8-1.7V5c-3.6-.2-6.3.4-8 1.8zM12 6.8V20"/></svg><span>Tagebuch</span></button><button type="button" data-tab="mehr" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Mehr</span></button></nav>
 <dialog class="dlg" id="dlg"><p id="dlgText"></p><div class="dlg-btns"><button class="btn" id="dlgNo" type="button">Abbrechen</button><button class="btn primary" id="dlgOk" type="button">OK</button></div></dialog>
 <dialog class="dlg erdlg" id="erDlg" aria-labelledby="erH"><h2 class="h2" id="erH"></h2><ul id="erList"></ul><p id="erTx"></p><div class="dlg-btns"><button class="btn" id="erNo" type="button"></button><button class="btn primary" id="erOk" type="button"></button></div></dialog>
-<dialog class="dlg tbd" id="tbEd" aria-labelledby="tbEh"><div class="tbo"><h2 class="h2" id="tbEh"></h2><input class="dt" id="tbZ" type="date" aria-label="Tag"></div><div class="tbb"><p class="tbr" id="tbR"></p><div class="tbp" id="tbP"></div><input id="tbKam" type="file" accept="image/*" capture="environment" hidden><input id="tbGal" type="file" accept="image/*" hidden><div class="tbs" id="tbS" role="group" aria-label="Sterne"></div><div class="tbw" id="tbW" role="group" aria-label="Stichworte"></div><textarea class="txt" id="tbN" rows="2" maxlength="300" placeholder="Notiz, z. B. Mehl oder Belag" aria-label="Notiz"></textarea><p class="warn" id="tbF" role="alert" hidden></p></div><div class="dlg-btns"><button class="btn" id="tbNo" type="button">Abbrechen</button><button class="btn primary" id="tbOk" type="button">Speichern</button></div></dialog>
+<dialog class="dlg tbd" id="tbEd" aria-labelledby="tbEh"><div class="tbo"><h2 class="h2" id="tbEh"></h2><input class="dt" id="tbZ" type="date" aria-label="Tag"></div><div class="tbb"><p class="tbr" id="tbR"></p><div class="tbp" id="tbP"></div><input id="tbKam" type="file" accept="image/*" capture="environment" hidden><input id="tbGal" type="file" accept="image/*" hidden><div class="tbst"><div class="tbs" id="tbS" role="group" aria-label="Sterne"></div><output id="tbSt"></output></div><div class="tbw" id="tbW" role="group" aria-label="Bewertung"></div><textarea class="txt" id="tbN" rows="2" maxlength="300" placeholder="Notiz, z. B. Mehl oder Belag" aria-label="Notiz"></textarea><p class="warn" id="tbF" role="alert" hidden></p></div><div class="dlg-btns"><button class="btn" id="tbNo" type="button">Abbrechen</button><button class="btn primary" id="tbOk" type="button">Speichern</button></div></dialog>
 <dialog class="dlg tbd" id="tbV" aria-labelledby="tbVh"><div class="tbo"><h2 class="h2" id="tbVh"></h2><button class="btn zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tbb" id="tbVb"></div><div class="dlg-btns"><button class="btn quiet del" id="tbDel" type="button" aria-label="Löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button><button class="btn" id="tbBe" type="button">Bearbeiten</button><button class="btn primary" id="tbNoch" type="button">Nochmal backen</button></div></dialog>
 <dialog class="dlg tbd" id="tbL" aria-labelledby="tbLh"><div class="tbo"><h2 class="h2" id="tbLh">Backtagebuch</h2><button class="btn" id="tbPlus" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Eintrag</button><button class="btn zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tbb" id="tbLb"></div></dialog>
 <button class="dock off" id="dock" type="button"></button>
@@ -2262,7 +2312,17 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     if(!APP.remind) datei("Pizzaiolo-Plan.ics","text/calendar",ics(kommt(PLAN))).catch(function(){});
     else if(!erin||erNeu()) erSetz(kommt(PLAN));
   });
-  var TBW=["Perfekt","Schön luftig","Boden zu blass","Boden zu dunkel","Teig zu klebrig","Teig gerissen","Zu zäh","Zu trocken"];
+  var tbSicht="back", zurueck=["rezept",0];
+  var TBW=[["boden","Boden","blass","hell","goldbraun","dunkel","verbrannt"],["teig","Teig","klebrig","weich","geschmeidig","fest","trocken"],["biss","Biss","labbrig","weich","knusprig","hart","steinhart"],["krume","Krume","kompakt","dicht","luftig","grob","löchrig"]];
+  var TBST=["","Daneben","Geht so","Gut","Sehr gut","Perfekt"];
+  function skWort(x,v,p){ return v===2&&x[0]==="biss"&&p==="neapel"?"zart":x[v+2]; }
+  function skTx(s){ return TBW.filter(function(x){ return s[x[0]]!==undefined&&s[x[0]]!==2; }).map(function(x){ return x[1]+" "+skWort(x,s[x[0]]); }); }
+  function skHtml(s,p){ return TBW.filter(function(x){ return s[x[0]]!==undefined; }).map(function(x){
+    var v=s[x[0]], g=v===2?" gut":"";
+    return "<div class='sk' role='img' aria-label='"+x[1]+" "+skWort(x,v,p)+"'><b>"+x[1]+"</b><span class='bahn'>"+[0,1,2,3,4].map(function(i){ return "<i"+(i===v?" class='da"+g+"'":"")+"></i>"; }).join("")+"</span><output class='"+g+"'>"+skWort(x,v,p)+"</output></div>";
+  }).join(""); }
+  function skRein(s){ var o={}; TBW.forEach(function(x){ var v=s&&s[x[0]]; if([0,1,2,3,4].indexOf(v)>=0) o[x[0]]=v; }); return o; }
+  function tbDrin(){ return tabs(); }
   var STERN="<svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 3 1.1-6.1-4.5-4.3 6.1-.8z'/></svg>";
   var tbDb=null, tbA=[], tbU={}, tbE=null, tbVi=null, tbVor="";
   function tbAuf(){
@@ -2288,21 +2348,22 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   function sterne(n){ var h="", i; if(n) for(i=1;i<=5;i++) h+=i<=n?STERN.replace("<svg","<svg class='an'"):STERN; return "<span class='stern'"+(n?" role='img' aria-label='"+n+" von 5 Sternen'":"")+">"+h+"</span>"; }
   function tbLogo(p){ return "<svg viewBox='0 0 64 64' aria-hidden='true'>"+LOGO[p]+"</svg>"; }
   function tbListe(){
-    $("tbLb").innerHTML=tbA.length ? "<div class='tbl'>"+tbA.map(function(e){
-      var tx=e.worte.concat(e.notiz?[e.notiz]:[]).join(", ");
+    $(tbDrin()?"tbIn":"tbLb").innerHTML=tbA.length ? "<div class='tbl'>"+tbA.map(function(e){
+      var tx=(e.notiz?[e.notiz]:[]).concat(skTx(e.skala)).join(", ");
       return "<button class='tbk' type='button' data-i='"+esc(e.id)+"'><span class='tbf'>"+(e.foto?"<img src='"+tbBild(e)+"' alt='' loading='lazy' decoding='async'>":tbLogo(e.rezept.preset))+"</span><span class='tbt'><b>"+PRESETS[e.rezept.preset].name+"</b><small>"+tbTag(e.zeit)+"</small>"+sterne(e.sterne)+(tx?"<span class='tbx'>"+esc(tx)+"</span>":"")+"</span></button>";
     }).join("")+"</div>" : "<div class='tble'><svg class='g' viewBox='0 0 64 64' aria-hidden='true'>"+LOGO[state.preset]+"</svg><p>Noch keine Pizza eingetragen.<br>Den Knopf „Ins Tagebuch“ findest du auch am Ende der Anleitung.</p></div>";
   }
   function tbZeig(){
-    var d=$("tbL"); if(!d.open) d.showModal();
-    return tbHolen().then(tbListe,function(){ $("tbLb").innerHTML="<p class='warn'>Dieser Browser lässt das Speichern gerade nicht zu, zum Beispiel im privaten Fenster.</p>"; });
+    var d=$("tbL");
+    if(tbDrin()){ tbSegUI(); if(curTab!=="tage") go("tage"); } else if(!d.open) d.showModal();
+    return tbHolen().then(tbListe,function(){ $(tbDrin()?"tbIn":"tbLb").innerHTML="<p class='warn'>Dieser Browser lässt das Speichern gerade nicht zu, zum Beispiel im privaten Fenster.</p>"; });
   }
   function tbAnsicht(id){
     var e=tbFind(id), s=e&&e.rezept; if(!e) return;
     tbVi=id; $("tbVh").textContent=tbTag(e.zeit,1);
     $("tbVb").className="tbb"+(e.foto?" mit":"");
     $("tbVb").innerHTML=(e.foto?"<img class='tbg' src='"+tbBild(e)+"' alt='Foto der Pizza'>":"")+"<div class='tbi'><div class='tbz'><b>"+PRESETS[s.preset].name+"</b>"+sterne(e.sterne)+"</div>"+
-      (e.worte.length?"<div class='tbw'>"+e.worte.map(function(w){ return "<span>"+esc(w)+"</span>"; }).join("")+"</div>":"")+(e.notiz?"<p class='notiz'>"+esc(e.notiz)+"</p>":"")+
+      (e.notiz?"<p class='notiz'>"+esc(e.notiz)+"</p>":"")+"<div class='tbw'>"+skHtml(e.skala,s.preset)+"</div>"+
       "<dl>"+[["Menge",s.count+" × "+n1(s.weight)+" g"],["Wasser",n1(s.hydration)+" %"],[s.yeastType==="dry"?"Trockenhefe":"Frischhefe",nf(r3(s.yeast*(s.yeastType==="dry"?.4:1)),3).replace(/0$/,"")+" %"],["Kühlschrank",s.fridgeH>0?n1(s.fridgeH)+" h":"ohne"],["Raum",s.roomH>0?n1(s.roomH)+" h":"ohne"],["Vorteig",s.preType==="none"?"ohne":s.preType==="biga"?"Biga":"Poolish"]].map(function(x){ return fact(x[0],nb(x[1])); }).join("")+"</dl></div>";
     if(!$("tbV").open) $("tbV").showModal();
     $("tbVb").scrollTop=0;
@@ -2314,8 +2375,20 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     $("tbP").innerHTML=tbVor ? "<div class='bild'><img src='"+tbVor+"' alt='Dein Foto'><button class='btn sm' type='button' data-f='weg'>Entfernen</button></div>"
       : (matchMedia("(pointer:coarse)").matches?"<button class='wahl' type='button' data-f='tbKam'>"+I("<path d='M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4z'/><circle cx='12' cy='13' r='3.2'/>")+"Aufnehmen</button><button class='wahl' type='button' data-f='tbGal'>"+bild+"Galerie</button>":"<button class='wahl' type='button' data-f='tbGal'>"+bild+"Foto auswählen</button>");
   }
-  function tbS(){ each($("tbS").children,function(b,i){ b.classList.toggle("an",i<tbE.sterne); b.setAttribute("aria-pressed",String(i+1===tbE.sterne)); }); }
-  function tbW(){ each($("tbW").children,function(b,i){ b.setAttribute("aria-pressed",String(tbE.worte.indexOf(TBW[i])>=0)); }); }
+  function tbS(){ each($("tbS").children,function(b,i){ b.classList.toggle("an",i<tbE.sterne); b.setAttribute("aria-pressed",String(i+1===tbE.sterne)); }); $("tbSt").textContent=TBST[tbE.sterne]; }
+  function tbW(){
+    TBW.forEach(function(x){
+      var z=$("tbW").querySelector("[data-z='"+x[0]+"']"), v=tbE.skala[x[0]], p=tbE.rezept.preset, o=z.querySelector("output");
+      z.classList.toggle("ruht",v===undefined);
+      o.textContent=skWort(x,v===undefined?2:v,p); o.classList.toggle("gut",v===2);
+      each(z.querySelectorAll("button"),function(b,i){
+        b.setAttribute("aria-pressed",String(i===v)); b.setAttribute("aria-label",x[1]+" "+skWort(x,i,p));
+        b.classList.toggle("da",i===v); b.classList.toggle("gut",i===v&&v===2);
+      });
+    });
+  }
+  function tbSk(k,v){ if(v===undefined) delete tbE.skala[k]; else tbE.skala[k]=v; tbE.anders=true; tbW(); }
+  function tbSegUI(){ press("tbSeg","s",tbSicht); $("tbIn").hidden=tbSicht!=="back"; $("tbRez").hidden=!$("tbIn").hidden; $("tbPlus2").hidden=$("tbIn").hidden; }
   function tbFehl(t){ $("tbF").textContent=t; $("tbF").hidden=!t; if(t) $("tbF").scrollIntoView({block:"nearest"}); }
   function tbForm(e){
     var neu=!e, id=e?e.id:"";
@@ -2323,9 +2396,9 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       if(neu){
         var st=JSON.parse(JSON.stringify(state)), d=new Date(state.eat); delete st.eat;
         if(isNaN(d)||d>Date.now()) d=new Date();
-        e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),zeit:toLocalInput(d).slice(0,10),rezept:st,sterne:0,worte:[],notiz:"",foto:null};
+        e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),zeit:toLocalInput(d).slice(0,10),rezept:st,sterne:0,skala:{},notiz:"",foto:null};
       }
-      tbE=Object.assign({},e,{worte:e.worte.slice(),neu:neu,anders:false});
+      tbE=Object.assign({},e,{skala:Object.assign({},e.skala),neu:neu,anders:false});
     }
     $("tbEh").textContent=neu?"Ins Tagebuch":"Bearbeiten";
     $("tbR").textContent=saveInfo(tbE.rezept); $("tbZ").value=tbE.zeit; $("tbN").value=tbE.notiz;
@@ -2347,9 +2420,19 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     });
   }
   $("tbS").innerHTML=[1,2,3,4,5].map(function(n){ return "<button type='button' data-n='"+n+"' aria-label='"+n+(n===1?" Stern":" Sterne")+"'>"+STERN+"</button>"; }).join("");
-  $("tbW").innerHTML=TBW.map(function(w){ return "<button type='button'>"+w+"</button>"; }).join("");
+  $("tbW").innerHTML="<p class='frage'>Was war anders?</p>"+TBW.map(function(x){
+    return "<div class='sk' role='group' data-z='"+x[0]+"' aria-label='"+x[1]+"'><b>"+x[1]+"</b><span class='bahn'>"+[0,1,2,3,4].map(function(v){ return "<button type='button' data-k='"+x[0]+"' data-v='"+v+"'></button>"; }).join("")+"</span><output></output><div class='enden' aria-hidden='true'><span>"+x[2]+"</span><span>"+x[6]+"</span></div></div>";
+  }).join("");
+  var skZieh=null;
+  $("tbW").addEventListener("pointerdown",function(e){ var b=e.target.closest(".bahn button"); skZieh=b?{k:b.dataset.k,v:b.dataset.v,box:b.parentNode,weg:false}:null; });
+  $("tbW").addEventListener("pointermove",function(e){
+    if(!skZieh||!e.buttons) return;
+    var c=skZieh.box.getBoundingClientRect(), v=Math.max(0,Math.min(4,Math.floor((e.clientX-c.left)/c.width*5)));
+    if(!skZieh.weg&&String(v)===skZieh.v) return;
+    skZieh.weg=true; if(tbE.skala[skZieh.k]!==v) tbSk(skZieh.k,v);
+  });
   $("tbS").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; tbE.sterne=+b.dataset.n===tbE.sterne?0:+b.dataset.n; tbE.anders=true; tbS(); });
-  $("tbW").addEventListener("click",function(e){ var b=e.target.closest("button"), w, i; if(!b) return; w=b.textContent; i=tbE.worte.indexOf(w); if(i<0) tbE.worte.push(w); else tbE.worte.splice(i,1); tbE.anders=true; tbW(); });
+  $("tbW").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b||skZieh&&skZieh.weg) return; tbSk(b.dataset.k,tbE.skala[b.dataset.k]===+b.dataset.v?undefined:+b.dataset.v); });
   $("tbN").addEventListener("input",function(){ tbE.notiz=$("tbN").value; tbE.anders=true; });
   $("tbZ").addEventListener("input",function(){ if($("tbZ").value){ tbE.zeit=$("tbZ").value; tbE.anders=true; } });
   $("tbP").addEventListener("click",function(e){
@@ -2363,18 +2446,22 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   }); });
   $("tbNo").addEventListener("click",function(){ tbE=null; $("tbEd").close(); });
   $("tbOk").addEventListener("click",function(){
-    var e={id:tbE.id,zeit:tbE.zeit,rezept:tbE.rezept,sterne:tbE.sterne,worte:tbE.worte,notiz:tbE.notiz.trim(),foto:tbE.foto};
+    var e={id:tbE.id,zeit:tbE.zeit,rezept:tbE.rezept,sterne:tbE.sterne,skala:tbE.skala,notiz:tbE.notiz.trim(),foto:tbE.foto};
     $("tbOk").disabled=true;
     tbTu("readwrite",function(s){ return s.put(e); }).then(function(){
       tbE=null; $("tbEd").close();
       if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(function(){});
+      tbSicht="back";
       return tbZeig().then(function(){ if($("tbV").open) tbAnsicht(e.id); });
     },function(){ $("tbOk").disabled=false; tbFehl("Speichern ging nicht. Vielleicht ist der Speicher voll oder du bist in einem privaten Fenster."); });
   });
   $("tbNeu").addEventListener("click",function(){ tbForm(); });
   $("tbPlus").addEventListener("click",function(){ tbForm(); });
   $("tbOffen").addEventListener("click",tbZeig);
-  $("tbLb").addEventListener("click",function(e){ var b=e.target.closest("button[data-i]"); if(b) tbAnsicht(b.dataset.i); });
+  ["tbLb","tbIn"].forEach(function(k){ $(k).addEventListener("click",function(e){ var b=e.target.closest("button[data-i]"); if(b) tbAnsicht(b.dataset.i); }); });
+  $("tbPlus2").addEventListener("click",function(){ tbForm(); });
+  $("tbSeg").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; tbSicht=b.dataset.s; tbSegUI(); });
+  $("zahn").addEventListener("click",function(){ var y; if(curTab==="mehr"){ y=zurueck[1]; go(zurueck[0]); window.scrollTo(0,y); } else { zurueck=[curTab,window.scrollY]; go("mehr"); } });
   $("tbBe").addEventListener("click",function(){ tbForm(tbFind(tbVi)); });
   $("tbDel").addEventListener("click",function(){
     var e=tbFind(tbVi); if(!e) return;
@@ -2384,7 +2471,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     var e=tbFind(tbVi); if(!e) return;
     nimm(e.rezept);
     if(!(schedule(state,new Date(state.eat)).start>=Date.now())){ state.eat=""; renew(state); }
-    $("tbV").close(); $("tbL").close(); pushToUI(); update();
+    $("tbV").close(); if($("tbL").open) $("tbL").close(); pushToUI(); update();
     if(tabs()) go("rezept"); else window.scrollTo(0,0);
     wakeTip("Rezept geladen");
   });
@@ -2407,7 +2494,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
         var m=/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+\/=]+)$/.exec(x.foto||""), b=null, r=clean(Object.assign({},x.rezept)), a, i, t; delete r.eat;
         if(m){ try{ t=atob(m[2]); a=new Uint8Array(t.length); for(i=0;i<t.length;i++) a[i]=t.charCodeAt(i); b=new Blob([a],{type:m[1]}); }catch(e){} }
         gibt[x.id]=1;
-        neu.push({id:x.id,zeit:x.zeit,rezept:r,sterne:Math.max(0,Math.min(5,Math.round(+x.sterne)||0)),worte:Array.isArray(x.worte)?TBW.filter(function(w){ return x.worte.indexOf(w)>=0; }):[],notiz:String(x.notiz||"").slice(0,300),foto:b});
+        neu.push({id:x.id,zeit:x.zeit,rezept:r,sterne:Math.max(0,Math.min(5,Math.round(+x.sterne)||0)),skala:skRein(x.skala),notiz:String(x.notiz||"").slice(0,300),foto:b});
       });
       return !neu.length ? 0 : tbTu("readwrite",function(s){ neu.forEach(function(e){ s.put(e); }); }).then(function(){ return neu.length; });
     });
@@ -2527,25 +2614,28 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   var wl=null, wantWake=false;
   var wtT=null;
   function wakeTip(t){ var e=$("wtip"); e.textContent=t; e.classList.add("on"); clearTimeout(wtT); wtT=setTimeout(function(){ e.classList.remove("on"); },2200); }
-  function setWake(on){
-    wantWake=on; $("wake").setAttribute("aria-pressed",String(on));
-    if(on){ navigator.wakeLock.request("screen").then(function(l){ wl=l; l.addEventListener("release",function(){ wl=null; }); }).catch(function(){ if(document.visibilityState!=="visible") return; wantWake=false; $("wake").setAttribute("aria-pressed","false"); wakeTip("Geht in diesem Browser gerade nicht"); }); }
+  function wachUI(){ $("wake").setAttribute("aria-pressed",String(wantWake)); press("wachSeg","w",wantWake?"an":"aus"); }
+  function setWake(on,leise){
+    wantWake=on; merk("-wach",on?"an":null); wachUI();
+    if(on){ navigator.wakeLock.request("screen").then(function(l){ wl=l; l.addEventListener("release",function(){ wl=null; }); }).catch(function(){ if(document.visibilityState!=="visible") return; if(leise) return; wantWake=false; merk("-wach",null); wachUI(); wakeTip("Geht in diesem Browser gerade nicht"); }); }
     else if(wl){ wl.release(); wl=null; }
   }
   document.addEventListener("visibilitychange",function(){
     if(document.visibilityState!=="visible") return;
-    if(wantWake && !wl) setWake(true);
+    if(wantWake && !wl) setWake(true,true);
     renew(state); update();
   });
   if("wakeLock" in navigator){
-    $("wake").hidden=false;
+    $("wake").hidden=$("setWach").hidden=false;
+    setWake(lies("-wach")==="an",true);
+    $("wachSeg").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b||(b.dataset.w==="an")===wantWake) return; setWake(!wantWake); });
     $("wake").addEventListener("click",function(){ setWake(!wantWake); wakeTip(wantWake?"Bildschirm bleibt an":"Bildschirm geht wieder aus"); });
   }
 
 
   var DESK_MQ=window.matchMedia("(min-width:1500px) and (min-height:860px)"), TABS_MQ=window.matchMedia("(max-width:879px)"), QUER_MQ=window.matchMedia("(orientation:landscape) and (max-height:520px) and (min-width:640px) and (pointer:coarse)");
   var LN={};
-  [["presets","#presets"],["ytype","#yTypeRow"],["menge","[aria-labelledby='h-menge']"],["teig","[aria-labelledby='h-teig']"],["inputs",".inputs"],["zones",".zones"],["results",".results"],["bandHead",".band-head"],["profile",".profile"],["sug","#ySuggest"],["q10","#q10hint"],["planSheet",".plan-sheet"],["tips",".tips-box"],["store",".store"],["wake","#wake"],["gset","#gset"]].forEach(function(x){
+  [["presets","#presets"],["ytype","#yTypeRow"],["menge","[aria-labelledby='h-menge']"],["teig","[aria-labelledby='h-teig']"],["inputs",".inputs"],["zones",".zones"],["results",".results"],["bandHead",".band-head"],["profile",".profile"],["sug","#ySuggest"],["q10","#q10hint"],["planSheet",".plan-sheet"],["tips",".tips-box"],["store",".store"],["rez","#stRez"],["gset","#gset"]].forEach(function(x){
     var n=document.querySelector(x[1]), ph=document.createComment(""); n.parentNode.insertBefore(ph,n); LN[x[0]]={n:n,ph:ph};
   });
   [["fridgeH","f"],["fridgeT","f"],["roomH","r"],["roomT","r"],["eatTime","e"],["eatDays","e"]].forEach(function(x){
@@ -2553,7 +2643,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   });
   var LAYOUTS={flow:[],
     desk:[["inputs","colA"],["zones","colA"],["results","colB"],["bandHead","colB"],["sug","colB"],["profile","colB"],["q10","colB"],["planSheet","colC"],["tips","planSheet"],["store","colC"]],
-    tabs:[["ytype","doughRow"],["presets","pane-rezept"],["menge","pane-rezept"],["results","pane-rezept"],["teig","pane-teig"],["profile","pane-gaer"],["gset","pane-gaer"],["sug","pane-gaer"],["q10","pane-gaer"],["fridgeH","gr-f"],["fridgeT","gr-f"],["roomH","gr-r"],["roomT","gr-r"],["eatTime","gr-e"],["eatDays","gr-e"],["planSheet","pane-plan"],["tips","planSheet"],["store","pane-mehr"],["wake","top"]]};
+    tabs:[["ytype","doughRow"],["presets","pane-rezept"],["menge","pane-rezept"],["results","pane-rezept"],["teig","pane-teig"],["profile","pane-gaer"],["gset","pane-gaer"],["sug","pane-gaer"],["q10","pane-gaer"],["fridgeH","gr-f"],["fridgeT","gr-f"],["roomH","gr-r"],["roomT","gr-r"],["eatTime","gr-e"],["eatDays","gr-e"],["planSheet","pane-plan"],["tips","planSheet"],["store","pane-mehr"],["rez","tbRez"]]};
   function relayout(){
     if(!printing&&typing()) return false;
     var m=printing?"flow":TABS_MQ.matches||QUER_MQ.matches?"tabs":DESK_MQ.matches?"desk":"flow"; root.classList.toggle("quer",m==="tabs"&&QUER_MQ.matches); if(m===layMode) return false;
@@ -2566,7 +2656,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   function setTab(t){
     curTab=t; root.setAttribute("data-tab",t);
     each(document.querySelectorAll(".pane"),function(p){ p.classList.toggle("on",p.id==="pane-"+t); });
-    press("tabbar","tab",t);
+    press("tabbar","tab",t); $("zahn").setAttribute("aria-pressed",String(t==="mehr"));
   }
   var wrapEl=document.querySelector(".wrap"), fitted="", fitW=0, fitH=0;
   function over(e){ return e.scrollHeight-e.clientHeight; }
@@ -2599,7 +2689,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   function fitTab(st,sv){
     var p=$("pane-"+curTab), k=0, n, f, quer=root.classList.contains("quer");
     tight(p,0); p.style.removeProperty("--gg");
-    if(curTab==="plan"||quer&&curTab==="mehr") return;
+    if(curTab==="plan"||curTab==="tage"||quer&&curTab==="mehr") return;
     function dock(){ if(curTab==="teig") wrapEl.style.paddingBottom=(window.innerHeight-$("dock").offsetTop+12)+"px"; }
     dock();
     if(quer&&curTab==="gaer"){
@@ -2618,7 +2708,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     if(curTab==="rezept" && f>0){ n=st.querySelectorAll(".ing li").length; st.style.setProperty("--ingpad",(k?Math.min(2,Math.floor(f/2/n)):Math.min(6,2+Math.floor(f/2/n)))+"px"); }
   }
   $("tabbar").addEventListener("click",function(e){ var b=e.target.closest("button[data-tab]"); if(b) go(b.dataset.tab); });
-  function go(t){ stopPlay(); setTab(t); window.scrollTo(0,0); fit(); chart(); }
+  function go(t){ stopPlay(); setTab(t); window.scrollTo(0,0); fit(); chart(); if(t==="tage") tbZeig(); }
   function refit(){ if(relayout()) render(); else { fit(); chart(); } }
   window.addEventListener("resize",refit);
   window.addEventListener("beforeprint",function(){ printing=true; jarV=null; relayout(); render(); });
