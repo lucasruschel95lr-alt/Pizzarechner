@@ -756,6 +756,94 @@ html.quer .erdlg ul{margin-top:8px}
 html.quer .erdlg li{padding:4px 0}
 html.quer .erdlg #erTx{padding:6px 0 10px}
 @media print{.erin,.steps .tt svg{display:none!important}}
+html.desk .dock{display:none!important}
+.tbh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tbh .btn{margin-block:-8px}
+.tbrow{padding:0 0 18px}
+.tbrow .btn{width:100%}
+html.tabs .tbh .btn{height:44px;margin-block:-4px}
+html.quer .tbh .btn{height:38px;margin-block:-3px}
+.tbd{width:min(500px,calc(100vw - 32px));max-width:none;max-height:min(860px,calc(100dvh - 48px));padding:0;overflow:hidden}
+.tbd[open]{display:flex;flex-direction:column}
+#tbL{width:min(940px,calc(100vw - 48px));height:min(760px,calc(100dvh - 64px));background:var(--bg)}
+.tbo{flex:none;display:flex;align-items:center;gap:8px;min-height:64px;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line)}
+.tbo .h2{flex:1;min-width:0}
+.tbo .dt{width:auto;height:44px;font-size:15px}
+.tbo .zu{width:44px;height:44px;padding:0;border-color:transparent;background:none}
+.tbo .zu svg{width:22px;height:22px}
+.tbb{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 20px;display:grid;align-content:start;gap:16px}
+.tbd .dlg-btns{flex:none;padding:12px 20px max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.tbd .dlg-btns .btn{flex:1 1 0}
+.tbd .dlg-btns .primary{flex:1.5 1 0}
+.tbd .dlg-btns .del{flex:none;width:44px;padding:0}
+.tbd p{margin:0}
+.tbd .tbr{font-size:14px;color:var(--muted)}
+.tbp{display:flex;gap:8px}
+.tbp button.wahl{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:112px;border:1px dashed var(--line-2);border-radius:var(--r-ctl);background:var(--well);color:var(--ink-2);font-size:15px;font-weight:500;cursor:pointer}
+.tbp button.wahl svg{width:26px;height:26px}
+.tbp .bild{position:relative;flex:1;height:200px;border-radius:var(--r-ctl);overflow:hidden;background:var(--bg-2)}
+.tbp .bild img{display:block;width:100%;height:100%;object-fit:cover}
+.tbp .bild .btn{position:absolute;right:8px;bottom:8px}
+.tbp .wart{flex:1;height:112px;display:grid;place-items:center;border-radius:var(--r-ctl);background:var(--bg-2);font-size:14px;color:var(--ink-2)}
+.tbs{display:flex;justify-content:center;gap:4px}
+.tbs button{width:52px;height:48px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--line-2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tbs svg{width:36px;height:36px}
+.tbs .an{color:var(--warm)}
+.stern{display:inline-flex;gap:1px;color:var(--line-2)}
+.stern svg{width:17px;height:17px}
+.stern .an{color:var(--warm)}
+.tbw{display:flex;flex-wrap:wrap;gap:8px}
+.tbw button,.tbw span{height:40px;padding:0 13px;border:1px solid var(--line-2);border-radius:99px;background:var(--well);color:var(--ink-2);font-size:14.5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tbw span{height:auto;padding:4px 11px;cursor:auto}
+.tbw button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 13px;line-height:1.4;resize:none}
+#tbL .tbb{padding:16px}
+.tbl{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.tbk{display:block;padding:0;border:0;text-align:left;border-radius:var(--r-card);background:var(--paper);box-shadow:var(--sh-paper);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tbk:focus-visible{outline-offset:-2px}
+.tbf{display:grid;place-items:center;aspect-ratio:4/3;background:var(--bg-2);overflow:hidden}
+.tbf img{width:100%;height:100%;object-fit:cover}
+.tbf svg{width:44%;height:auto;opacity:.8}
+.tbt{display:grid;gap:3px;padding:12px 14px 14px;min-width:0}
+.tbt b{font-weight:600;line-height:1.3}
+.tbt small{font-size:13px;color:var(--muted)}
+.tbt .tbx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;color:var(--ink-2)}
+.tbt .stern:empty{display:none}
+.tble{display:grid;justify-items:center;gap:14px;padding:48px 16px;text-align:center;color:var(--ink-2)}
+.tble svg.g{width:96px;height:96px}
+.tbg{display:block;width:100%;max-height:min(56dvh,460px);object-fit:cover;border-radius:var(--r-ctl)}
+.tbi{display:grid;gap:12px;align-content:start;min-width:0}
+.tbi .tbz{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:22px}
+.tbi .tbz b{font-size:19px;font-weight:600;font-stretch:106%}
+.tbi .stern svg{width:22px;height:22px}
+.tbi .notiz{white-space:pre-wrap;overflow-wrap:anywhere}
+.tbi dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px 14px;margin:0;padding-top:14px;border-top:1px solid var(--line)}
+.tbi dt{font-size:13px;color:var(--muted)}
+.tbi dd{margin:0;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:879px),(max-height:520px){
+  .tbd,#tbL{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0;box-shadow:none;background:var(--bg)}
+  .tbd .tbo{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+  .tbd .tbb,#tbL .tbb{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+  .tbd .dlg-btns{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+  .tbl{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
+  .tbk{display:grid;grid-template-columns:116px minmax(0,1fr);min-height:116px}
+  .tbk .tbf{aspect-ratio:auto;height:100%;min-height:116px;position:relative}
+  .tbk .tbf img{position:absolute;inset:0}
+  .tbk .tbf svg{width:64px}
+  .tbt{align-content:center;padding:10px 12px 10px 14px}
+}
+@media (max-height:520px) and (min-width:640px){
+  .tbd .tbo{min-height:52px;padding-block:4px}
+  .tbd .dlg-btns{padding-block:8px}
+  #tbEd .tbb,#tbV .tbb.mit{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 20px}
+  #tbEd .tbr,#tbEd .tbp{grid-column:1}
+  #tbEd .tbp{grid-row:2/5}
+  #tbEd .tbs,#tbEd .tbw,#tbEd textarea,#tbEd .warn{grid-column:2}
+  #tbEd .tbs{grid-row:1}
+  #tbEd .tbw{grid-row:2}
+  #tbEd textarea{grid-row:3}
+}
+@media print{.tbrow{display:none}}
 </style>
 </head>
 <body>
@@ -880,12 +968,13 @@ html.quer .erdlg #erTx{padding:6px 0 10px}
     <div class="sheet plan-sheet">
       <div class="plan-head"><h2 class="h2" id="h-plan">Anleitung</h2><button class="btn sm erin" id="erin" type="button" hidden></button><button class="btn sm wake" id="wake" type="button" aria-label="Bildschirm an lassen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/><g class="sun"><circle cx="12" cy="10.5" r="1.9"/><path d="M12 6.2v.6M12 14.2v.6M7.9 10.5h.4M15.7 10.5h.4M9.2 7.7l.4.4M14.4 12.9l.4.4M9.2 13.3l.4-.4M14.4 8.1l.4-.4"/></g></svg><span>Bildschirm an lassen</span></button></div>
       <ol class="steps" id="steps"></ol>
+      <div class="tbrow"><button class="btn" id="tbNeu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.8C10.3 5.4 7.6 4.8 4 5v13.3c3.6-.2 6.3.4 8 1.7 1.7-1.3 4.4-1.9 8-1.7V5c-3.6-.2-6.3.4-8 1.8zM12 6.8V20"/></svg>Ins Tagebuch</button></div>
     </div>
     <aside class="tips-box"><h3>Tipps</h3><ul class="tips" id="tips"></ul></aside>
   </section>
 
   <section class="store" id="sec-store" aria-labelledby="h-store">
-    <h2 class="h2" id="h-store">Gespeichert</h2>
+    <div class="tbh"><h2 class="h2" id="h-store">Gespeichert</h2><button class="btn sm" id="tbOffen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.8C10.3 5.4 7.6 4.8 4 5v13.3c3.6-.2 6.3.4 8 1.7 1.7-1.3 4.4-1.9 8-1.7V5c-3.6-.2-6.3.4-8 1.8zM12 6.8V20"/></svg>Backtagebuch</button></div>
     <div class="save-row">
       <input id="saveName" class="txt" type="text" maxlength="40" placeholder="Name (optional)" aria-label="Name für die aktuellen Einstellungen">
       <button class="btn primary" id="saveBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><span>Speichern</span></button>
@@ -909,6 +998,9 @@ html.quer .erdlg #erTx{padding:6px 0 10px}
 <nav class="tabbar" id="tabbar" aria-label="Bereiche"><button type="button" data-tab="rezept" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7h10.5M8.5 12h10.5M8.5 17h10.5M4.6 7h.01M4.6 12h.01M4.6 17h.01"/></svg><span>Rezept</span></button><button type="button" data-tab="teig" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7.5h7M16.5 7.5h3M4.5 16.5h3M12.5 16.5h7"/><circle cx="14" cy="7.5" r="2.4"/><circle cx="10" cy="16.5" r="2.4"/></svg><span>Teig</span></button><button type="button" data-tab="gaer" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5v15h15"/><path d="M7.5 15.5l3.5-4 3 2 4.5-6.5"/></svg><span>Gärung</span></button><button type="button" data-tab="plan" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Anleitung</span></button><button type="button" data-tab="mehr" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Mehr</span></button></nav>
 <dialog class="dlg" id="dlg"><p id="dlgText"></p><div class="dlg-btns"><button class="btn" id="dlgNo" type="button">Abbrechen</button><button class="btn primary" id="dlgOk" type="button">OK</button></div></dialog>
 <dialog class="dlg erdlg" id="erDlg" aria-labelledby="erH"><h2 class="h2" id="erH"></h2><ul id="erList"></ul><p id="erTx"></p><div class="dlg-btns"><button class="btn" id="erNo" type="button"></button><button class="btn primary" id="erOk" type="button"></button></div></dialog>
+<dialog class="dlg tbd" id="tbEd" aria-labelledby="tbEh"><div class="tbo"><h2 class="h2" id="tbEh"></h2><input class="dt" id="tbZ" type="date" aria-label="Tag"></div><div class="tbb"><p class="tbr" id="tbR"></p><div class="tbp" id="tbP"></div><input id="tbKam" type="file" accept="image/*" capture="environment" hidden><input id="tbGal" type="file" accept="image/*" hidden><div class="tbs" id="tbS" role="group" aria-label="Sterne"></div><div class="tbw" id="tbW" role="group" aria-label="Stichworte"></div><textarea class="txt" id="tbN" rows="2" maxlength="300" placeholder="Notiz, z. B. Mehl oder Belag" aria-label="Notiz"></textarea><p class="warn" id="tbF" role="alert" hidden></p></div><div class="dlg-btns"><button class="btn" id="tbNo" type="button">Abbrechen</button><button class="btn primary" id="tbOk" type="button">Speichern</button></div></dialog>
+<dialog class="dlg tbd" id="tbV" aria-labelledby="tbVh"><div class="tbo"><h2 class="h2" id="tbVh"></h2><button class="btn zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tbb" id="tbVb"></div><div class="dlg-btns"><button class="btn quiet del" id="tbDel" type="button" aria-label="Löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button><button class="btn" id="tbBe" type="button">Bearbeiten</button><button class="btn primary" id="tbNoch" type="button">Nochmal backen</button></div></dialog>
+<dialog class="dlg tbd" id="tbL" aria-labelledby="tbLh"><div class="tbo"><h2 class="h2" id="tbLh">Backtagebuch</h2><button class="btn" id="tbPlus" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Eintrag</button><button class="btn zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tbb" id="tbLb"></div></dialog>
 <button class="dock off" id="dock" type="button"></button>
 
 <script>
@@ -2076,6 +2168,11 @@ html.quer .erdlg #erTx{padding:6px 0 10px}
       return "<li><div class='sv'><b>"+esc(x.name)+"</b><small>"+saveInfo(clean(Object.assign({},x.state)))+"</small></div><button class='btn sm' type='button' data-load='"+i+"'>Laden</button><button class='btn quiet del' type='button' data-del='"+i+"' aria-label='Löschen'>"+I("<path d='M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12'/>")+"</button></li>";
     }).join("") : "<li class='empty'>Noch nichts gespeichert</li>";
   }
+  function nimm(r){
+    var st=clean(Object.assign(fresh(PRESETS[r.preset]?r.preset:"neapel"),r));
+    if(r.autoYeast===undefined) st.autoYeast=false;
+    st.eat=state.eat; state=st;
+  }
   function flash(btn,txt){
     var l=btn.querySelector("span");
     if(!btn.dataset.o) btn.dataset.o=l.textContent;
@@ -2097,9 +2194,7 @@ html.quer .erdlg #erTx{padding:6px 0 10px}
     var a=getSaves();
     if(b.dataset.load!==undefined){
       var x=a[+b.dataset.load]; if(!x) return;
-      var st=clean(Object.assign(fresh(PRESETS[x.state.preset]?x.state.preset:"neapel"),x.state));
-      if(x.state.autoYeast===undefined) st.autoYeast=false;
-      st.eat=state.eat; state=st; pushToUI(); update();
+      nimm(x.state); pushToUI(); update();
       b.textContent="Geladen"; b.classList.add("flash");
       setTimeout(function(){ renderSaves(); },1200);
     } else if(b.dataset.del!==undefined){
@@ -2167,9 +2262,159 @@ html.quer .erdlg #erTx{padding:6px 0 10px}
     if(!APP.remind) datei("Pizzaiolo-Plan.ics","text/calendar",ics(kommt(PLAN))).catch(function(){});
     else if(!erin||erNeu()) erSetz(kommt(PLAN));
   });
+  var TBW=["Perfekt","Schön luftig","Boden zu blass","Boden zu dunkel","Teig zu klebrig","Teig gerissen","Zu zäh","Zu trocken"];
+  var STERN="<svg viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M12 3.2l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.4 3 1.1-6.1-4.5-4.3 6.1-.8z'/></svg>";
+  var tbDb=null, tbA=[], tbU={}, tbE=null, tbVi=null, tbVor="";
+  function tbAuf(){
+    return tbDb||(tbDb=new Promise(function(ok,nein){
+      var q=indexedDB.open("pizzaiolo-tagebuch",1);
+      q.onupgradeneeded=function(){ q.result.createObjectStore("eintrag",{keyPath:"id"}); };
+      q.onsuccess=function(){ q.result.onversionchange=function(){ q.result.close(); tbDb=null; }; q.result.onclose=function(){ tbDb=null; }; ok(q.result); };
+      q.onerror=function(){ nein(q.error); };
+    }).catch(function(e){ tbDb=null; throw e; }));
+  }
+  function tbTu(art,f){
+    return tbAuf().then(function(db){ return new Promise(function(ok,nein){
+      var t=db.transaction("eintrag",art), q=f(t.objectStore("eintrag"));
+      t.oncomplete=function(){ ok(q&&q.result); };
+      t.onabort=t.onerror=function(){ nein(t.error); };
+    }); });
+  }
+  function tbAlle(){ return tbTu("readonly",function(s){ return s.getAll(); }).then(function(l){ return l.sort(function(a,b){ return a.zeit<b.zeit?1:a.zeit>b.zeit?-1:a.id<b.id?1:-1; }); }); }
+  function tbHolen(){ return tbAlle().then(function(l){ Object.keys(tbU).forEach(function(k){ URL.revokeObjectURL(tbU[k]); }); tbU={}; tbA=l; }); }
+  function tbFind(id){ return tbA.find(function(x){ return x.id===id; }); }
+  function tbBild(e){ return tbU[e.id]||(tbU[e.id]=URL.createObjectURL(e.foto)); }
+  function tbTag(z,l){ return new Date(z+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:l?"long":"short",year:"numeric"}); }
+  function sterne(n){ var h="", i; if(n) for(i=1;i<=5;i++) h+=i<=n?STERN.replace("<svg","<svg class='an'"):STERN; return "<span class='stern'"+(n?" role='img' aria-label='"+n+" von 5 Sternen'":"")+">"+h+"</span>"; }
+  function tbLogo(p){ return "<svg viewBox='0 0 64 64' aria-hidden='true'>"+LOGO[p]+"</svg>"; }
+  function tbListe(){
+    $("tbLb").innerHTML=tbA.length ? "<div class='tbl'>"+tbA.map(function(e){
+      var tx=e.worte.concat(e.notiz?[e.notiz]:[]).join(", ");
+      return "<button class='tbk' type='button' data-i='"+esc(e.id)+"'><span class='tbf'>"+(e.foto?"<img src='"+tbBild(e)+"' alt='' loading='lazy' decoding='async'>":tbLogo(e.rezept.preset))+"</span><span class='tbt'><b>"+PRESETS[e.rezept.preset].name+"</b><small>"+tbTag(e.zeit)+"</small>"+sterne(e.sterne)+(tx?"<span class='tbx'>"+esc(tx)+"</span>":"")+"</span></button>";
+    }).join("")+"</div>" : "<div class='tble'><svg class='g' viewBox='0 0 64 64' aria-hidden='true'>"+LOGO[state.preset]+"</svg><p>Noch keine Pizza eingetragen.<br>Den Knopf „Ins Tagebuch“ findest du auch am Ende der Anleitung.</p></div>";
+  }
+  function tbZeig(){
+    var d=$("tbL"); if(!d.open) d.showModal();
+    return tbHolen().then(tbListe,function(){ $("tbLb").innerHTML="<p class='warn'>Dieser Browser lässt das Speichern gerade nicht zu, zum Beispiel im privaten Fenster.</p>"; });
+  }
+  function tbAnsicht(id){
+    var e=tbFind(id), s=e&&e.rezept; if(!e) return;
+    tbVi=id; $("tbVh").textContent=tbTag(e.zeit,1);
+    $("tbVb").className="tbb"+(e.foto?" mit":"");
+    $("tbVb").innerHTML=(e.foto?"<img class='tbg' src='"+tbBild(e)+"' alt='Foto der Pizza'>":"")+"<div class='tbi'><div class='tbz'><b>"+PRESETS[s.preset].name+"</b>"+sterne(e.sterne)+"</div>"+
+      (e.worte.length?"<div class='tbw'>"+e.worte.map(function(w){ return "<span>"+esc(w)+"</span>"; }).join("")+"</div>":"")+(e.notiz?"<p class='notiz'>"+esc(e.notiz)+"</p>":"")+
+      "<dl>"+[["Menge",s.count+" × "+n1(s.weight)+" g"],["Wasser",n1(s.hydration)+" %"],[s.yeastType==="dry"?"Trockenhefe":"Frischhefe",nf(r3(s.yeast*(s.yeastType==="dry"?.4:1)),3).replace(/0$/,"")+" %"],["Kühlschrank",s.fridgeH>0?n1(s.fridgeH)+" h":"ohne"],["Raum",s.roomH>0?n1(s.roomH)+" h":"ohne"],["Vorteig",s.preType==="none"?"ohne":s.preType==="biga"?"Biga":"Poolish"]].map(function(x){ return fact(x[0],nb(x[1])); }).join("")+"</dl></div>";
+    if(!$("tbV").open) $("tbV").showModal();
+    $("tbVb").scrollTop=0;
+  }
+  function tbFoto(){
+    if(tbVor) URL.revokeObjectURL(tbVor);
+    tbVor=tbE.foto?URL.createObjectURL(tbE.foto):"";
+    var bild=I("<rect x='3.5' y='5' width='17' height='14' rx='2'/><path d='M4 16l4.5-4.5 4 4 2.5-2.5 5 5M15.5 9.5h.01'/>");
+    $("tbP").innerHTML=tbVor ? "<div class='bild'><img src='"+tbVor+"' alt='Dein Foto'><button class='btn sm' type='button' data-f='weg'>Entfernen</button></div>"
+      : (matchMedia("(pointer:coarse)").matches?"<button class='wahl' type='button' data-f='tbKam'>"+I("<path d='M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4z'/><circle cx='12' cy='13' r='3.2'/>")+"Aufnehmen</button><button class='wahl' type='button' data-f='tbGal'>"+bild+"Galerie</button>":"<button class='wahl' type='button' data-f='tbGal'>"+bild+"Foto auswählen</button>");
+  }
+  function tbS(){ each($("tbS").children,function(b,i){ b.classList.toggle("an",i<tbE.sterne); b.setAttribute("aria-pressed",String(i+1===tbE.sterne)); }); }
+  function tbW(){ each($("tbW").children,function(b,i){ b.setAttribute("aria-pressed",String(tbE.worte.indexOf(TBW[i])>=0)); }); }
+  function tbFehl(t){ $("tbF").textContent=t; $("tbF").hidden=!t; if(t) $("tbF").scrollIntoView({block:"nearest"}); }
+  function tbForm(e){
+    var neu=!e, id=e?e.id:"";
+    if(!tbE||!tbE.anders||(tbE.neu?"":tbE.id)!==id){
+      if(neu){
+        var st=JSON.parse(JSON.stringify(state)), d=new Date(state.eat); delete st.eat;
+        if(isNaN(d)||d>Date.now()) d=new Date();
+        e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),zeit:toLocalInput(d).slice(0,10),rezept:st,sterne:0,worte:[],notiz:"",foto:null};
+      }
+      tbE=Object.assign({},e,{worte:e.worte.slice(),neu:neu,anders:false});
+    }
+    $("tbEh").textContent=neu?"Ins Tagebuch":"Bearbeiten";
+    $("tbR").textContent=saveInfo(tbE.rezept); $("tbZ").value=tbE.zeit; $("tbN").value=tbE.notiz;
+    $("tbOk").disabled=false; tbFehl(""); tbFoto(); tbS(); tbW();
+    $("tbEd").showModal(); $("tbEd").focus(); $("tbEd").querySelector(".tbb").scrollTop=0;
+  }
+  function klein(f){
+    return new Promise(function(ok,nein){
+      var u=URL.createObjectURL(f), i=new Image();
+      i.onerror=function(){ URL.revokeObjectURL(u); nein(); };
+      i.onload=function(){
+        var k=Math.min(1,1200/Math.max(i.naturalWidth,i.naturalHeight)), c=document.createElement("canvas"), x;
+        c.width=Math.max(1,Math.round(i.naturalWidth*k)); c.height=Math.max(1,Math.round(i.naturalHeight*k));
+        x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.imageSmoothingQuality="high"; x.drawImage(i,0,0,c.width,c.height);
+        URL.revokeObjectURL(u);
+        c.toBlob(function(b){ if(b) ok(b); else nein(); },"image/jpeg",.78);
+      };
+      i.src=u;
+    });
+  }
+  $("tbS").innerHTML=[1,2,3,4,5].map(function(n){ return "<button type='button' data-n='"+n+"' aria-label='"+n+(n===1?" Stern":" Sterne")+"'>"+STERN+"</button>"; }).join("");
+  $("tbW").innerHTML=TBW.map(function(w){ return "<button type='button'>"+w+"</button>"; }).join("");
+  $("tbS").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; tbE.sterne=+b.dataset.n===tbE.sterne?0:+b.dataset.n; tbE.anders=true; tbS(); });
+  $("tbW").addEventListener("click",function(e){ var b=e.target.closest("button"), w, i; if(!b) return; w=b.textContent; i=tbE.worte.indexOf(w); if(i<0) tbE.worte.push(w); else tbE.worte.splice(i,1); tbE.anders=true; tbW(); });
+  $("tbN").addEventListener("input",function(){ tbE.notiz=$("tbN").value; tbE.anders=true; });
+  $("tbZ").addEventListener("input",function(){ if($("tbZ").value){ tbE.zeit=$("tbZ").value; tbE.anders=true; } });
+  $("tbP").addEventListener("click",function(e){
+    var b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.f==="weg"){ tbE.foto=null; tbE.anders=true; tbFoto(); } else $(b.dataset.f).click();
+  });
+  ["tbKam","tbGal"].forEach(function(k){ $(k).addEventListener("change",function(){
+    var f=$(k).files[0], e=tbE; $(k).value=""; if(!f||!e) return;
+    tbFehl(""); $("tbOk").disabled=true; $("tbP").innerHTML="<div class='wart'>Foto wird verkleinert</div>";
+    klein(f).then(function(b){ e.foto=b; e.anders=true; },function(){ if(tbE===e) tbFehl("Dieses Bild lässt sich hier nicht öffnen. Nimm am besten ein JPG oder PNG."); }).then(function(){ if(tbE===e){ $("tbOk").disabled=false; tbFoto(); } });
+  }); });
+  $("tbNo").addEventListener("click",function(){ tbE=null; $("tbEd").close(); });
+  $("tbOk").addEventListener("click",function(){
+    var e={id:tbE.id,zeit:tbE.zeit,rezept:tbE.rezept,sterne:tbE.sterne,worte:tbE.worte,notiz:tbE.notiz.trim(),foto:tbE.foto};
+    $("tbOk").disabled=true;
+    tbTu("readwrite",function(s){ return s.put(e); }).then(function(){
+      tbE=null; $("tbEd").close();
+      if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(function(){});
+      return tbZeig().then(function(){ if($("tbV").open) tbAnsicht(e.id); });
+    },function(){ $("tbOk").disabled=false; tbFehl("Speichern ging nicht. Vielleicht ist der Speicher voll oder du bist in einem privaten Fenster."); });
+  });
+  $("tbNeu").addEventListener("click",function(){ tbForm(); });
+  $("tbPlus").addEventListener("click",function(){ tbForm(); });
+  $("tbOffen").addEventListener("click",tbZeig);
+  $("tbLb").addEventListener("click",function(e){ var b=e.target.closest("button[data-i]"); if(b) tbAnsicht(b.dataset.i); });
+  $("tbBe").addEventListener("click",function(){ tbForm(tbFind(tbVi)); });
+  $("tbDel").addEventListener("click",function(){
+    var e=tbFind(tbVi); if(!e) return;
+    ask("Eintrag vom "+tbTag(e.zeit,1)+" löschen?","Löschen",function(){ tbTu("readwrite",function(s){ return s.delete(e.id); }).then(function(){ $("tbV").close(); tbZeig(); },function(){}); });
+  });
+  $("tbNoch").addEventListener("click",function(){
+    var e=tbFind(tbVi); if(!e) return;
+    nimm(e.rezept);
+    if(!(schedule(state,new Date(state.eat)).start>=Date.now())){ state.eat=""; renew(state); }
+    $("tbV").close(); $("tbL").close(); pushToUI(); update();
+    if(tabs()) go("rezept"); else window.scrollTo(0,0);
+    wakeTip("Rezept geladen");
+  });
+  ["tbV","tbL"].forEach(function(k){
+    $(k).querySelector(".zu").addEventListener("click",function(){ $(k).close(); });
+    $(k).addEventListener("click",function(e){ if(e.target===$(k)) $(k).close(); });
+  });
+  function tbRaus(l){
+    return Promise.all(l.map(function(e){ return new Promise(function(ok,nein){
+      if(!e.foto) return ok(e);
+      var f=new FileReader(); f.onload=function(){ ok(Object.assign({},e,{foto:f.result})); }; f.onerror=function(){ nein(f.error); }; f.readAsDataURL(e.foto);
+    }); }));
+  }
+  function tbRein(l){
+    if(!Array.isArray(l)||!l.length) return Promise.resolve(0);
+    return tbAlle().then(function(da){
+      var gibt={}, neu=[]; da.forEach(function(e){ gibt[e.id]=1; });
+      l.forEach(function(x){
+        if(!x||typeof x.id!=="string"||!/^[a-z0-9]{6,40}$/.test(x.id)||gibt[x.id]||!x.rezept||!PRESETS[x.rezept.preset]||!/^\d{4}-\d\d-\d\d$/.test(x.zeit)||isNaN(new Date(x.zeit))) return;
+        var m=/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+\/=]+)$/.exec(x.foto||""), b=null, r=clean(Object.assign({},x.rezept)), a, i, t; delete r.eat;
+        if(m){ try{ t=atob(m[2]); a=new Uint8Array(t.length); for(i=0;i<t.length;i++) a[i]=t.charCodeAt(i); b=new Blob([a],{type:m[1]}); }catch(e){} }
+        gibt[x.id]=1;
+        neu.push({id:x.id,zeit:x.zeit,rezept:r,sterne:Math.max(0,Math.min(5,Math.round(+x.sterne)||0)),worte:Array.isArray(x.worte)?TBW.filter(function(w){ return x.worte.indexOf(w)>=0; }):[],notiz:String(x.notiz||"").slice(0,300),foto:b});
+      });
+      return !neu.length ? 0 : tbTu("readwrite",function(s){ neu.forEach(function(e){ s.put(e); }); }).then(function(){ return neu.length; });
+    });
+  }
   $("sichern").addEventListener("click",function(){
     var d=toLocalInput(new Date()).slice(0,10);
-    datei("Pizzaiolo-"+d+".json","application/json",JSON.stringify({app:"pizzaiolo",version:1,datum:d,rezepte:getSaves(),einstellungen:{ofen:ofen,ton:ton,ruhe:ruhe,farben:root.getAttribute("data-linie"),darstellung:root.getAttribute("data-theme")||"auto"}},null,1)).then(function(){ flash($("sichern"),"Gesichert"); },function(){});
+    tbAlle().catch(function(){ return []; }).then(tbRaus).then(function(l){ return datei("Pizzaiolo-"+d+".json","application/json",JSON.stringify({app:"pizzaiolo",version:2,datum:d,rezepte:getSaves(),tagebuch:l,einstellungen:{ofen:ofen,ton:ton,ruhe:ruhe,farben:root.getAttribute("data-linie"),darstellung:root.getAttribute("data-theme")||"auto"}},null,1)); }).then(function(){ flash($("sichern"),"Gesichert"); },function(){});
   });
   $("laden").addEventListener("click",function(){ if(APP.load) APP.load().then(einlesen,function(){}); else $("datei").click(); });
   function gleich(a,b){ function s(x){ var o=clean(Object.assign(fresh(PRESETS[x.preset]?x.preset:"neapel"),x)); delete o.eat; return JSON.stringify(Object.keys(o).sort().map(function(k){ return [k,o[k]]; })); } return s(a)===s(b); }
@@ -2191,7 +2436,10 @@ html.quer .erdlg #erTx{padding:6px 0 10px}
       e=d.einstellungen||{}; einstellungen(e); merkEin(); einUI(); melde();
       [["themeSeg","m",e.darstellung],["lineSeg","l",e.farben]].forEach(function(x){ each($(x[0]).children,function(b){ if(b.dataset[x[1]]===x[2]) b.click(); }); });
       render(); fitted=""; fit();
-      wakeTip(n===0?"Alle Rezepte waren schon da":n===1?"1 Rezept geladen":n+" Rezepte geladen");
+      tbRein(d.tagebuch).then(function(m){
+        var t=(n?[n===1?"1 Rezept":n+" Rezepte"]:[]).concat(m?[m===1?"1 Tagebucheintrag":m+" Tagebucheinträge"]:[]).join(" und ");
+        wakeTip(t?t+" geladen":"Alles war schon da");
+      },function(){ wakeTip("Das Tagebuch konnte nicht geladen werden"); });
     }catch(e){ wakeTip("Das ist keine Pizzaiolo-Datei"); }
   }
   window.addEventListener("meldungen-gesperrt",function(){
@@ -2328,7 +2576,7 @@ html.quer .erdlg #erTx{padding:6px 0 10px}
     var a=layMode==="desk" ? [$("colA").scrollHeight,$("colB").scrollHeight,LN.inputs.n.offsetHeight,LN.results.n.offsetHeight,LN.sug.n.offsetHeight,LN.bandHead.n.offsetHeight] : [curTab,wrapEl.offsetHeight,$("dock").offsetTop,chartEl.offsetHeight];
     return a.concat(layMode,window.innerWidth,window.innerHeight).join();
   }
-  function typing(){ var e=document.activeElement; return (tabs()||matchMedia("(pointer:coarse)").matches) && !!e && e.tagName==="INPUT" && e.type!=="range" && window.innerWidth===fitW && window.innerHeight<fitH-120; }
+  function typing(){ var e=document.activeElement; return (tabs()||matchMedia("(pointer:coarse)").matches) && !!e && (e.tagName==="TEXTAREA" || e.tagName==="INPUT" && e.type!=="range") && window.innerWidth===fitW && window.innerHeight<fitH-120; }
   function fit(){
     if(typing()||sizes()===fitted) return;
     var st=$("stages"), sv=$("saves");
