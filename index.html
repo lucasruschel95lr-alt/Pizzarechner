@@ -489,7 +489,7 @@ html.tabs .ghead{display:flex;justify-content:space-between;gap:16px;padding:0 8
 .ghead b{display:block;font-size:26px;line-height:32px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ghead b.late{color:var(--warn)}
 .ghead div+div{text-align:right}
-html.tabs #ballC{display:block;position:absolute;pointer-events:none;top:calc(var(--gy) + 4px);width:auto;height:min(96px,calc(var(--gs) - 2px))}
+html.tabs #ballC{display:block;position:absolute;pointer-events:none;top:calc(var(--gy) + 4px);width:auto;height:var(--gh)}
 #ballC{aspect-ratio:110/86}
 .ball canvas{position:absolute;left:-27.273%;top:-34.884%;width:154.546%;height:134.884%;pointer-events:none}
 .gr{display:none}
@@ -1947,9 +1947,18 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     var ms=0.5; while(n*ms<m*1.05) ms*=2;
     var top=Math.min(Tmax,Math.max(20,Tmx,m/ms*10)+2.5);
     function YM(v){ return Y(v/ms*10); }
-    var gs=f1(Y(10)-Y(20)), jw=Math.min(96,gs-2)*110/86, jx=X(CH.segs.filter(function(q){ return q.ph!=="pre"; })[0].a);
-    jx=jx+20+jw<=pl+w-8?jx+20:Math.max(pl+4,jx-jw-12);
-    chartEl.style.setProperty("--gy",f1(Y(20))+"px"); chartEl.style.setProperty("--gs",gs+"px"); $("ballC").style.left=f1(jx)+"px";
+    var gs=f1(Y(10)-Y(20)), jh=Math.min(96,gs-2), M0=CH.segs.filter(function(q){ return q.ph!=="pre"; }), j0=X(M0[0].a), jk=CH.segs.filter(function(q){ return q.ph==="cold"; })[0], jp=Y(20)+4, jx=null, jw, jq, jr;
+    function platz(q,lo){
+      var b=jh*q*110/86, x;
+      for(x=pl+w-8-b;x>=lo;x--) if(YM(at(pts,t0+(x+b*.91-pl)/w*span))>=jp+jh*q*.92+6) return [Math.min(j0+20,(lo+x)/2),q];
+      return null;
+    }
+    function links(q,x){ return Math.min(j0+20,x+6-jh*q*.093); }
+    for(jq=1;jq>(jk?.69:.99)&&!jr;jq-=.05) jr=platz(jq,links(jq,X((jk||M0[0])[jk?"a":"b"])));
+    if(!jr&&M0[0]===CH.segs[0]) for(jq=1;jq>.54&&!jr;jq-=.05) jr=platz(jq,pl+4);
+    if(jr){ jx=jr[0]; jh*=jr[1]; }
+    jw=jh*110/86; if(jx===null) jx=Math.max(pl+4,j0-jw-12);
+    chartEl.style.setProperty("--gy",f1(Y(20))+"px"); chartEl.style.setProperty("--gh",f1(jh)+"px"); $("ballC").style.left=f1(jx)+"px";
     var o=[], y0=f1(Y(0)), i;
     o.push("<svg width='"+W+"' height='"+H+"' viewBox='0 0 "+W+" "+H+"' aria-hidden='true'>");
     o.push("<defs><pattern id='hatch' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect class='hatch' width='2.4' height='6'/></pattern></defs>");
@@ -1989,7 +1998,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       if(ov.length) o.push("<path class='ripe over' d='"+pth(ov)+"'/>");
     }
     var rects=[[pl,yr-1,pl+w,yr+1]], names=[];
-    if(tabs()) rects.push([jx,Y(20)+4,jx+jw,Y(10)]);
+    if(tabs()) rects.push([jx+jw*.05,jp,jx+jw*.95,Y(10)]);
     CH.segs.forEach(function(q){
       if(q.ph==="mix") return;
       var x0=X(q.a), x1=X(q.b), wd=x1-x0, hs=fmtH((q.b-q.a)/3600000).replace(" ",NB), full=q.name+" "+hs;
@@ -2002,12 +2011,14 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       names.push("<text class='sl "+q.ph+"' x='"+f1(c)+"' y='"+f1(y)+"' text-anchor='middle'>"+txt+"</text>");
     });
     var wide=CH.segs.filter(function(q){ return q.model && X(q.b)-X(q.a)>90; }).sort(function(a,b){ return (b.b-b.a)-(a.b-a.a); }), spot=null;
-    wide.some(function(q){
-      return [tabs()?.88:.72,.8,.7,.6,.5].some(function(k){
-        var t=q.a+(q.b-q.a)*k, x=X(t), y=YM(at(pts,t))-9;
-        if(!spot) spot=[x,y];
-        if(rects.some(function(r){ return x>r[0] && x-34<r[2] && y+3>r[1] && y-11<r[3]; })) return false;
-        spot=[x,y]; return true;
+    [0,1].some(function(u){
+      return (!u||tabs())&&wide.some(function(q){
+        return (tabs()?[.88,.8,.7,.6,.5,.94,.98]:[.72,.8,.7,.6,.5]).some(function(k){
+          var t=q.a+(q.b-q.a)*k, x=X(t), y=u?YM(at(pts,t-36/w*span))+16:YM(at(pts,t))-9;
+          if(!spot) spot=[x,y];
+          if(rects.some(function(r){ return x>r[0] && x-34<r[2] && y+3>r[1] && y-11<r[3]; })) return false;
+          spot=[x,y]; return true;
+        });
       });
     });
     if(spot) o.push("<text class='sl ripeL' x='"+f1(spot[0])+"' y='"+f1(spot[1])+"' text-anchor='end'>Reife</text>");
