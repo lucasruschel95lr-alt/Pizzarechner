@@ -762,8 +762,11 @@ html.tabs .kopf span{display:none}
 html.tabs .kopf svg{width:23px;height:23px}
 html.tabs .kopf[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 html.quer .kopf{width:36px;height:36px}
-html.tabs #zahn{border-color:transparent;background:none;color:var(--muted);margin-right:-10px}
-html.tabs #zahn[aria-pressed="true"]{color:var(--accent-tx)}
+html.tabs #zahn{position:relative;border:0;background:none;color:var(--ink-2);margin-right:-4px}
+html.tabs #zahn::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg-2)}
+html.tabs #zahn svg{position:relative;width:19px;height:19px}
+html.tabs #zahn[aria-pressed="true"]{color:var(--paper)}
+html.tabs #zahn[aria-pressed="true"]::before{background:var(--ink)}
 html.tabs #tbOffen{display:none}
 html.tabs #zahn{display:inline-flex}
 html.tabs .tabbar [data-tab="mehr"]{display:none}
