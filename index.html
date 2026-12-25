@@ -1790,6 +1790,6 @@ html.desk .c4 .num input{field-sizing:content;width:auto!important}
   $("dock").addEventListener("click",function(){ if(tabs()) go("rezept"); else $("recipe").scrollIntoView({behavior:"smooth",block:"start"}); });
 })();
 </script>
-<script>if("serviceWorker" in navigator && /^https?:/.test(location.protocol)) addEventListener("load",function(){ navigator.serviceWorker.register("sw.js"); });</script>
+<script>if("serviceWorker" in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js");</script>
 </body>
 </html>
