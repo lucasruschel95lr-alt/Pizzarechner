@@ -931,6 +931,50 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   #tbEd .tbw{grid-row:2}
   #tbEd textarea{grid-row:3}
 }
+.sets{gap:12px 20px;margin-top:16px}
+.sg,.sg .seg,.sg .btn{min-width:0}
+html:not(.tabs) .sg{display:contents}
+.sch{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rst .btn{width:100%}
+.wahlw{display:inline-flex;align-items:center;min-width:0;max-width:100%;height:44px;padding:0 30px 0 13px;border:solid transparent;border-width:3px 0;border-radius:var(--r-ctl)/calc(var(--r-ctl) + 3px);color:var(--ink);font:inherit;font-size:15px;font-weight:600;white-space:nowrap;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23877968' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E") right 7px center/20px 20px no-repeat var(--bg-2);background-clip:padding-box;-webkit-tap-highlight-color:transparent}
+.wmenu{position:fixed;inset:auto;margin:0;padding:5px;max-width:calc(100vw - 24px);border:1px solid var(--line-2);border-radius:14px;background:var(--paper);color:var(--ink);box-shadow:var(--sh-dock)}
+.wmenu::backdrop{background:none}
+.wmenu button{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;height:44px;padding:0 10px 0 12px;border:0;border-radius:var(--r-ctl);background:none;color:var(--ink);font:inherit;font-size:15px;font-weight:500;text-align:left;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wmenu button+button{margin-top:2px}
+.wmenu button[aria-selected="true"]{background:var(--bg-2);font-weight:600}
+.wmenu svg{flex:none;width:18px;height:18px;visibility:hidden}
+.wmenu button[aria-selected="true"] svg{visibility:visible}
+@media (hover:hover){.wmenu button:hover{background:var(--bg-2)}}
+html:not(.tabs) .wmenu button{height:38px}
+html:not(.tabs) .sets{gap:10px 20px}
+html:not(.tabs) .set:not(.rst){display:flex;align-items:center;justify-content:space-between;gap:8px;height:44px;border-bottom:1px solid var(--line)}
+html:not(.tabs) .set .lab{margin:0;font-size:15px;color:var(--ink-2)}
+html:not(.tabs) .dat{flex:none}
+html:not(.tabs) .set:has(.dat){border:0}
+html:not(.tabs) .dat .btn{height:36px;padding:0 10px;font-size:14px;white-space:nowrap}
+html:not(.tabs) .rst .btn{height:44px}
+html:not(.tabs) #setWach,html:not(.tabs) #setRuhe{display:none}
+html.tabs .store .sets{display:grid;grid-template-columns:minmax(0,1fr);gap:12px!important;margin:0!important;max-width:none}
+html.tabs .sg{padding:0 14px;border-radius:var(--r-card);background:var(--paper);box-shadow:var(--sh-paper)}
+html.tabs .sg .set{display:flex!important;align-items:center;justify-content:space-between;gap:10px;min-height:52px}
+html.tabs .sg .set[hidden]{display:none!important}
+html.tabs .sg .set+.set{border-top:1px solid var(--line)}
+html.tabs .sg .lab{flex:none;font-size:15.5px;font-weight:500;color:var(--ink)}
+html.tabs .sg .lab small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
+html.tabs .sg .sw{padding:0}
+html.tabs .sg .sw i{width:44px;height:26px}
+html.tabs .sg .sw i::after{width:22px;height:22px}
+html.tabs .sg .sw[aria-checked="true"] i::after{transform:translateX(18px)}
+html.tabs .sg .dat{flex:0 1 auto;gap:6px}
+html.tabs .sg .dat .btn{flex:none;height:44px;padding:0 13px;font-size:14.5px}
+html.tabs .sg .ruhe{gap:6px}
+html.tabs .sg .ruhe .dt{flex:none;width:76px;padding:0;height:44px;border-color:transparent;background:none;font-size:15px}
+html.tabs .sg .ruhe .dt+span{margin:0 -4px}
+html.tabs .rst .btn{justify-content:flex-start;gap:10px;height:51px;padding:0;border:0;background:none;box-shadow:none;font-size:15.5px;font-weight:500;color:var(--accent-tx)}
+html[lang="en"].quer .tabbar button{flex-basis:76px;font-size:10px}
+html[lang="en"].tabs #tbW .nt,html[lang="en"] #tbW .nt{grid-template-columns:68px minmax(0,1fr)}
+html[lang="en"] .nt,html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 66px}
+html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
 </style>
 </head>
 <body>
@@ -1054,7 +1098,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
 
   <section class="plan" id="sec-plan" aria-labelledby="h-plan">
     <div class="sheet plan-sheet">
-      <div class="plan-head"><h2 class="h2" id="h-plan">Anleitung</h2><button class="btn sm erin" id="erin" type="button" hidden></button><button class="btn sm wake" id="wake" type="button" aria-label="Bildschirm an lassen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/><g class="sun"><circle cx="12" cy="10.5" r="1.9"/><path d="M12 6.2v.6M12 14.2v.6M7.9 10.5h.4M15.7 10.5h.4M9.2 7.7l.4.4M14.4 12.9l.4.4M9.2 13.3l.4-.4M14.4 8.1l.4-.4"/></g></svg><span>Bildschirm an lassen</span></button></div>
+      <div class="plan-head"><h2 class="h2" id="h-plan">Anleitung</h2><button class="btn sm erin" id="erin" type="button" hidden></button><button class="btn sm wake" id="wake" type="button" aria-label="Bildschirm anlassen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/><g class="sun"><circle cx="12" cy="10.5" r="1.9"/><path d="M12 6.2v.6M12 14.2v.6M7.9 10.5h.4M15.7 10.5h.4M9.2 7.7l.4.4M14.4 12.9l.4.4M9.2 13.3l.4-.4M14.4 8.1l.4-.4"/></g></svg><span>Bildschirm anlassen</span></button></div>
       <ol class="steps" id="steps"></ol>
     </div>
     <aside class="tips-box"><h3>Tipps</h3><ul class="tips" id="tips"></ul></aside>
@@ -1067,17 +1111,21 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       <button class="btn primary" id="saveBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><span>Speichern</span></button>
     </div>
     <ul class="saves" id="saves"></ul></div><h2 class="h2" id="h-ein">Einstellungen</h2>
-    <div class="reset-row">
-      <button class="btn" id="reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg>Auf Standard zurücksetzen</button>
-    </div>
     <div class="sets" id="sets">
-      <div class="set" id="setTon" hidden><span class="lab" id="tonLbl">Erinnerungen</span><div class="seg" id="tonSeg" role="group" aria-labelledby="tonLbl"><button type="button" data-t="ton">Ton</button><button type="button" data-t="vib">Vibration</button><button type="button" data-t="stumm">Stumm</button></div></div>
-      <div class="set" id="setRuhe" hidden><span class="lab">Ruhezeit</span><div class="ruhe"><input class="dt" id="ruheA" type="time" aria-label="Ruhezeit von"><span>bis</span><input class="dt" id="ruheB" type="time" aria-label="Ruhezeit bis"></div></div>
-      <div class="set"><span class="lab" id="ofenLbl">Mein Ofen</span><div class="seg" id="ofenSeg" role="group" aria-labelledby="ofenLbl"><button type="button" data-o="beide">Beide</button><button type="button" data-o="pizza">Pizzaofen</button><button type="button" data-o="haus">Haushaltsofen</button></div></div>
-      <div class="set"><span class="lab" id="lineLbl">Farben</span><div class="seg" id="lineSeg" role="group" aria-labelledby="lineLbl"><button type="button" data-l="flagge">Nach Pizzastil</button><button type="button" data-l="grau">Neutral</button></div></div>
-      <div class="set"><span class="lab" id="themeLbl">Darstellung</span><div class="seg" id="themeSeg" role="group" aria-labelledby="themeLbl"><button type="button" data-m="auto">Automatisch</button><button type="button" data-m="light">Hell</button><button type="button" data-m="dark">Dunkel</button></div></div>
-      <div class="set" id="setWach" hidden><span class="lab" id="wachLbl">Bildschirm</span><div class="seg" id="wachSeg" role="group" aria-labelledby="wachLbl"><button type="button" data-w="aus">Normal</button><button type="button" data-w="an">Bleibt an</button></div></div>
-      <div class="set"><span class="lab" id="datLbl">Daten</span><div class="dat" role="group" aria-labelledby="datLbl"><button class="btn" id="sichern" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/></svg><span>Sichern</span></button><button class="btn" id="laden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9M5 19.5h14"/></svg><span>Laden</span></button><input id="datei" type="file" accept=".json,application/json" hidden></div></div>
+      <div class="sg">
+        <div class="set"><span class="lab" id="sprLbl">Sprache</span><button class="wahlw" type="button" data-w="sprSeg" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sprLbl sprSegB"><span id="sprSegB"></span></button><select id="sprSeg" aria-labelledby="sprLbl" hidden><option value="de">Deutsch</option><option value="en">English</option></select></div>
+        <div class="set"><span class="lab" id="lineLbl">Design</span><button class="wahlw" type="button" data-w="lineSeg" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lineLbl lineSegB"><span id="lineSegB"></span></button><select id="lineSeg" aria-labelledby="lineLbl" hidden><option value="flagge">Nach Pizzastil</option><option value="grau">Neutral</option></select></div>
+        <div class="set"><span class="lab" id="themeLbl">Darstellung</span><button class="wahlw" type="button" data-w="themeSeg" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="themeLbl themeSegB"><span id="themeSegB"></span></button><select id="themeSeg" aria-labelledby="themeLbl" hidden><option value="auto">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div>
+      </div>
+      <div class="sg">
+        <div class="set"><span class="lab" id="ofenLbl">Mein Ofen</span><button class="wahlw" type="button" data-w="ofenSeg" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ofenLbl ofenSegB"><span id="ofenSegB"></span></button><select id="ofenSeg" aria-labelledby="ofenLbl" hidden><option value="beide">Beide</option><option value="pizza">Pizzaofen</option><option value="haus">Haushaltsofen</option></select></div>
+        <div class="set sch" id="setWach" hidden><span class="lab" id="wachLbl">Bildschirm anlassen</span><button class="sw" id="wachSw" type="button" role="switch" aria-checked="false" aria-labelledby="wachLbl"><i></i></button></div>
+        <div class="set" id="setRuhe" hidden><span class="lab">Ruhezeit<small>Erinnerungen ohne Ton</small></span><div class="ruhe"><input class="dt" id="ruheA" type="time" aria-label="Ruhezeit von"><span>bis</span><input class="dt" id="ruheB" type="time" aria-label="Ruhezeit bis"></div></div>
+      </div>
+      <div class="sg">
+        <div class="set"><span class="lab" id="datLbl">Daten</span><div class="dat" role="group" aria-labelledby="datLbl"><button class="btn" id="sichern" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19.5h14"/></svg><span>Sichern</span></button><button class="btn" id="laden" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9M5 19.5h14"/></svg><span>Laden</span></button><input id="datei" type="file" accept=".json,application/json" hidden></div></div>
+        <div class="set rst"><button class="btn" id="reset" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4h4"/></svg><span>Auf Standard zurücksetzen</span></button></div>
+      </div>
     </div>
   </section>
 
@@ -1086,6 +1134,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
 <nav class="tabbar" id="tabbar" aria-label="Bereiche"><button type="button" data-tab="rezept" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7h10.5M8.5 12h10.5M8.5 17h10.5M4.6 7h.01M4.6 12h.01M4.6 17h.01"/></svg><span>Rezept</span></button><button type="button" data-tab="teig" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7.5h7M16.5 7.5h3M4.5 16.5h3M12.5 16.5h7"/><circle cx="14" cy="7.5" r="2.4"/><circle cx="10" cy="16.5" r="2.4"/></svg><span>Teig</span></button><button type="button" data-tab="gaer" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5v15h15"/><path d="M7.5 15.5l3.5-4 3 2 4.5-6.5"/></svg><span>Gärung</span></button><button type="button" data-tab="plan" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Anleitung</span></button><button type="button" data-tab="tage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.8C10.3 5.4 7.6 4.8 4 5v13.3c3.6-.2 6.3.4 8 1.7 1.7-1.3 4.4-1.9 8-1.7V5c-3.6-.2-6.3.4-8 1.8zM12 6.8V20"/></svg><span>Tagebuch</span></button><button type="button" data-tab="mehr" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Mehr</span></button></nav>
 <dialog class="dlg" id="dlg"><p id="dlgText"></p><div class="dlg-btns"><button class="btn" id="dlgNo" type="button">Abbrechen</button><button class="btn primary" id="dlgOk" type="button">OK</button></div></dialog>
 <dialog class="dlg erdlg" id="erDlg" aria-labelledby="erH"><h2 class="h2" id="erH"></h2><ul id="erList"></ul><p id="erTx"></p><div class="dlg-btns"><button class="btn" id="erNo" type="button"></button><button class="btn primary" id="erOk" type="button"></button></div></dialog>
+<dialog class="wmenu" id="wMenu"><div role="listbox" id="wList"></div></dialog>
 <dialog class="dlg tbd" id="tbEd" aria-labelledby="tbEh"><div class="tbo"><h2 class="h2" id="tbEh"></h2><input class="dt" id="tbZ" type="date" aria-label="Tag"></div><div class="tbb"><p class="tbr" id="tbR"></p><div class="tbp" id="tbP"></div><input id="tbKam" type="file" accept="image/*" capture="environment" hidden><input id="tbGal" type="file" accept="image/*" hidden><div class="tbst"><div class="tbs" id="tbS" role="group" aria-label="Sterne"></div><output id="tbSt"></output></div><div class="tbw" id="tbW" role="group" aria-label="Bewertung"></div><textarea class="txt" id="tbN" rows="2" maxlength="300" placeholder="Notiz, z. B. Mehl oder Belag" aria-label="Notiz"></textarea><p class="warn" id="tbF" role="alert" hidden></p></div><div class="dlg-btns"><button class="btn" id="tbNo" type="button">Abbrechen</button><button class="btn primary" id="tbOk" type="button">Speichern</button></div></dialog>
 <dialog class="dlg tbd" id="tbV" aria-labelledby="tbVh"><div class="tbo"><h2 class="h2" id="tbVh"></h2><button class="btn zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tbb" id="tbVb"></div><div class="dlg-btns"><button class="btn quiet del" id="tbDel" type="button" aria-label="Löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button><button class="btn" id="tbBe" type="button">Bearbeiten</button><button class="btn primary" id="tbNoch" type="button">Nochmal backen</button></div></dialog>
 <dialog class="dlg tbd" id="tbL" aria-labelledby="tbLh"><div class="tbo"><h2 class="h2" id="tbLh">Backtagebuch</h2><button class="btn" id="tbPlus" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Eintrag</button><button class="btn zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tbb" id="tbLb"></div></dialog>
@@ -1097,10 +1146,10 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   var BAKE_NEAPEL = "Teigling in Semola (oder Mehl) wenden. Mit den Fingerspitzen von der Mitte nach außen drücken und rundum ca. 2 cm Rand frei lassen – so wandert die Luft in den Rand (Cornicione). Dann über die Handrücken drehend auf ca. 30 cm weiten. Belegen, auf den Pizzaschieber ziehen und dabei auf die gewünschte Größe bringen. Backen: im Pizzaofen 60–90 s, im Haushaltsofen ca. 5–8 min.";
   var HEAT_NEAPEL = "Pizzaofen auf 430–480 °C vorheizen. Haushaltsofen: höchste Stufe mit Pizzastein/-stahl, ca. 45–60 min vorheizen.";
   var PRESETS = {
-    neapel: {name:"Neapolitanisch", hydration:70, salt:3,   yeast:0.4,  oil:0,   sugar:0, weight:280, count:4, bake:BAKE_NEAPEL, heat:HEAT_NEAPEL},
-    rom:    {name:"Römisch",        hydration:62, salt:3,   yeast:0.4,  oil:3.5, sugar:0, weight:280, count:4, bake:"Teigling in Semola (oder Mehl) wenden. Mit den Fingerspitzen bis an den Rand flach drücken und sehr dünn (ca. 2–3 mm) auf ca. 30 cm ausziehen, optional mit dem Nudelholz. Kein ausgeprägter Rand – so wird sie knusprig. Belegen, auf den Pizzaschieber ziehen (oder aufs Blech legen). Backen: im Pizzaofen ca. 3–5 min, im Haushaltsofen ca. 10–15 min, bis der Boden goldbraun ist.", heat:"Pizzaofen auf ca. 330–370 °C vorheizen. Haushaltsofen: 250–280 °C mit Pizzastein/-stahl oder Blech, ca. 45–60 min vorheizen."},
-    ny:     {name:"New York",       hydration:63, salt:2.5, yeast:0.4,  oil:2,   sugar:2, weight:320, count:4, bake:"Teigling in Semola (oder Mehl) wenden. Mit den Fingerspitzen flach drücken und rundum ca. 1 cm Rand lassen. Dann über die Handrücken drehend auf ca. 35 cm weiten. Belegen, auf den Pizzaschieber ziehen und dabei auf die gewünschte Größe bringen. Backen: im Pizzaofen ca. 3–5 min, im Haushaltsofen ca. 6–10 min.", heat:"Pizzaofen auf ca. 300–350 °C vorheizen. Haushaltsofen: 260–290 °C mit Pizzastein/-stahl oder Blech, ca. 45–60 min vorheizen."},
-    pan:    {name:"Pan Pizza", short:"Pan", pan:true, hydration:70, salt:2.5, yeast:0.4, oil:2, sugar:0, weight:280, count:1, bake:"Den Teig in der Pfanne ohne Belag ca. 4 min vorbacken, damit die Mitte nicht feucht bleibt. Dann Tomatensoße und geriebenen, trockenen Mozzarella bis ganz an den Rand verteilen – dort wird der Käse knusprig. Fertig backen: im Pizzaofen ca. 7–10 min, im Haushaltsofen ca. 10–14 min, bis der Käse am Rand dunkel goldbraun ist. Pizza am Rand lösen und den Boden prüfen: Ist er noch blass, die Pfanne 1–3 min auf den Herd stellen. Auf einem Gitter kurz abkühlen lassen.", heat:"Pizzaofen auf ca. 260–290 °C vorheizen. Haushaltsofen: höchste Stufe (250–280 °C) mit Pizzastein/-stahl oder Blech, ca. 45–60 min vorheizen."}
+    neapel: {name:"Neapolitanisch", hydration:70, salt:3,   yeast:0.4,  oil:0,   sugar:0, weight:280, count:4, bake:BAKE_NEAPEL, heat:HEAT_NEAPEL, bakeEn:"Coat the dough ball with semolina (or flour). Press from the center outward with your fingertips, leaving a rim of about 2 cm all around. This pushes the air into the rim (cornicione). Then stretch it over the backs of your hands, turning as you go, to about 30 cm. Add the toppings, slide it onto the peel, and pull it to its final size. Bake: in a pizza oven 60–90 s, in a home oven about 5–8 min.", heatEn:"Pizza oven: preheat to 430–480 °C. Home oven: highest setting with a pizza stone or steel, preheat for about 45–60 min."},
+    rom:    {name:"Römisch",        hydration:62, salt:3,   yeast:0.4,  oil:3.5, sugar:0, weight:280, count:4, bake:"Teigling in Semola (oder Mehl) wenden. Mit den Fingerspitzen bis an den Rand flach drücken und sehr dünn (ca. 2–3 mm) auf ca. 30 cm ausziehen, optional mit dem Nudelholz. Kein ausgeprägter Rand – so wird sie knusprig. Belegen, auf den Pizzaschieber ziehen (oder aufs Blech legen). Backen: im Pizzaofen ca. 3–5 min, im Haushaltsofen ca. 10–15 min, bis der Boden goldbraun ist.", heat:"Pizzaofen auf ca. 330–370 °C vorheizen. Haushaltsofen: 250–280 °C mit Pizzastein/-stahl oder Blech, ca. 45–60 min vorheizen.", bakeEn:"Coat the dough ball with semolina (or flour). Press flat right to the edge with your fingertips and stretch very thin (about 2–3 mm) to about 30 cm, with a rolling pin if you like. Leave no raised rim: that’s what makes it crispy. Add the toppings and slide it onto the peel (or place it on a baking sheet). Bake: in a pizza oven about 3–5 min, in a home oven about 10–15 min, until the bottom is golden brown.", heatEn:"Pizza oven: preheat to about 330–370 °C. Home oven: 250–280 °C with a pizza stone, steel, or baking sheet, preheat for about 45–60 min."},
+    ny:     {name:"New York",       hydration:63, salt:2.5, yeast:0.4,  oil:2,   sugar:2, weight:320, count:4, bake:"Teigling in Semola (oder Mehl) wenden. Mit den Fingerspitzen flach drücken und rundum ca. 1 cm Rand lassen. Dann über die Handrücken drehend auf ca. 35 cm weiten. Belegen, auf den Pizzaschieber ziehen und dabei auf die gewünschte Größe bringen. Backen: im Pizzaofen ca. 3–5 min, im Haushaltsofen ca. 6–10 min.", heat:"Pizzaofen auf ca. 300–350 °C vorheizen. Haushaltsofen: 260–290 °C mit Pizzastein/-stahl oder Blech, ca. 45–60 min vorheizen.", bakeEn:"Coat the dough ball with semolina (or flour). Press flat with your fingertips, leaving a rim of about 1 cm all around. Then stretch it over the backs of your hands, turning as you go, to about 35 cm. Add the toppings, slide it onto the peel, and pull it to its final size. Bake: in a pizza oven about 3–5 min, in a home oven about 6–10 min.", heatEn:"Pizza oven: preheat to about 300–350 °C. Home oven: 260–290 °C with a pizza stone, steel, or baking sheet, preheat for about 45–60 min."},
+    pan:    {name:"Pan Pizza", short:"Pan", pan:true, hydration:70, salt:2.5, yeast:0.4, oil:2, sugar:0, weight:280, count:1, bake:"Den Teig in der Pfanne ohne Belag ca. 4 min vorbacken, damit die Mitte nicht feucht bleibt. Dann Tomatensoße und geriebenen, trockenen Mozzarella bis ganz an den Rand verteilen – dort wird der Käse knusprig. Fertig backen: im Pizzaofen ca. 7–10 min, im Haushaltsofen ca. 10–14 min, bis der Käse am Rand dunkel goldbraun ist. Pizza am Rand lösen und den Boden prüfen: Ist er noch blass, die Pfanne 1–3 min auf den Herd stellen. Auf einem Gitter kurz abkühlen lassen.", heat:"Pizzaofen auf ca. 260–290 °C vorheizen. Haushaltsofen: höchste Stufe (250–280 °C) mit Pizzastein/-stahl oder Blech, ca. 45–60 min vorheizen.", bakeEn:"Pre-bake the dough in the pan without toppings for about 4 min, so the middle doesn’t stay wet. Then spread tomato sauce and grated, dry mozzarella right to the edge, where the cheese turns crispy. Finish baking: in a pizza oven about 7–10 min, in a home oven about 10–14 min, until the cheese at the edge is deep golden brown. Loosen the edge and check the bottom: if it is still pale, put the pan on a stovetop burner for 1–3 min. Let cool briefly on a rack.", heatEn:"Pizza oven: preheat to about 260–290 °C. Home oven: highest setting (250–280 °C) with a pizza stone, steel, or baking sheet, preheat for about 45–60 min."}
   };
   var LOGO = {neapel:"<circle cx='32' cy='32' r='30' fill='#e3a95e'/><ellipse cx='56.8' cy='39.7' rx='2.6' ry='1.4' transform='rotate(107 56.8 39.7)' fill='#9a6328' opacity='.85'/><ellipse cx='44.9' cy='54.6' rx='1.7' ry='1.1' transform='rotate(150 44.9 54.6)' fill='#9a6328' opacity='.85'/><ellipse cx='23.6' cy='56.6' rx='2.9' ry='1.3' transform='rotate(198 23.6 56.6)' fill='#9a6328' opacity='.85'/><ellipse cx='8.5' cy='43.1' rx='1.6' ry='1.0' transform='rotate(244 8.5 43.1)' fill='#9a6328' opacity='.85'/><ellipse cx='7.7' cy='22.9' rx='2.4' ry='1.5' transform='rotate(290 7.7 22.9)' fill='#9a6328' opacity='.85'/><ellipse cx='21.6' cy='8.2' rx='1.8' ry='1.0' transform='rotate(336 21.6 8.2)' fill='#9a6328' opacity='.85'/><ellipse cx='39.4' cy='7.1' rx='2.8' ry='1.2' transform='rotate(376 39.4 7.1)' fill='#9a6328' opacity='.85'/><ellipse cx='54.4' cy='18.8' rx='1.5' ry='1.1' transform='rotate(419 54.4 18.8)' fill='#9a6328' opacity='.85'/><circle cx='32' cy='32' r='21.5' fill='#d12f25'/><ellipse cx='23' cy='25' rx='5.4' ry='4.4' transform='rotate(-25 23 25)' fill='#fff6e8'/><ellipse cx='41' cy='27.50' rx='4.80' ry='4' transform='rotate(30 41 27.50)' fill='#fff6e8'/><ellipse cx='30' cy='42' rx='5.60' ry='4.30' transform='rotate(10 30 42)' fill='#fff6e8'/><circle cx='42.50' cy='40.50' r='3' fill='#fff6e8'/><path transform='translate(32 31) rotate(35) scale(1.05)' d='M0 5.50c-3.40-2.90-3.40-8 0-11 3.40 3 3.40 8.10 0 11z' fill='#2f7a46'/><path transform='translate(21.5 36.5) rotate(-50) scale(0.8)' d='M0 5.50c-3.40-2.90-3.40-8 0-11 3.40 3 3.40 8.10 0 11z' fill='#2f7a46'/><path transform='translate(36 20.5) rotate(100) scale(0.8)' d='M0 5.50c-3.40-2.90-3.40-8 0-11 3.40 3 3.40 8.10 0 11z' fill='#2f7a46'/>",
     rom:"<circle cx='32' cy='32' r='30' fill='#d69b4c'/><ellipse cx='55.4' cy='48.0' rx='2.2' ry='0.8' transform='rotate(124 55.4 48.0)' fill='#8c5a24' opacity='.8'/><ellipse cx='15.3' cy='55.0' rx='1.8' ry='0.7' transform='rotate(216 15.3 55.0)' fill='#8c5a24' opacity='.8'/><ellipse cx='11.4' cy='12.5' rx='2.4' ry='0.8' transform='rotate(313 11.4 12.5)' fill='#8c5a24' opacity='.8'/><ellipse cx='47.7' cy='8.4' rx='1.6' ry='0.7' transform='rotate(393 47.7 8.4)' fill='#8c5a24' opacity='.8'/><circle cx='32' cy='32' r='26.6' fill='#d12f25'/><ellipse cx='21' cy='23' rx='5.6' ry='4.4' transform='rotate(-25 21 23)' fill='#fff6e8'/><ellipse cx='43' cy='25' rx='5' ry='4.1' transform='rotate(30 43 25)' fill='#fff6e8'/><ellipse cx='27' cy='44' rx='5.8' ry='4.4' transform='rotate(10 27 44)' fill='#fff6e8'/><ellipse cx='44.5' cy='42' rx='4.2' ry='3.6' transform='rotate(-15 44.5 42)' fill='#fff6e8'/><path transform='translate(32 32) rotate(35) scale(1.05)' d='M0 5.50c-3.40-2.90-3.40-8 0-11 3.40 3 3.40 8.10 0 11z' fill='#2f7a46'/><path transform='translate(17.5 34.5) rotate(-50) scale(0.8)' d='M0 5.50c-3.40-2.90-3.40-8 0-11 3.40 3 3.40 8.10 0 11z' fill='#2f7a46'/><path transform='translate(36 17.5) rotate(100) scale(0.8)' d='M0 5.50c-3.40-2.90-3.40-8 0-11 3.40 3 3.40 8.10 0 11z' fill='#2f7a46'/>",
@@ -1110,12 +1159,247 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   var KEY = "pizzarechner-v7";
   var NB = " ";
 
+  var spr="de", EN={"Pizzastil":"Pizza style",
+    "Neapolitanisch":"Neapolitan",
+    "Römisch":"Roman",
+    "Backtagebuch":"Pizza journal",
+    "Einstellungen":"Settings",
+    "Tagebuch":"Journal",
+    "Gebacken":"Baked",
+    "Rezepte":"Recipes",
+    "Eintrag":"Entry",
+    "Menge":"Quantity",
+    "Anzahl Teiglinge":"Number of dough balls",
+    "Andere":"Other",
+    "Anzahl":"Number",
+    "Gewicht Teigling":"Dough ball weight",
+    "Verlust-Zuschlag":"Extra for waste",
+    "Teig":"Dough",
+    "in % vom Mehl":"in % of flour",
+    "Hydration (Wasser)":"Hydration (water)",
+    "Hydration Regler":"Hydration slider",
+    "Mehl":"Flour",
+    "Salz":"Salt",
+    "Wasser":"Water",
+    "Frischhefe":"Fresh yeast",
+    "Trockenhefe":"Dry yeast",
+    "Hefe":"Yeast",
+    "Olivenöl":"Olive oil",
+    "Öl":"Oil",
+    "Zucker":"Sugar",
+    "Zucker / Honig":"Sugar / honey",
+    "Zucker/Honig":"Sugar/honey",
+    "Hefeart":"Yeast type",
+    "Frisch":"Fresh",
+    "Trocken":"Dry",
+    "Vorteig":"Preferment",
+    "Ohne":"None",
+    "ohne":"none",
+    "Mehlanteil":"Flour share",
+    " im Vorteig":" in preferment",
+    "Mehlanteil = Anteil vom Gesamtmehl. Die Hefe im Vorteig zählt zur Gesamthefe.":"Flour share = part of the total flour. Yeast in the preferment counts toward the total.",
+    "Sehr fest":"Very firm",
+    "Fest":"Firm",
+    "Weich":"Soft",
+    "Sehr weich":"Very soft",
+    "Hochhydratisiert":"Very wet",
+    "Rezept":"Recipe",
+    "angepasst":"adjusted",
+    "Teiglinge":"Dough balls",
+    "Teig gesamt":"Total dough",
+    "% v. Mehl":"% of flour",
+    "Hauptteig":"Main dough",
+    "komplett":"all of it",
+    "Rezept kopieren":"Copy recipe",
+    "Rezept teilen":"Share recipe",
+    "Kopiert":"Copied",
+    "Nicht möglich":"Not possible",
+    "Drucken":"Print",
+    "Zum Rezept: ":"To the recipe: ",
+    "Gärführung":"Fermentation",
+    "Gärung":"Fermentation",
+    "Gärprofil: Temperatur und Reife über die Zeit":"Fermentation profile: temperature and readiness over time",
+    "Ablauf abspielen":"Play timeline",
+    "Ablauf anhalten":"Pause timeline",
+    "Was ändern":"What to change",
+    "Kühlschrank":"Fridge",
+    "Dauer":"Duration",
+    "Kühlschrank Dauer":"Fridge duration",
+    "Raumtemperatur":"Room temperature",
+    "Raum":"Room",
+    "Raumtemperatur Dauer gesamt":"Room temperature total duration",
+    "Dauer gesamt":"Total duration",
+    "Temperatur Kühlschrank":"Fridge temperature",
+    "Temperatur Raum":"Room temperature ",
+    "Essen":"Eat",
+    "Uhrzeit Essen":"Time to eat",
+    "Tag Essen":"Day to eat",
+    "Reife":"Readiness",
+    "Reife (Modell)":"Readiness (model)",
+    "reif":"ready",
+    "überreif":"overproofed",
+    "stark überreif":"badly overproofed",
+    "eher überreif":"may overproof",
+    "reift langsamer":"ferments slower",
+    "folgt der Gärführung":"follows the fermentation plan",
+    "passt zur Gärführung":"fits the fermentation plan",
+    "Bitte eine Gärzeit eingeben.":"Please enter a fermentation time.",
+    "Modell":"Model",
+    "Stockgare":"Bulk fermentation",
+    "Stückgare":"Final proof",
+    "Kneten":"Knead",
+    "Anleitung":"Instructions",
+    "Teig kneten":"Knead the dough",
+    "Teig in die Pfanne geben":"Put the dough in the pan",
+    "Aus dem Kühlschrank nehmen":"Take out of the fridge",
+    "Ofen vorheizen":"Preheat the oven",
+    "Backen & genießen":"Bake & enjoy",
+    "Tipps":"Tips",
+    "In den Kalender":"Add to calendar",
+    "Erinnere mich":"Remind me",
+    "Plan geändert":"Plan changed",
+    "Erinnerungen an":"Reminders on",
+    "Erinnerungen":"Reminders",
+    "nachts":"at night",
+    "Ruhezeit":"Quiet hours",
+    "Erinnerungen ohne Ton":"Reminders without sound",
+    "Ruhezeit von":"Quiet hours from",
+    "Ruhezeit bis":"Quiet hours until",
+    "bis":"to",
+    "Ausschalten":"Turn off",
+    "Abbrechen":"Cancel",
+    "Datei holen":"Get file",
+    "Übernehmen":"Use new times",
+    "Fertig":"Done",
+    "Einschalten":"Turn on",
+    "Sonntag":"Sunday",
+    "Montag":"Monday",
+    "Dienstag":"Tuesday",
+    "Mittwoch":"Wednesday",
+    "Donnerstag":"Thursday",
+    "Freitag":"Friday",
+    "Samstag":"Saturday",
+    "Gespeichert":"Saved",
+    "Name (optional)":"Name (optional)",
+    "Name für die aktuellen Einstellungen":"Name for the current recipe",
+    "Speichern":"Save",
+    "Aktualisiert":"Updated",
+    "Geladen":"Loaded",
+    "Laden ":"Load",
+    "Löschen":"Delete",
+    "Noch nichts gespeichert":"Nothing saved yet",
+    "Sprache":"Language",
+    "Nach Pizzastil":"By pizza style",
+    "Darstellung":"Appearance",
+    "Automatisch":"Automatic",
+    "Hell":"Light",
+    "Dunkel":"Dark",
+    "Mein Ofen":"My oven",
+    "Beide":"Both",
+    "Pizzaofen":"Pizza oven",
+    "Haushaltsofen":"Home oven",
+    "Bildschirm anlassen":"Keep screen on",
+    "Daten":"Data",
+    "Sichern":"Back up",
+    "Laden":"Restore",
+    "Gesichert":"Backed up",
+    "Auf Standard zurücksetzen":"Reset recipe to default",
+    "Alle Eingaben auf die Standardeinstellungen zurücksetzen?":"Reset all recipe values to their defaults?",
+    "Zurücksetzen":"Reset",
+    "Mehr":"More",
+    "Bereiche":"Sections",
+    "Geht in diesem Browser gerade nicht":"Not available in this browser right now",
+    "Bildschirm bleibt an":"Screen stays on",
+    "Bildschirm geht wieder aus":"Screen turns off as usual",
+    "Dein Handy sperrt Meldungen von Pizzaiolo. In den Handy-Einstellungen erlauben?":"Your phone blocks notifications from Pizzaiolo. Allow them in your phone settings?",
+    "Öffnen":"Open",
+    "Tag":"Day",
+    "Sterne":"Stars",
+    "Bewertung":"Rating",
+    "Notiz":"Note",
+    "Notiz, z. B. Mehl oder Belag":"Note, e.g., flour or toppings",
+    "Schließen":"Close",
+    "Bearbeiten":"Edit",
+    "Nochmal backen":"Bake again",
+    "Ins Tagebuch":"New entry",
+    "Schlecht":"Bad",
+    "Schwach":"Weak",
+    "Solide":"Decent",
+    "Gut":"Good",
+    "Sehr gut":"Great",
+    "Boden":"Bottom",
+    "Käse":"Cheese",
+    "Biss":"Bite",
+    "Rand":"Crust",
+    "Dicke":"Thickness",
+    "Krume":"Crumb",
+    "Fluffig":"Fluffy",
+    "Kross":"Crispy",
+    "Goldbraun":"Golden",
+    "Käsig":"Cheesy",
+    "Faltbar":"Foldable",
+    "Knusprig":"Crunchy",
+    "Käsekruste":"Cheesy edges",
+    "Verkohlt":"Burnt",
+    "Kompakt":"Dense",
+    "Hart":"Hard",
+    "Fettig":"Greasy",
+    "Zäh":"Tough",
+    "Teigig":"Doughy",
+    "Matschig":"Soggy",
+    "blass":"pale",
+    "hell":"light",
+    "goldbraun":"golden",
+    "dunkel":"dark",
+    "verbrannt":"burnt",
+    "klebrig":"sticky",
+    "weich":"soft",
+    "geschmeidig":"supple",
+    "fest":"firm",
+    "trocken":"dry",
+    "labbrig":"floppy",
+    "knusprig":"crispy",
+    "hart":"hard",
+    "steinhart":"rock hard",
+    "zart":"tender",
+    "kompakt":"dense",
+    "dicht":"tight",
+    "luftig":"airy",
+    "grob":"coarse",
+    "löchrig":"full of holes",
+    "Dieser Browser lässt das Speichern gerade nicht zu, zum Beispiel im privaten Fenster.":"This browser isn’t allowing storage right now, for example in a private window.",
+    "Foto der Pizza":"Photo of the pizza",
+    "Dein Foto":"Your photo",
+    "Foto nach rechts drehen":"Rotate photo to the right",
+    "Drehen":"Rotate",
+    "Entfernen":"Remove",
+    "Aufnehmen":"Take photo",
+    "Galerie":"Gallery",
+    "Foto auswählen":"Choose photo",
+    "Eigenes Wort":"Your own word",
+    "+ Eigenes":"+ Your own",
+    "Drehen ging bei diesem Bild nicht.":"This picture couldn’t be rotated.",
+    "Foto wird verkleinert":"Resizing photo",
+    "Dieses Bild lässt sich hier nicht öffnen. Nimm am besten ein JPG oder PNG.":"This picture can’t be opened here. A JPG or PNG works best.",
+    "Speichern ging nicht. Vielleicht ist der Speicher voll oder du bist in einem privaten Fenster.":"Couldn’t save. Storage may be full, or you’re in a private window.",
+    "Rezept geladen":"Recipe loaded",
+    "1 Rezept":"1 recipe",
+    " Rezepte":" recipes",
+    "1 Tagebucheintrag":"1 journal entry",
+    " Tagebucheinträge":" journal entries",
+    "Alles war schon da":"Everything was already here",
+    "Das Tagebuch konnte nicht geladen werden":"The journal couldn’t be restored",
+    "Das ist keine Pizzaiolo-Datei":"This isn’t a Pizzaiolo file"};
+  function tr(t){ return spr==="en"&&EN[t]!==undefined ? EN[t] : t; }
+  function zw(d,e){ return spr==="en" ? e : d; }
+  function lo(t){ return spr==="en" ? String(t).replace(/(\d)[ \u00a0]%/g,"$1%") : t; }
   var $ = function(id){return document.getElementById(id)};
   var root = document.documentElement, layMode = "flow", curTab = "rezept", printing = false;
   var state, last, preB = null;
   var HTML = {};
   function each(l,f){ [].forEach.call(l,f); }
   function put(id,h){
+    h=lo(h);
     if(HTML[id]===h) return;
     HTML[id]=h;
     var e=$(id), a=document.activeElement, i=a&&a!==e&&e.contains(a) ? [].indexOf.call(e.querySelectorAll("button"),a) : -1;
@@ -1167,7 +1451,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
 
   var NF = [];
-  function nf(v,d){ return (NF[d]||(NF[d]=new Intl.NumberFormat("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d}))).format(v); }
+  function nf(v,d){ return (NF[d]||(NF[d]=new Intl.NumberFormat(zw("de-DE","en-US"),{minimumFractionDigits:d,maximumFractionDigits:d}))).format(v); }
   function n1(v){ return nf(v,v%1?1:0); }
   function g(v){
     if(!isFinite(v)) return "–";
@@ -1175,10 +1459,11 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     return nf(v,1)+" g";
   }
   function YF(){ return state.yeastType==="dry" ? 0.4 : 1; }
-  function yName(){ return state.yeastType==="dry" ? "Trockenhefe" : "Frischhefe"; }
+  function yName(){ return tr(state.yeastType==="dry" ? "Trockenhefe" : "Frischhefe"); }
+  function yn(){ return zw(yName(),yName().toLowerCase()); }
   function r3(v){ return Math.round(v*1000)/1000; }
   function gYeast(v){ return v<10 ? nf(v,2)+" g" : g(v); }
-  function nb(t){ return String(t).replace(/(\d) (?=(?:°C|g|h|min|s|%)(?![A-Za-zÄÖÜäöüß]))/g,"$1"+NB).replace(/(\d)–(?=\d)/g,"$1⁠–⁠"); }
+  function nb(t){ return lo(t=String(t)).replace(/(\d) (?=(?:°C|g|h|min|s|%)(?![A-Za-zÄÖÜäöüß]))/g,"$1"+NB).replace(/(\d)–(?=\d)/g,"$1⁠–⁠"); }
 
   function calc(s){
     var n = Math.max(1,+s.count||1);
@@ -1197,11 +1482,11 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       var pre = {flour:pf, water:pw, yeast:py};
       var rest = function(v){ return Math.abs(v)<.005 ? 0 : v; };
       var main = {flour:rest(tot.flour-pf), water:rest(tot.water-pw), salt:tot.salt, yeast:rest(tot.yeast-py), oil:tot.oil, sugar:tot.sugar};
-      if(main.water<0){ r.warn.push("Der Vorteig braucht mehr Wasser, als der Teig hat – Hydration erhöhen oder Mehlanteil senken."); main.water=0; }
-      if(main.yeast<0){ r.warn.push("Die Hefe im Vorteig übersteigt die Gesamthefe – Hefe erhöhen oder Vorteig-Hefe senken."); main.yeast=0; }
+      if(main.water<0){ r.warn.push(zw("Der Vorteig braucht mehr Wasser, als der Teig hat – Hydration erhöhen oder Mehlanteil senken.","The preferment needs more water than the dough has. Raise the hydration or lower the flour share.")); main.water=0; }
+      if(main.yeast<0){ r.warn.push(zw("Die Hefe im Vorteig übersteigt die Gesamthefe – Hefe erhöhen oder Vorteig-Hefe senken.","The preferment uses more yeast than the whole dough. Raise the yeast or lower the yeast in the preferment.")); main.yeast=0; }
       r.pre = pre; r.main = main;
     }
-    if(s.hydration>=80) r.warn.push("Hohe Hydration: Der Teig klebt. Dehnen und falten, starkes Mehl (W 300+) nehmen.");
+    if(s.hydration>=80) r.warn.push(zw("Hohe Hydration: Der Teig klebt. Dehnen und falten, starkes Mehl (W 300+) nehmen.","High hydration: the dough will be sticky. Stretch and fold, and use strong flour (W 300+)."));
     return r;
   }
 
@@ -1217,7 +1502,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
 
   function rowHtml(it){
     var val = it[3] ? gYeast(it[1]) : g(it[1]);
-    return "<li"+(it[4]?" class='"+it[4]+"'":"")+"><span class='n'>"+it[0]+"</span><span class='d'></span><span class='v'>"+val+"</span><span class='p'>"+it[2]+"</span></li>";
+    return "<li"+(it[4]?" class='"+it[4]+"'":"")+"><span class='n'>"+tr(it[0])+"</span><span class='d'></span><span class='v'>"+val+"</span><span class='p'>"+it[2]+"</span></li>";
   }
   function stageHtml(no,title,sub,items){
     var h = "<div class='stage'>";
@@ -1253,20 +1538,20 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     if(s.preset!=="ny") s.sugar=0;
     $("sugarWrap").hidden = s.preset!=="ny";
     $("doughRow").classList.toggle("c4", s.preset==="ny");
-    put("resTitle", p.name + (isModified()?" <span class='badge'>angepasst</span>":"") + "<span class='rx-sum'>"+g(r.dough).replace(" ",NB)+"</span>");
+    put("resTitle", tr(p.name) + (isModified()?" <span class='badge'>"+tr("angepasst")+"</span>":"") + "<span class='rx-sum'>"+g(r.dough).replace(" ",NB)+"</span>");
 
     put("summary",
-      fact("Teiglinge", r.n+NB+"×"+NB+g(r.perBall)) +
-      fact("Teig gesamt", g(r.dough)) +
-      fact("Hydration", nf(s.hydration,1).replace(/,0$/,"")+NB+"%") +
-      fact("Mehl", g(r.tot.flour)));
+      fact(tr("Teiglinge"), r.n+NB+"×"+NB+g(r.perBall)) +
+      fact(tr("Teig gesamt"), g(r.dough)) +
+      fact("Hydration", nf(s.hydration,1).replace(/[.,]0$/,"")+NB+"%") +
+      fact(tr("Mehl"), g(r.tot.flour)));
 
-    var html = "<p class='cols' aria-hidden='true'>% v. Mehl</p>";
+    var html = "<p class='cols' aria-hidden='true'>"+tr("% v. Mehl")+"</p>";
     var f = r.tot.flour;
-    function pct(x){var v=x/f*100;return (v<1&&v>0?nf(Math.round(v*100)/100,2).replace(/0$/,""):nf(Math.round(v*10)/10,1).replace(/,0$/,""))+NB+"%"}
+    function pct(x){var v=x/f*100;return (v<1&&v>0?nf(Math.round(v*100)/100,2).replace(/0$/,""):nf(Math.round(v*10)/10,1).replace(/[.,]0$/,""))+NB+"%"}
     if(r.pre){
       var pn = s.preType==="poolish"?"Poolish":"Biga";
-      html += stageHtml(1,pn,"vorab, "+(s.preType==="poolish"?"8–16":"14–24")+NB+"h reifen",[
+      html += stageHtml(1,pn,zw("vorab, ","in advance, ")+(s.preType==="poolish"?"8–16":"14–24")+NB+zw("h reifen","h"),[
         ["Mehl",r.pre.flour,pct(r.pre.flour)],
         ["Wasser",r.pre.water,pct(r.pre.water)],
         [yName(),r.pre.yeast,pct(r.pre.yeast),true]
@@ -1275,8 +1560,8 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       if(r.main.yeast>0) items.push([yName(),r.main.yeast,pct(r.main.yeast),true]);
       if(s.oil>0) items.push(["Olivenöl",r.main.oil,pct(r.main.oil)]);
       if(s.sugar>0) items.push(["Zucker / Honig",r.main.sugar,pct(r.main.sugar)]);
-      items.push(["+ "+pn,r.pre.flour+r.pre.water+r.pre.yeast,"komplett",false,"add"]);
-      html += stageHtml(2,"Hauptteig","",items);
+      items.push(["+ "+pn,r.pre.flour+r.pre.water+r.pre.yeast,tr("komplett"),false,"add"]);
+      html += stageHtml(2,tr("Hauptteig"),"",items);
     } else {
       var it2 = [["Mehl",r.tot.flour,"100"+NB+"%"],["Wasser",r.tot.water,pct(r.tot.water)],["Salz",r.tot.salt,pct(r.tot.salt)],[yName(),r.tot.yeast,pct(r.tot.yeast),true]];
       if(s.oil>0) it2.push(["Olivenöl",r.tot.oil,pct(r.tot.oil)]);
@@ -1288,9 +1573,9 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
 
     var w=$("warn"); if(r.warn.length){w.hidden=false;w.textContent=nb(r.warn.join(" "));}else w.hidden=true;
 
-    $("yHint").textContent = nb(s.yeastType==="dry" ? "Trockenhefe = 40 % der Frischhefe-Menge." : "Bei Trockenhefe wird automatisch 40 % der Frischhefe-Menge berechnet.");
+    $("yHint").textContent = nb(s.yeastType==="dry" ? zw("Trockenhefe = 40 % der Frischhefe-Menge.","Dry yeast = 40 % of the fresh yeast amount.") : zw("Bei Trockenhefe wird automatisch 40 % der Frischhefe-Menge berechnet.","Dry yeast is calculated automatically as 40 % of the fresh yeast amount."));
     var h=s.hydration, tag = h<58?"Sehr fest":h<63?"Fest":h<68?"Standard":h<73?"Weich":h<80?"Sehr weich":"Hochhydratisiert";
-    $("hydTag").textContent = tag;
+    $("hydTag").textContent = tr(tag);
     rangeFill();
 
     last=r;
@@ -1306,11 +1591,15 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   function effHours(s){ return s.fridgeH*act(s.fridgeT) + s.roomH*act(s.roomT); }
   function suggestFresh(s){ var e=effHours(s); return e>0 ? Math.min(3,Math.max(0.02,K_REF/e)) : null; }
   function fmtH(h){ return nf(Math.round(h*2)/2,(Math.round(h*2)/2)%1?1:0)+" h"; }
-  function fmtClock(d){ return pad(d.getHours())+":"+pad(d.getMinutes()); }
+  function fmt24(d){ return pad(d.getHours())+":"+pad(d.getMinutes()); }
+  var H12=false;
+  try{ H12=!!new Intl.DateTimeFormat(undefined,{hour:"numeric"}).resolvedOptions().hour12; }catch(e){}
+  function fmtClock(d){ var h=d.getHours(); return spr==="en"&&H12 ? (h%12||12)+":"+pad(d.getMinutes())+NB+(h<12?"AM":"PM") : fmt24(d); }
   var WD = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
-  function fmtDate(d){ return pad(d.getDate())+"."+pad(d.getMonth()+1)+"."; }
-  function fmtDay(d){ return WD[d.getDay()]+", "+fmtDate(d); }
-  function fmtWd(d){ return WD[d.getDay()].slice(0,2); }
+  var MO = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmtDate(d){ return zw(pad(d.getDate())+"."+pad(d.getMonth()+1)+".",MO[d.getMonth()]+NB+d.getDate()); }
+  function fmtDay(d){ return tr(WD[d.getDay()])+", "+fmtDate(d); }
+  function fmtWd(d){ return tr(WD[d.getDay()]).slice(0,zw(2,3)); }
 
   function preHours(type,tMix){
     var def=type==="poolish"?12:16, mn=type==="poolish"?8:14, mx=type==="poolish"?16:24;
@@ -1748,7 +2037,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     if(jarV!==key){ jarV=key; szeneMalen(jar,zeig); }
   }
   var playing=0, playP=0, PLAY_MS=8000;
-  function playUI(){ var b=$("playB"), on=!!playing; b.classList.toggle("on",on); b.setAttribute("aria-label",on?"Ablauf anhalten":"Ablauf abspielen"); }
+  function playUI(){ var b=$("playB"), on=!!playing; b.classList.toggle("on",on); b.setAttribute("aria-label",on?tr("Ablauf anhalten"):tr("Ablauf abspielen")); }
   function stopPlay(hold){ if(playing) cancelAnimationFrame(playing); playing=0; if(!hold) playP=0; playUI(); }
   function play(){
     if(!CH||!CH.g) return;
@@ -1772,12 +2061,12 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   function shown(){ return !tabs()||curTab==="gaer"; }
   function ghead(p){
     var a=p?p.wd:"Start", b=p?p.time:GH.start?fmtWd(GH.start)+" "+fmtClock(GH.start):"–", m=p?p.m:GH.m;
-    var sub=p?p.phase:GH.start&&GH.eat?nb(fmtH((GH.eat-GH.start)/3600000))+" bis zum Essen":"";
-    put("ghead","<div><small>"+a+"</small><b"+(!p&&GH.start&&GH.start<new Date()?" class='late'":"")+">"+b+"</b><small>"+sub+"</small></div><div><small>Reife</small><b>"+(m===null||m===undefined?"–":Math.round(m*100)+NB+"%")+"</b><small"+(m>OVER+.004?" class='ov'":"")+">"+ripeTx(m)+"</small></div>");
+    var sub=p?p.phase:GH.start&&GH.eat?nb(fmtH((GH.eat-GH.start)/3600000))+zw(" bis zum Essen"," until you eat"):"";
+    put("ghead","<div><small>"+a+"</small><b"+(!p&&GH.start&&GH.start<new Date()?" class='late'":"")+">"+b+"</b><small>"+sub+"</small></div><div><small>"+tr("Reife")+"</small><b>"+(m===null||m===undefined?"–":Math.round(m*100)+NB+"%")+"</b><small"+(m>OVER+.004?" class='ov'":"")+">"+ripeTx(m)+"</small></div>");
   }
   function gtiles(){
     var s=state, e=new Date(s.eat), ok=!isNaN(e);
-    var T=[["f","Kühlschrank",n1(s.fridgeH)+NB+"h",n1(s.fridgeT)+NB+"°C"],["r","Raum",n1(s.roomH)+NB+"h",n1(s.roomT)+NB+"°C"],["e","Essen",ok?fmtWd(e):"–",ok?fmtClock(e):""]];
+    var T=[["f",tr("Kühlschrank"),n1(s.fridgeH)+NB+"h",n1(s.fridgeT)+NB+"°C"],["r",tr("Raum"),n1(s.roomH)+NB+"h",n1(s.roomT)+NB+"°C"],["e",tr("Essen"),ok?fmtWd(e):"–",ok?fmtClock(e):""]];
     put("gtiles",T.map(function(x){ return "<button type='button' data-k='"+x[0]+"' aria-pressed='"+(gSel===x[0])+"'><small>"+x[1]+"</small><b>"+x[2]+"</b><span>"+x[3]+"</span></button>"; }).join(""));
     each(document.querySelectorAll(".gr"),function(g){ g.classList.toggle("on",g.dataset.k===gSel); });
   }
@@ -1787,17 +2076,17 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   function renderStatus(r,sf,start,eat){
     var s=state, F=YF(), cls="", h;
     GH={start:start,eat:eat,m:sf!==null?s.yeast*effHours(s)/K_REF:null}; ghead(); gtiles();
-    h=tabs()?"":"<div class='sgtop'>"+(sf===null?"":"<span class='ball' id='ball'></span>")+"<dl class='stats'>"+stat("Start",start?fmtWd(start)+NB+fmtClock(start):"–",start&&start<new Date()?"late":"")+stat("Essen",eat?fmtWd(eat)+NB+fmtClock(eat):"–")+
-      stat("Dauer",start&&eat?nb(fmtH((eat-start)/3600000)):"–")+stat("Reife",sf!==null?Math.round(s.yeast*effHours(s)/K_REF*100)+NB+"%":"–")+"</dl></div>";
-    if(sf===null) h+="<div class='yrow'><div class='sg-tx'>Bitte eine Gärzeit eingeben.</div></div>";
+    h=tabs()?"":"<div class='sgtop'>"+(sf===null?"":"<span class='ball' id='ball'></span>")+"<dl class='stats'>"+stat("Start",start?fmtWd(start)+NB+fmtClock(start):"–",start&&start<new Date()?"late":"")+stat(tr("Essen"),eat?fmtWd(eat)+NB+fmtClock(eat):"–")+
+      stat(tr("Dauer"),start&&eat?nb(fmtH((eat-start)/3600000)):"–")+stat(tr("Reife"),sf!==null?Math.round(s.yeast*effHours(s)/K_REF*100)+NB+"%":"–")+"</dl></div>";
+    if(sf===null) h+="<div class='yrow'><div class='sg-tx'>"+tr("Bitte eine Gärzeit eingeben.")+"</div></div>";
     else {
       var val=sf*F, cur=s.yeast*F, diff=(s.yeast-sf)/sf, ok=Math.abs(diff)<0.12;
       cls=ok?"ok":diff>0?"hi":"lo";
       h+="<div class='yrow'><span class='sg-ic'>"+(ok?ICON.check:diff>0?ICON.up:ICON.down)+"</span>"+
         "<div class='sg-tx'><b>"+pc(cur)+" "+yName()+"</b> <span class='sg-g'>"+nb(gYeast(r.tot.yeast))+"</span>"+
-        "<div class='sg-st'>"+(s.autoYeast?"folgt der Gärführung":ok?"passt zur Gärführung":"Empfehlung "+pc(val)+" – "+(diff>0?"eher überreif":"reift langsamer"))+"</div></div>"+
+        "<div class='sg-st'>"+(s.autoYeast?tr("folgt der Gärführung"):ok?tr("passt zur Gärführung"):zw("Empfehlung ","Suggested ")+pc(val)+" – "+(diff>0?tr("eher überreif"):tr("reift langsamer")))+"</div></div>"+
         "<button class='sw' id='autoY' type='button' role='switch' aria-checked='"+!!s.autoYeast+"'><span>Auto</span><i></i></button>"+
-        "<button class='ibtn' id='q10btn' type='button' aria-label='Modell' aria-expanded='"+q10Open+"'>i</button></div>";
+        "<button class='ibtn' id='q10btn' type='button' aria-label='"+tr("Modell")+"' aria-expanded='"+q10Open+"'>i</button></div>";
     }
     $("ySuggest").className="suggest "+cls; put("ySuggest",h);
   }
@@ -1809,32 +2098,34 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     var e=new Date(cd+"T00:00"); if(!isNaN(e) && e>days[6]) days[6]=e;
     days.forEach(function(x){
       var k=toLocalInput(x).slice(0,10), t=new Date(k+"T"+(tm||"19:00"));
-      h+="<button type='button' data-d='"+k+"' aria-pressed='"+(k===cd)+"'"+(schedule(state,t).start<now?" class='na'":"")+">"+fmtWd(x)+"<small>"+x.getDate()+".</small></button>";
+      h+="<button type='button' data-d='"+k+"' aria-pressed='"+(k===cd)+"'"+(schedule(state,t).start<now?" class='na'":"")+">"+fmtWd(x)+"<small>"+x.getDate()+zw(".","")+"</small></button>";
     });
     put("eatDays",h);
   }
   var MIX_MIN = 30;
-  var APP=window.PizzaioloApp||{}, PLAN=[], ofen="beide", ton="ton", ruhe=["23:00","07:00"], erin=null;
+  var APP=window.PizzaioloApp||{}, PLAN=[], ofen="beide", ruhe=["23:00","07:00"], erin=null;
   function lies(k){ try{ return localStorage.getItem(KEY+k); }catch(e){ return null; } }
   function merk(k,v){ try{ if(v===null) localStorage.removeItem(KEY+k); else localStorage.setItem(KEY+k,v); }catch(e){} }
   function einstellungen(o){
+    if(o.sprache==="de"||o.sprache==="en") spr=o.sprache;
     if(["beide","pizza","haus"].indexOf(o.ofen)>=0) ofen=o.ofen;
-    if(["ton","vib","stumm"].indexOf(o.ton)>=0) ton=o.ton;
     if(Array.isArray(o.ruhe) && o.ruhe.length===2 && o.ruhe.every(function(x){ return /^([01]\d|2[0-3]):[0-5]\d$/.test(x); })) ruhe=o.ruhe.slice();
   }
-  function merkEin(){ merk("-ein",JSON.stringify({ofen:ofen,ton:ton,ruhe:ruhe})); }
+  function merkEin(){ merk("-ein",JSON.stringify({sprache:spr,ofen:ofen,ruhe:ruhe})); }
   try{ einstellungen(JSON.parse(lies("-ein"))||{}); }catch(e){}
   try{ erin=JSON.parse(lies("-erin")); if(!erin||!Array.isArray(erin.list)) erin=null; }catch(e){}
   function ofenTx(t){
     if(ofen==="beide") return t;
     var p=ofen==="pizza";
+    if(spr==="en") return t.replace(/in a pizza oven (.+? (?:min|s)), in a home oven (.+? min)/,p?"$1":"$2").replace(p?" (or place it on a baking sheet)":/^$/,"")
+      .replace(/^Pizza oven: (.)(.+?\.) Home oven: (.)(.*)$/,function(m,a,b,c,d){ return p ? a.toUpperCase()+b : c.toUpperCase()+d; });
     return t.replace(/im Pizzaofen (.+? (?:min|s)), im Haushaltsofen (.+? min)/,p?"$1":"$2").replace(p?" (oder aufs Blech legen)":/^$/,"")
       .replace(/^(Pizzaofen .+?\.) Haushaltsofen: (.)(.*)$/,function(m,a,b,c){ return p ? a : "Haushaltsofen: "+b+c; });
   }
-  function nachts(t){ var c=fmtClock(new Date(t)); return ruhe[0]<=ruhe[1] ? c>=ruhe[0]&&c<ruhe[1] : c>=ruhe[0]||c<ruhe[1]; }
+  function nachts(t){ var c=fmt24(new Date(t)); return ruhe[0]<=ruhe[1] ? c>=ruhe[0]&&c<ruhe[1] : c>=ruhe[0]||c<ruhe[1]; }
   function kommt(l){ return l.filter(function(x){ return x.t>Date.now(); }); }
   function glocke(d){ return !!erin && d>Date.now() && erin.list.some(function(x){ return x.t===d.getTime(); }); }
-  function melde(){ if(APP.remind) APP.remind(JSON.stringify({ton:ton,list:erin?kommt(erin.list).map(function(x){ return {t:x.t,title:x.title,text:x.text,still:nachts(x.t)}; }):[]})); }
+  function melde(){ if(APP.remind) APP.remind(JSON.stringify({ton:"ton",sprache:spr,list:erin?kommt(erin.list).map(function(x){ return {t:x.t,title:x.title,text:x.text,still:nachts(x.t)}; }):[]})); }
   function erNeu(){ return JSON.stringify(kommt(erin.list))!==JSON.stringify(kommt(PLAN)); }
   function renderErin(){
     var b=$("erin");
@@ -1842,23 +2133,24 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     b.hidden=!erin && !kommt(PLAN).length;
     var neu=!!erin&&erNeu();
     b.classList.toggle("an",!!erin&&!neu); b.classList.toggle("neu",neu);
-    put("erin",(APP.remind?ICON.bell:ICON.kal)+"<span>"+(!APP.remind?"In den Kalender":!erin?"Erinnere mich":neu?"Plan geändert":"Erinnerungen an")+"</span>");
+    put("erin",(APP.remind?ICON.bell:ICON.kal)+"<span>"+tr(!APP.remind?"In den Kalender":!erin?"Erinnere mich":neu?"Plan geändert":"Erinnerungen an")+"</span>");
   }
   function erOffen(){
     var l=kommt(erin&&!erNeu()?erin.list:PLAN), neu=!!erin&&erNeu(), n=l.filter(function(x){ return nachts(x.t); }).length, web=!APP.remind, t;
-    $("erH").textContent=web?"In den Kalender":neu?"Plan geändert":"Erinnerungen";
-    $("erList").innerHTML=l.map(function(x){ var d=new Date(x.t); return "<li><time>"+fmtWd(d)+" "+fmtClock(d)+"</time><span>"+x.title+"</span>"+(nachts(x.t)?"<small>"+(web?"nachts":"Ruhezeit")+"</small>":"")+"</li>"; }).join("");
-    t=neu?"Eingestellt sind noch die alten Zeiten. Sollen die neuen gelten?":web?"Du bekommst eine Kalenderdatei mit diesen Terminen. Beim Öffnen fragt dein Kalender, ob er sie übernehmen soll.":"";
-    if(n) t+=(t?" ":"")+(n===1?"Ein Schritt fällt":n+" Schritte fallen")+" in die "+(web?"Nacht":"Ruhezeit")+(web||ton==="stumm"?"":n===1?" und kommt ohne Ton":" und kommen ohne Ton")+". Passt das nicht, wähle eine andere Essenszeit.";
+    $("erH").textContent=tr(web?"In den Kalender":neu?"Plan geändert":"Erinnerungen");
+    $("erList").innerHTML=l.map(function(x){ var d=new Date(x.t); return "<li><time>"+fmtWd(d)+" "+fmtClock(d)+"</time><span>"+x.title+"</span>"+(nachts(x.t)?"<small>"+tr(web?"nachts":"Ruhezeit")+"</small>":"")+"</li>"; }).join("");
+    t=neu?zw("Eingestellt sind noch die alten Zeiten. Sollen die neuen gelten?","The old times are still set. Use the new ones?"):web?zw("Du bekommst eine Kalenderdatei mit diesen Terminen. Beim Öffnen fragt dein Kalender, ob er sie übernehmen soll.","You get a calendar file with these times. When you open it, your calendar asks whether to add them."):"";
+    if(n) t+=(t?" ":"")+zw((n===1?"Ein Schritt fällt":n+" Schritte fallen")+" in die "+(web?"Nacht":"Ruhezeit")+(web?"":n===1?" und kommt ohne Ton":" und kommen ohne Ton")+". Passt das nicht, wähle eine andere Essenszeit.",
+      (n===1?"One step falls":n+" steps fall")+(web?" in the night":" in your quiet hours")+(web?"":n===1?" and arrives without sound":" and arrive without sound")+". If that doesn’t suit you, pick another time to eat.");
     $("erTx").textContent=t; $("erTx").hidden=!t;
-    $("erNo").textContent=erin?"Ausschalten":"Abbrechen";
-    $("erOk").textContent=web?"Datei holen":neu?"Übernehmen":erin?"Fertig":"Einschalten";
+    $("erNo").textContent=tr(erin?"Ausschalten":"Abbrechen");
+    $("erOk").textContent=tr(web?"Datei holen":neu?"Übernehmen":erin?"Fertig":"Einschalten");
     $("erDlg").showModal();
   }
   function icsTx(t){ return String(t).replace(/\u2060/g,"").replace(/\u00a0/g," ").replace(/([\\;,])/g,"\\$1"); }
   function ics(l){
     function z(t){ return new Date(t).toISOString().replace(/[-:]|\.\d+/g,""); }
-    var o=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pizzaiolo//DE"];
+    var o=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Pizzaiolo//"+zw("DE","EN")];
     l.forEach(function(x){ o.push("BEGIN:VEVENT","UID:"+x.t+"@pizzaiolo","DTSTAMP:"+z(Date.now()),"DTSTART:"+z(x.t),"DTEND:"+z(x.t+900000),"SUMMARY:"+icsTx(x.title),"DESCRIPTION:"+icsTx(x.text),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsTx(x.title),"TRIGGER:PT0M","END:VALARM","END:VEVENT"); });
     var enc=new TextEncoder();
     return o.concat("END:VCALENDAR","").map(function(q){ var a="", n=0; Array.from(q).forEach(function(c){ var k=enc.encode(c).length; if(n+k>74){ a+="\r\n "; n=1; } a+=c; n+=k; }); return a; }).join("\r\n");
@@ -1882,67 +2174,79 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     var eat=new Date(s.eat), hasT=!isNaN(eat), list=[];
     var P=schedule(s,eat), roomH=P.roomH, fridgeH=P.fridgeH, stock=P.stock, proof=P.proof, mixMin=MIX_MIN;
     var tOut=P.tOut, tIn=P.tIn, tMix=P.tMix, tPre=P.tPre, preH=P.preH;
-    $("roomSplit").textContent = roomH>0 ? nb(fmtH(stock)+" Stock- + "+fmtH(proof)+" Stückgare") : "Dauer gesamt";
+    $("roomSplit").textContent = roomH>0 ? nb(fmtH(stock)+zw(" Stock- + "," bulk + ")+fmtH(proof)+zw(" Stückgare"," final proof")) : tr("Dauer gesamt");
     var main = r.main || r.tot, hasPre=!!r.pre, biga=s.preType==="biga", pn=biga?"Biga":"Poolish";
-    var one=r.n===1, tl=one?"Teigling":"Teiglinge", teil=one?"Teig rundwirken":"In "+r.n+" Teiglinge à "+g(r.perBall)+" teilen, rundwirken", geht=proof>=.25;
+    var heiz=zw(p0.heat,p0.heatEn), one=r.n===1, tl=one?zw("Teigling","dough ball"):zw("Teiglinge","dough balls"), teil=one?zw("Teig rundwirken","Shape the dough into a ball"):zw("In "+r.n+" Teiglinge à "+g(r.perBall)+" teilen, rundwirken","Divide into "+r.n+" pieces of "+g(r.perBall)+", shape into balls"), geht=proof>=.25;
     function add(d,title,text,sub,ph){ list.push({d:d,i:list.length,title:title,text:text,sub:sub,ph:ph}); }
     var zu=[];
-    if(!(main.water>0) && main.yeast>0) zu.push(gYeast(main.yeast)+" "+yName());
-    if(main.flour>0) zu.push(g(main.flour)+" Mehl");
-    if(hasPre) zu.push((biga?"die ":"den ")+pn);
-    var mit=(zu.length>1 ? zu.slice(0,-1).join(", ")+" und " : "")+zu[zu.length-1];
+    if(!(main.water>0) && main.yeast>0) zu.push(gYeast(main.yeast)+" "+yn());
+    if(main.flour>0) zu.push(g(main.flour)+zw(" Mehl"," flour"));
+    if(hasPre) zu.push(zw(biga?"die ":"den ","the ")+zw(pn,pn.toLowerCase()));
+    var mit=(zu.length>1 ? zu.slice(0,-1).join(", ")+zw(" und ",zu.length>2?", and ":" and ") : "")+zu[zu.length-1];
     var ytxt = !(main.yeast>0) ? "" : ", dazu "+gYeast(main.yeast)+(s.yeastType==="dry" ? " Trockenhefe (Instant) direkt unters Mehl mischen oder in etwas Wasser anrühren"
                                     : " Frischhefe im Wasser zerbröseln und auflösen");
+    var reihe=[g(main.salt)+" salt"].concat(s.oil>0?[g(main.oil)+" olive oil"]:[],s.sugar>0?[g(main.sugar)+" sugar or honey"]:[]);
+    var yEn = !(main.yeast>0) ? "" : s.yeastType==="dry" ? ". Mix "+gYeast(main.yeast)+" instant dry yeast straight into the flour or stir it into a little water" : ", crumble in "+gYeast(main.yeast)+" fresh yeast and let it dissolve";
     if(hasPre){
-      add(new Date(tMix.getTime()-preH*3600000),pn+" ansetzen",
-        g(r.pre.flour)+" Mehl, "+g(r.pre.water)+" Wasser und "+gYeast(r.pre.yeast)+" "+yName()+" verrühren"+(biga?" (krümelig, nicht glatt)":" bis glatt")+". Abgedeckt ca. "+fmtH(preH)+" bei "+(biga?"16–18 °C":"Raumtemperatur")+" reifen lassen, bis "+(biga?"sie":"er")+" blasig/aufgegangen ist.","Vorteig","ph-pre");
+      add(new Date(tMix.getTime()-preH*3600000),zw(pn+" ansetzen","Make the "+pn.toLowerCase()),
+        zw(g(r.pre.flour)+" Mehl, "+g(r.pre.water)+" Wasser und "+gYeast(r.pre.yeast)+" "+yName()+" verrühren"+(biga?" (krümelig, nicht glatt)":" bis glatt")+". Abgedeckt ca. "+fmtH(preH)+" bei "+(biga?"16–18 °C":"Raumtemperatur")+" reifen lassen, bis "+(biga?"sie":"er")+" blasig/aufgegangen ist.",
+          "Mix "+g(r.pre.flour)+" flour, "+g(r.pre.water)+" water, and "+gYeast(r.pre.yeast)+" "+yn()+(biga?" briefly (crumbly, not smooth)":" until smooth")+". Cover and let sit for about "+fmtH(preH)+" at "+(biga?"16–18 °C":"room temperature")+", until bubbly and well risen."),tr("Vorteig"),"ph-pre");
     }
-    add(tMix,"Teig kneten",
-      (hasPre?"Hauptteig: ":"")+(main.water>0?g(main.water)+" Wasser (ca. 18–20 °C)"+ytxt+". ":"")+mit.charAt(0).toUpperCase()+mit.slice(1)+" zugeben, grob mischen und optional 15–20 min ruhen lassen (Autolyse). Dann "+g(main.salt)+" Salz"+(s.oil>0?" und "+g(main.oil)+" Olivenöl":"")+(s.sugar>0?" sowie "+g(main.sugar)+" Zucker/Honig":"")+" zugeben und 8–10 min kneten, bis der Teig glatt, geschmeidig und leicht klebrig ist. Ziel-Teigtemperatur ca. 22–24 °C.","","ph-mix");
-    if(stock>=.25) add(new Date(tMix.getTime()+mixMin*60000),"Stockgare",
-      fmtH(stock)+" abgedeckt bei ca. "+n1(s.roomT)+" °C ruhen lassen. Optional einmal dehnen und falten.","","ph-room");
-    var panTx=(one?"":"Je Teigling ")+"1–2 EL Olivenöl in eine runde Pfanne mit ca. "+nf(Math.round(23*Math.sqrt(r.perBall/280)),0)+" cm geben"+(one?"":" (jede Pizza braucht ihre eigene Pfanne oder Form)")+". Teigling darin wenden und mit den Fingern flach bis zum Rand drücken. Zieht er sich zurück, 10–15 min warten und nachdrücken.",
-        teilt=one?"Teig rundwirken. ":"In "+r.n+" Teiglinge à "+g(r.perBall)+" teilen und rundwirken. ",
-        panGo=" Abgedeckt "+fmtH(proof)+" bei ca. "+n1(s.roomT)+" °C in der Pfanne gehen lassen, bis er luftig ist.";
-    if(p0.pan && fridgeH>0) add(tIn,tl+" formen & kalt stellen",
-      teil+" und in eine leicht geölte, gut schließende Box legen. "+fmtH(fridgeH)+" bei ca. "+n1(s.fridgeT)+" °C im Kühlschrank reifen lassen.","Kühlschrank","ph-cold");
-    else if(p0.pan && geht) add(new Date(tMix.getTime()+(mixMin+stock*60)*60000),"Teig in die Pfanne geben",teilt+panTx+panGo,"Stückgare","ph-room");
-    else if(!p0.pan && fridgeH>0) add(tIn,tl+" formen & kalt stellen",
-      teil+" und in eine leicht geölte, gut schließende Box oder Pizzaballenbox legen. "+fmtH(fridgeH)+" bei ca. "+n1(s.fridgeT)+" °C im Kühlschrank reifen lassen.","Kühlschrank","ph-cold");
-    else if(!p0.pan && geht) add(new Date(tMix.getTime()+(mixMin+stock*60)*60000),tl+" formen & Stückgare",teil+", in eine leicht geölte Box oder Pizzaballenbox legen und "+fmtH(proof)+" abgedeckt bei ca. "+n1(s.roomT)+" °C gehen lassen, bis "+(one?"er luftig aufgegangen ist.":"sie luftig aufgegangen sind."),"Stückgare","ph-room");
-    else if(!p0.pan) add(new Date(tMix.getTime()+(mixMin+stock*60)*60000),tl+" formen",teilt.trim(),"","ph-room");
-    if(p0.pan && geht && fridgeH>0) add(tOut,"Teig in die Pfanne geben",panTx+panGo,"Stückgare","ph-room");
-    else if(geht && fridgeH>0) add(tOut,"Aus dem Kühlschrank nehmen",
-      tl+" abgedeckt "+fmtH(proof)+" bei Raumtemperatur akklimatisieren lassen (Stückgare). "+(one?"Er soll":"Sie sollen")+" weich, luftig und gut aufgegangen sein, aber nicht zerfallen.","Stückgare","ph-room");
-    add(tPre,"Ofen vorheizen",ofenTx(p0.heat),"","ph-oven");
-    add(eat,"Backen & genießen",(p0.pan&&!geht?(fridgeH>0?"":teilt)+panTx+" ":"")+ofenTx(p0.bake),"Essen","ph-eat");
+    add(tMix,tr("Teig kneten"),
+      zw((hasPre?"Hauptteig: ":"")+(main.water>0?g(main.water)+" Wasser (ca. 18–20 °C)"+ytxt+". ":"")+mit.charAt(0).toUpperCase()+mit.slice(1)+" zugeben, grob mischen und optional 15–20 min ruhen lassen (Autolyse). Dann "+g(main.salt)+" Salz"+(s.oil>0?" und "+g(main.oil)+" Olivenöl":"")+(s.sugar>0?" sowie "+g(main.sugar)+" Zucker/Honig":"")+" zugeben und 8–10 min kneten, bis der Teig glatt, geschmeidig und leicht klebrig ist. Ziel-Teigtemperatur ca. 22–24 °C.",
+        (hasPre?"Main dough: ":"")+(main.water>0?"Take "+g(main.water)+" water (about 18–20 °C)"+yEn+". ":"")+"Add "+mit+", mix roughly and, if you like, rest for 15–20 min (autolyse). Then add "+(reihe.length>1?reihe.slice(0,-1).join(", ")+(reihe.length>2?", and ":" and "):"")+reihe[reihe.length-1]+" and knead for 8–10 min until the dough is smooth, supple, and slightly sticky. Target dough temperature about 22–24 °C."),"","ph-mix");
+    if(stock>=.25) add(new Date(tMix.getTime()+mixMin*60000),tr("Stockgare"),
+      zw(fmtH(stock)+" abgedeckt bei ca. "+n1(s.roomT)+" °C ruhen lassen. Optional einmal dehnen und falten.","Cover and rest for "+fmtH(stock)+" at about "+n1(s.roomT)+" °C. Stretch and fold once if you like."),"","ph-room");
+    var cm=nf(Math.round(23*Math.sqrt(r.perBall/280)),0), warm=" "+n1(s.roomT)+" °C", kalt=n1(s.fridgeT)+" °C";
+    var panTx=zw((one?"":"Je Teigling ")+"1–2 EL Olivenöl in eine runde Pfanne mit ca. "+cm+" cm geben"+(one?"":" (jede Pizza braucht ihre eigene Pfanne oder Form)")+". Teigling darin wenden und mit den Fingern flach bis zum Rand drücken. Zieht er sich zurück, 10–15 min warten und nachdrücken.",
+          (one?"Put ":"For each dough ball, put ")+"1–2 tbsp olive oil in a round pan of about "+cm+" cm"+(one?"":" (every pizza needs its own pan)")+". Coat the dough ball in the oil and press it flat to the edge with your fingers. If it springs back, wait 10–15 min and press again."),
+        teilt=zw(one?"Teig rundwirken. ":"In "+r.n+" Teiglinge à "+g(r.perBall)+" teilen und rundwirken. ",teil+". "),
+        panGo=zw(" Abgedeckt "+fmtH(proof)+" bei ca."+warm+" in der Pfanne gehen lassen, bis er luftig ist."," Cover and let it rise in the pan for "+fmtH(proof)+" at about"+warm+", until light and airy."),
+        kuehl=zw(" "+fmtH(fridgeH)+" bei ca. "+kalt+" im Kühlschrank reifen lassen."," Let ferment in the fridge for "+fmtH(fridgeH)+" at about "+kalt+".");
+    if(p0.pan && fridgeH>0) add(tIn,zw(tl+" formen & kalt stellen","Shape "+tl+" & chill"),
+      teil+zw(" und in eine leicht geölte, gut schließende Box legen.",", and place in a lightly oiled container with a tight lid.")+kuehl,tr("Kühlschrank"),"ph-cold");
+    else if(p0.pan && geht) add(new Date(tMix.getTime()+(mixMin+stock*60)*60000),tr("Teig in die Pfanne geben"),teilt+panTx+panGo,tr("Stückgare"),"ph-room");
+    else if(!p0.pan && fridgeH>0) add(tIn,zw(tl+" formen & kalt stellen","Shape "+tl+" & chill"),
+      teil+zw(" und in eine leicht geölte, gut schließende Box oder Pizzaballenbox legen.",", and place in a lightly oiled container with a tight lid or a dough tray.")+kuehl,tr("Kühlschrank"),"ph-cold");
+    else if(!p0.pan && geht) add(new Date(tMix.getTime()+(mixMin+stock*60)*60000),zw(tl+" formen & Stückgare","Shape "+tl+" & final proof"),teil+zw(", in eine leicht geölte Box oder Pizzaballenbox legen und "+fmtH(proof)+" abgedeckt bei ca."+warm+" gehen lassen, bis "+(one?"er luftig aufgegangen ist.":"sie luftig aufgegangen sind."),", and place in a lightly oiled container or dough tray. Cover and let rise for "+fmtH(proof)+" at about"+warm+", until light and airy."),tr("Stückgare"),"ph-room");
+    else if(!p0.pan) add(new Date(tMix.getTime()+(mixMin+stock*60)*60000),zw(tl+" formen","Shape "+tl),teilt.trim(),"","ph-room");
+    if(p0.pan && geht && fridgeH>0) add(tOut,tr("Teig in die Pfanne geben"),panTx+panGo,tr("Stückgare"),"ph-room");
+    else if(geht && fridgeH>0) add(tOut,tr("Aus dem Kühlschrank nehmen"),
+      zw(tl+" abgedeckt "+fmtH(proof)+" bei Raumtemperatur akklimatisieren lassen (Stückgare). "+(one?"Er soll":"Sie sollen")+" weich, luftig und gut aufgegangen sein, aber nicht zerfallen.","Let the "+tl+" sit, covered, at room temperature for "+fmtH(proof)+" (final proof). "+(one?"It":"They")+" should be soft, airy, and well risen, but not collapsing."),tr("Stückgare"),"ph-room");
+    add(tPre,tr("Ofen vorheizen"),ofenTx(heiz),"","ph-oven");
+    add(eat,tr("Backen & genießen"),(p0.pan&&!geht?(fridgeH>0?"":teilt)+panTx+" ":"")+ofenTx(zw(p0.bake,p0.bakeEn)),tr("Essen"),"ph-eat");
     renderStatus(r,sf,hasT?P.start:null,hasT?eat:null);
     list.sort(function(a,b){ return (a.d-b.d)||(a.i-b.i); });
     var KURZ={
-      "ph-pre":function(x){ return x.text.split(". Abgedeckt")[0]+"."; },
-      "ph-mix":function(){ return [g(main.water)+" Wasser",g(main.flour)+" Mehl",g(main.salt)+" Salz"].concat(main.yeast>0?[gYeast(main.yeast)+" "+yName()]:[],hasPre?[pn]:[]).join(", ")+"."; },
-      "ph-cold":function(){ return teil+" und "+fmtH(fridgeH)+" kalt stellen."; },
-      "ph-room":function(x){ return x.title==="Stockgare" ? "" : (x.d<tOut||!fridgeH ? teil+". " : "")+(geht ? "Danach "+fmtH(proof)+" gehen lassen." : ""); },
-      "ph-oven":function(){ return (ofen==="beide" ? "" : ofenTx(p0.heat)+" ")+"Backen um "+fmtClock(eat)+" Uhr."; }
+      "ph-pre":function(x){ return x.text.split(zw(". Abgedeckt",". Cover"))[0]+"."; },
+      "ph-mix":function(){ return [g(main.water)+zw(" Wasser"," water"),g(main.flour)+zw(" Mehl"," flour"),g(main.salt)+zw(" Salz"," salt")].concat(main.yeast>0?[gYeast(main.yeast)+" "+yn()]:[],hasPre?[zw(pn,pn.toLowerCase())]:[]).join(", ")+"."; },
+      "ph-cold":function(){ return teil+zw(" und "+fmtH(fridgeH)+" kalt stellen.",", and chill for "+fmtH(fridgeH)+"."); },
+      "ph-room":function(x){ return x.title===tr("Stockgare") ? "" : (x.d<tOut||!fridgeH ? teil+". " : "")+(geht ? zw("Danach "+fmtH(proof)+" gehen lassen.","Then let rise for "+fmtH(proof)+".") : ""); },
+      "ph-oven":function(){ return (ofen==="beide" ? "" : ofenTx(heiz)+" ")+zw("Backen um "+fmtClock(eat)+" Uhr.","Bake at "+fmtClock(eat)+"."); }
     };
-    PLAN=!hasT ? [] : list.map(function(x){ return {t:x.d.getTime(),title:x.title.replace("&","und"),text:KURZ[x.ph]?nb(KURZ[x.ph](x)):""}; }).filter(function(x){ return x.text; });
+    PLAN=!hasT ? [] : list.map(function(x){ return {t:x.d.getTime(),title:x.title.replace("&",zw("und","and")),text:KURZ[x.ph]?nb(KURZ[x.ph](x)):""}; }).filter(function(x){ return x.text; });
     renderErin();
     var now=new Date(), day=null, ph="", h="";
-    if(hasT && P.start<now) h="<li class='late'><p>Der Start war "+(P.start.toDateString()===now.toDateString()?"heute":"am "+fmtWd(P.start)+", "+fmtDate(P.start)+",")+" um "+fmtClock(P.start)+" Uhr. Noch nicht angefangen? Dann eine spätere Essenszeit wählen.</p></li>";
+    if(hasT && P.start<now) h="<li class='late'><p>"+zw("Der Start war "+(P.start.toDateString()===now.toDateString()?"heute":"am "+fmtWd(P.start)+", "+fmtDate(P.start)+",")+" um "+fmtClock(P.start)+" Uhr. Noch nicht angefangen? Dann eine spätere Essenszeit wählen.","The start was "+(P.start.toDateString()===now.toDateString()?"today":"on "+fmtWd(P.start)+", "+fmtDate(P.start)+",")+" at "+fmtClock(P.start)+". Not started yet? Then pick a later time to eat.")+"</p></li>";
     list.forEach(function(x){
       if(hasT && x.d.toDateString()!==day){ h+="<li class='day"+(day===null?" first":"")+(ph?" "+ph:"")+"'><div class='tb'>"+fmtDay(x.d)+"</div></li>"; day=x.d.toDateString(); }
-      h+="<li class='step "+x.ph+"'><div class='tt'>"+(hasT?fmtClock(x.d)+(glocke(x.d)?ICON.bell:""):"")+"</div><div class='tb'><h3>"+x.title+(x.sub?" <span class='chip2'>"+x.sub+"</span>":"")+"</h3><p>"+nb(x.text)+"</p></div></li>";
+      h+="<li class='step "+x.ph+"'><div class='tt'>"+(hasT?fmtClock(x.d).replace(NB," ")+(glocke(x.d)?ICON.bell:""):"")+"</div><div class='tb'><h3>"+x.title+(x.sub?" <span class='chip2'>"+x.sub+"</span>":"")+"</h3><p>"+nb(x.text)+"</p></div></li>";
       ph=x.ph;
     });
     put("steps",h);
-    var tips=["<b>Teig klebt stark?</b> 15 Minuten ruhen lassen, dann dehnen und falten. Wiederholen, bis er kaum noch klebt. Zum Schluss auf Spannung rundschleifen.",
+    var tips=zw(["<b>Teig klebt stark?</b> 15 Minuten ruhen lassen, dann dehnen und falten. Wiederholen, bis er kaum noch klebt. Zum Schluss auf Spannung rundschleifen.",
               "<b>Ist er reif?</b> Etwa 1,5- bis 2-mal so groß, Blasen an Seiten und Boden, luftig und weich, aber formstabil.",
               "<b>Kühlschrank:</b> Ganz unten lagern, bei 4 bis 5 °C. Jedes Grad mehr beschleunigt die Gare spürbar.",
               "<b>Hefe:</b> Je länger im Kühlschrank, desto weniger. Zu viel macht den Teig überreif und säuerlich.",
-              "<b>Backen:</b> Zeiten sind Richtwerte. Raus damit, wenn die Bräune passt."];
+              "<b>Backen:</b> Zeiten sind Richtwerte. Raus damit, wenn die Bräune passt."],
+             ["<b>Very sticky dough?</b> Rest it for 15 minutes, then stretch and fold. Repeat until it hardly sticks. Finally, round it into a tight ball.",
+              "<b>Is it ready?</b> About 1.5 to 2 times the size, bubbles on the sides and bottom, light and soft but still holding its shape.",
+              "<b>Fridge:</b> Keep it right at the bottom, at 4 to 5 °C. Every extra degree speeds up fermentation noticeably.",
+              "<b>Yeast:</b> The longer in the fridge, the less you need. Too much makes the dough overproofed and sour.",
+              "<b>Baking:</b> Times are a guide. Take it out when the color is right."]);
     put("tips","<li>"+tips.map(nb).join("</li><li>")+"</li>");
 
-    put("legend","<li><i class='c'></i>Kühlschrank</li><li><i class='w'></i>Raumtemperatur</li>"+(hasPre?"<li><i class='h'></i>"+pn+"</li>":"")+"<li><i class='l'></i>Reife (Modell)</li><li><i class='r'></i>reif</li>");
+    put("legend","<li><i class='c'></i>"+tr("Kühlschrank")+"</li><li><i class='w'></i>"+tr("Raumtemperatur")+"</li>"+(hasPre?"<li><i class='h'></i>"+pn+"</li>":"")+"<li><i class='l'></i>"+tr("Reife (Modell)")+"</li><li><i class='r'></i>"+tr("reif")+"</li>");
     if(hasT){
       var t0m=tMix.getTime(), tS=t0m+mixMin*60000, segs=[];
       if(hasPre){ segs.push({a:t0m-preH*3600000,b:t0m,T:s.preType==="poolish"?+s.roomT:17,ph:"pre",name:pn,model:false}); }
@@ -2007,7 +2311,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     while(md.getTime()<t1){
       var mx=f1(X(md.getTime()));
       o.push("<line class='mid' x1='"+mx+"' x2='"+mx+"' y1='"+pt+"' y2='"+y0+"'/>");
-      if(mx-sx>70 && ex-mx>76 && mx-lastLx>44){ o.push("<text class='ax' x='"+(mx+5)+"' y='"+(H-9)+"'>"+fmtWd(md)+"</text>"); lastLx=mx; }
+      if(mx-sx>70+(spr==="en"&&H12?16:0) && ex-mx>76+(spr==="en"&&H12?26:0) && mx-lastLx>44){ o.push("<text class='ax' x='"+(mx+5)+"' y='"+(H-9)+"'>"+fmtWd(md)+"</text>"); lastLx=mx; }
       md.setDate(md.getDate()+1);
     }
     var d0=new Date(t0), d1=new Date(t1);
@@ -2036,7 +2340,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     if(tabs()) rects.push([jx+jw*.05,jp,jx+jw*.95,Y(10)]);
     CH.segs.forEach(function(q){
       if(q.ph==="mix") return;
-      var x0=X(q.a), x1=X(q.b), wd=x1-x0, hs=fmtH((q.b-q.a)/3600000).replace(" ",NB), full=q.name+" "+hs;
+      var x0=X(q.a), x1=X(q.b), wd=x1-x0, hs=fmtH((q.b-q.a)/3600000).replace(" ",NB), full=tr(q.name)+" "+hs;
       var txt = wd>full.length*6.7+14 ? full : (wd>hs.length*6.7+10 ? hs : "");
       if(!txt) return;
       var yT=Y(q.T), y = q.ph==="cold" && y0-yT>=17 ? yT+Math.min(16,(y0-yT)/2+4.5) : yT-8, c=(x0+x1)/2, r=txt.length*3.4;
@@ -2056,7 +2360,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
         });
       });
     });
-    if(spot) o.push("<text class='sl ripeL' x='"+f1(spot[0])+"' y='"+f1(spot[1])+"' text-anchor='end'>Reife</text>");
+    if(spot) o.push("<text class='sl ripeL' x='"+f1(spot[0])+"' y='"+f1(spot[1])+"' text-anchor='end'>"+tr("Reife")+"</text>");
     o=o.concat(names);
     var bx=f1(X(t1));
     o.push("<line class='bake' x1='"+bx+"' x2='"+bx+"' y1='"+pt+"' y2='"+y0+"'/>");
@@ -2064,11 +2368,11 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     o.push("<line class='hv' id='hvl' x1='0' x2='0' y1='"+pt+"' y2='"+y0+"' visibility='hidden'/>");
     o.push("<circle class='hvd' id='hvd' cx='0' cy='0' r='4.5' visibility='hidden'/>");
     o.push("</svg>");
-    $("plot").innerHTML=o.join("");
+    $("plot").innerHTML=lo(o.join(""));
     CH.g={bw:bw,bh:bh,vp:volPts(),YM:YM,pl:pl,w:w,W:W,t0:t0,span:span,pts:pts};
   }
   var VOL0=0.05, OVER=1.1;
-  function ripeTx(m){ return m===null||m===undefined||Math.round(m*100)<90?"":m<=OVER+.004?"reif":m<=1.6?"überreif":"stark überreif"; }
+  function ripeTx(m){ return m===null||m===undefined||Math.round(m*100)<90?"":tr(m<=OVER+.004?"reif":m<=1.6?"überreif":"stark überreif"); }
   function gasW(T){ return Math.min(1.2,Math.pow(Math.max(0,T)/22,1.3)); }
   function volPts(){
     if(!CH) return [];
@@ -2124,11 +2428,11 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       for(k=1;k<P.length;k++){ if(t<=P[k][0]){ var a=P[k-1], b=P[k]; M=a[1]+(b[1]-a[1])*(t-a[0])/Math.max(1,b[0]-a[0]); break; } }
     }
     loaf(szene(t));
-    var d=new Date(t), ph=q?q.name+", "+n1(q.T)+NB+"°C":"";
-    if(tabs()) ghead({wd:fmtWd(d)+NB+d.getDate()+"."+(d.getMonth()+1)+".",time:fmtClock(d),phase:ph,m:M});
+    var d=new Date(t), ph=q?tr(q.name)+", "+n1(q.T)+NB+"°C":"";
+    if(tabs()) ghead({wd:fmtWd(d)+NB+zw(d.getDate()+"."+(d.getMonth()+1)+".",fmtDate(d)),time:fmtClock(d),phase:ph,m:M});
     else {
       var tip=$("tip");
-      tip.innerHTML="<b>"+fmtWd(d)+" "+fmtClock(d)+"</b>"+(ph?"<br>"+ph:"")+(M!==null?"<br>Reife "+Math.round(M*100)+NB+"%"+(M>OVER+.004?", "+ripeTx(M):""):"");
+      tip.innerHTML=lo("<b>"+fmtWd(d)+" "+fmtClock(d)+"</b>"+(ph?"<br>"+ph:"")+(M!==null?"<br>"+tr("Reife")+" "+Math.round(M*100)+NB+"%"+(M>OVER+.004?", "+ripeTx(M):""):""));
       tip.hidden=false;
       var tw=tip.offsetWidth, left=x+12;
       if(left+tw>G.W-2) left=x-12-tw;
@@ -2141,7 +2445,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
 
   function renderDock(r){
     var s=state, yn="Hefe";
-    function items(a){ return a.map(function(x){ return "<span class='it'><small>"+x[0]+"</small><b>"+x[1]+"</b></span>"; }).join(""); }
+    function items(a){ return a.map(function(x){ return "<span class='it'><small>"+tr(x[0])+"</small><b>"+x[1]+"</b></span>"; }).join(""); }
     var html;
     if(r.pre){
       var pn=s.preType==="poolish"?"Poolish":"Biga", m=r.main;
@@ -2150,14 +2454,14 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       if(s.oil>0) mi.push(["Öl",g(m.oil)]);
       if(s.sugar>0) mi.push(["Zucker",g(m.sugar)]);
       html="<span class='rows'><span class='row'><span class='rl'>"+pn+"</span><span class='grid'>"+items([["Mehl",g(r.pre.flour)],["Wasser",g(r.pre.water)],[yn,gYeast(r.pre.yeast)]])+"</span></span>"+
-           "<span class='row'><span class='rl'>Haupt­teig</span><span class='grid'>"+items(mi)+"</span></span></span>";
+           "<span class='row'><span class='rl'>"+zw("Haupt­teig","Main dough")+"</span><span class='grid'>"+items(mi)+"</span></span></span>";
     } else {
       var it=[["Mehl",g(r.tot.flour)],["Wasser",g(r.tot.water)],["Salz",g(r.tot.salt)],[yn,gYeast(r.tot.yeast)]];
       if(s.oil>0) it.push(["Öl",g(r.tot.oil)]);
       if(s.sugar>0) it.push(["Zucker",g(r.tot.sugar)]);
       html=items(it);
     }
-    put("dock","<span class='vh'>Zum Rezept: </span>"+html+ICON.chev);
+    put("dock","<span class='vh'>"+tr("Zum Rezept: ")+"</span>"+html+ICON.chev);
     $("dock").classList.toggle("two",!!r.pre);
   }
 
@@ -2231,7 +2535,8 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     if(t!=="none"){ var d=PRE_DEFAULT[t]; state.preShare=d.share; state.preHyd=d.hyd; state.preYeast=r3(state.yeast*(t==="biga"?0.8:0.25)); }
     pushToUI(); update();
   });
-  $("presets").innerHTML = Object.keys(PRESETS).map(function(k){ return "<button type='button' data-p='"+k+"' aria-pressed='false'>"+(PRESETS[k].short||PRESETS[k].name)+"</button>"; }).join("");
+  function stile(){ $("presets").innerHTML = Object.keys(PRESETS).map(function(k){ return "<button type='button' data-p='"+k+"' aria-pressed='false'>"+tr(PRESETS[k].short||PRESETS[k].name)+"</button>"; }).join(""); }
+  stile();
   $("presets").addEventListener("click",function(e){
     var b=e.target.closest("button[data-p]"); if(!b) return;
     var yt=state.yeastType; state=carry(fresh(b.dataset.p));
@@ -2248,7 +2553,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   $("dlgOk").addEventListener("click",function(){ var cb=dlgCb; dlgCb=null; $("dlg").close(); if(cb) cb(); });
 
   $("reset").addEventListener("click",function(){
-    ask("Alle Eingaben auf die Standardeinstellungen zurücksetzen?","Zurücksetzen",function(){
+    ask(tr("Alle Eingaben auf die Standardeinstellungen zurücksetzen?"),tr("Zurücksetzen"),function(){
       state=fresh(state.preset); pushToUI(); update();
     });
   });
@@ -2259,13 +2564,13 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   function esc(t){ return String(t).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function saveInfo(st){
     var p=PRESETS[st.preset];
-    return nb(p.name+", "+st.count+" × "+n1(st.weight)+" g, "+nf(+st.hydration,1).replace(/,0$/,"")+" % Wasser"+(st.preType!=="none"?", "+(st.preType==="poolish"?"Poolish":"Biga"):"")+", "+n1(st.fridgeH)+" h Kühlschrank");
+    return nb(tr(p.name)+", "+st.count+" × "+n1(st.weight)+" g, "+nf(+st.hydration,1).replace(/[.,]0$/,"")+zw(" % Wasser"," % water")+(st.preType!=="none"?", "+(st.preType==="poolish"?"Poolish":"Biga"):"")+", "+n1(st.fridgeH)+zw(" h Kühlschrank"," h fridge"));
   }
   function renderSaves(){
     var a=getSaves();
     $("saves").innerHTML = a.length ? a.map(function(x,i){
-      return "<li><div class='sv'><b>"+esc(x.name)+"</b><small>"+saveInfo(clean(Object.assign({},x.state)))+"</small></div><button class='btn sm' type='button' data-load='"+i+"'>Laden</button><button class='btn quiet del' type='button' data-del='"+i+"' aria-label='Löschen'>"+I("<path d='M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12'/>")+"</button></li>";
-    }).join("") : "<li class='empty'>Noch nichts gespeichert</li>";
+      return "<li><div class='sv'><b>"+esc(x.name)+"</b><small>"+saveInfo(clean(Object.assign({},x.state)))+"</small></div><button class='btn sm' type='button' data-load='"+i+"'>"+tr("Laden ").trim()+"</button><button class='btn quiet del' type='button' data-del='"+i+"' aria-label='"+tr("Löschen")+"'>"+I("<path d='M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12'/>")+"</button></li>";
+    }).join("") : "<li class='empty'>"+tr("Noch nichts gespeichert")+"</li>";
   }
   function nimm(r){
     var st=clean(Object.assign(fresh(PRESETS[r.preset]?r.preset:"neapel"),r));
@@ -2280,12 +2585,12 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   }
   $("saveBtn").addEventListener("click",function(){
     var a=getSaves(), d=new Date();
-    var name=$("saveName").value.trim() || (PRESETS[state.preset].name+" "+pad(d.getDate())+"."+pad(d.getMonth()+1)+".");
+    var name=$("saveName").value.trim() || (tr(PRESETS[state.preset].name)+" "+zw(pad(d.getDate())+"."+pad(d.getMonth()+1)+".",MO[d.getMonth()]+" "+d.getDate()));
     var st=JSON.parse(JSON.stringify(state)); delete st.eat;
     var i=a.findIndex(function(x){ return x.name===name; });
     if(i>=0) a[i].state=st; else a.push({name:name,state:st});
     putSaves(a); $("saveName").value=""; renderSaves();
-    flash($("saveBtn"), i>=0 ? "Aktualisiert" : "Gespeichert");
+    flash($("saveBtn"), tr(i>=0 ? "Aktualisiert" : "Gespeichert"));
   });
   $("saveName").addEventListener("keydown",function(e){ if(e.key==="Enter") $("saveBtn").click(); });
   $("saves").addEventListener("click",function(e){
@@ -2294,11 +2599,11 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     if(b.dataset.load!==undefined){
       var x=a[+b.dataset.load]; if(!x) return;
       nimm(x.state); pushToUI(); update();
-      b.textContent="Geladen"; b.classList.add("flash");
+      b.textContent=tr("Geladen"); b.classList.add("flash");
       setTimeout(function(){ renderSaves(); },1200);
     } else if(b.dataset.del!==undefined){
       var j=+b.dataset.del; if(!a[j]) return;
-      ask("„"+a[j].name+"“ löschen?","Löschen",function(){ a.splice(j,1); putSaves(a); renderSaves(); });
+      ask(zw("„"+a[j].name+"“ löschen?","Delete “"+a[j].name+"”?"),tr("Löschen"),function(){ a.splice(j,1); putSaves(a); renderSaves(); });
     }
   });
   $("print").addEventListener("click",function(){window.print();});
@@ -2306,48 +2611,102 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   $("copy").addEventListener("click",function(){
     var s=state,r=last,lines=[];
     var yl = yName();
-    lines.push(PRESETS[s.preset].name+" – "+r.n+" × "+g(r.perBall)+" (Hydration "+n1(s.hydration)+" %)");
-    function add(label,v,y){lines.push("  "+label+": "+(y?gYeast(v):g(v)));}
+    lines.push(tr(PRESETS[s.preset].name)+" – "+r.n+" × "+g(r.perBall)+" (Hydration "+n1(s.hydration)+" %)");
+    function add(label,v,y){lines.push("  "+tr(label)+": "+(y?gYeast(v):g(v)));}
     if(r.pre){
       var pn=s.preType==="poolish"?"Poolish":"Biga";
       lines.push("",pn+":"); add("Mehl",r.pre.flour);add("Wasser",r.pre.water);add(yl,r.pre.yeast,1);
-      lines.push("","Hauptteig:"); add("Mehl",r.main.flour);add("Wasser",r.main.water);add("Salz",r.main.salt);
+      lines.push("",tr("Hauptteig")+":"); add("Mehl",r.main.flour);add("Wasser",r.main.water);add("Salz",r.main.salt);
       if(r.main.yeast>0)add(yl,r.main.yeast,1);
       if(s.oil>0)add("Olivenöl",r.main.oil); if(s.sugar>0)add("Zucker/Honig",r.main.sugar);
-      lines.push("  + "+pn+" komplett");
+      lines.push("  + "+pn+" "+tr("komplett"));
     } else {
       lines.push(""); add("Mehl",r.tot.flour);add("Wasser",r.tot.water);add("Salz",r.tot.salt);add(yl,r.tot.yeast,1);
       if(s.oil>0)add("Olivenöl",r.tot.oil); if(s.sugar>0)add("Zucker/Honig",r.tot.sugar);
     }
-    var txt=lines.join("\n");
-    function done(m){ flash($("copy"),m); }
+    var txt=lo(lines.join("\n"));
+    function done(m){ flash($("copy"),tr(m)); }
     if(navigator.share && matchMedia("(pointer:coarse)").matches){ navigator.share({title:"Pizzaiolo",text:txt}).catch(function(e){ if(e && e.name!=="AbortError") copy(); }); return; }
     copy();
     function copy(){ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){done("Kopiert")},function(){fallback()});} else fallback(); }
     function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done("Kopiert")}catch(e){done("Nicht möglich")}document.body.removeChild(ta);}
   });
 
+  function wText(){ each(document.querySelectorAll(".wahlw"),function(b){ var s=$(b.dataset.w); b.firstChild.textContent=s.selectedIndex<0?"":s.options[s.selectedIndex].text; }); }
+  var wBtn=null;
+  function wAuf(b){
+    var m=$("wMenu"), s=$(b.dataset.w), q=b.getBoundingClientRect(), w, l, t;
+    wBtn=b;
+    $("wList").setAttribute("aria-labelledby",s.getAttribute("aria-labelledby"));
+    $("wList").innerHTML=[].map.call(s.options,function(o,i){ return "<button type='button' role='option' data-i='"+i+"' aria-selected='"+(i===s.selectedIndex)+"'><span>"+esc(o.text)+"</span><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg></button>"; }).join("");
+    m.style.minWidth=Math.max(170,Math.round(q.width))+"px"; m.style.left=m.style.top="0";
+    m.showModal();
+    w=m.offsetWidth; l=m.offsetHeight; t=q.bottom+3;
+    if(t+l>window.innerHeight-8) t=Math.max(8,q.top-l-3);
+    m.style.left=Math.max(12,Math.min(q.right-w,document.documentElement.clientWidth-w-12))+"px"; m.style.top=t+"px";
+    b.setAttribute("aria-expanded","true");
+    $("wList").children[Math.max(0,s.selectedIndex)].focus({preventScroll:true});
+  }
+  each(document.querySelectorAll(".wahlw"),function(b){ b.addEventListener("click",function(){ wAuf(b); }); });
+  $("wMenu").addEventListener("close",function(){ if(wBtn) wBtn.setAttribute("aria-expanded","false"); wBtn=null; });
+  $("wMenu").addEventListener("click",function(e){
+    var o=e.target.closest("[role=option]"), s;
+    if(!o){ if(e.target===this) this.close(); return; }
+    s=$(wBtn.dataset.w); this.close();
+    if(+o.dataset.i!==s.selectedIndex){ s.selectedIndex=+o.dataset.i; s.dispatchEvent(new Event("change")); }
+  });
+  $("wMenu").addEventListener("keydown",function(e){
+    var c=$("wList").children, n=c.length, i=[].indexOf.call(c,document.activeElement);
+    i=e.key==="ArrowDown"?(i+1)%n:e.key==="ArrowUp"?(i+n-1)%n:e.key==="Home"?0:e.key==="End"?n-1:-1;
+    if(i>=0){ e.preventDefault(); c[i].focus(); }
+  });
+  window.addEventListener("resize",function(){ if($("wMenu").open) $("wMenu").close(); });
   function themeUI(){
     var m=root.getAttribute("data-theme")||"auto";
-    press("themeSeg","m",m);
+    $("themeSeg").value=m; wText();
     each(document.querySelectorAll("meta[name='theme-color']"),function(e,i){ e.content=m==="dark"||(m==="auto"&&i) ? "#161412" : "#f6f1e8"; });
   }
-  $("themeSeg").addEventListener("click",function(e){
-    var b=e.target.closest("button[data-m]"); if(!b) return;
-    var next=b.dataset.m;
+  $("themeSeg").addEventListener("change",function(){
+    var next=$("themeSeg").value;
     if(next==="auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme",next);
     try{ if(next==="auto") localStorage.removeItem(KEY+"-mode"); else localStorage.setItem(KEY+"-mode",next); }catch(e){}
     themeUI();
   });
   try{ localStorage.removeItem(KEY+"-theme"); }catch(e){}
   function einUI(){
-    press("ofenSeg","o",ofen); press("tonSeg","t",ton);
+    $("ofenSeg").value=ofen; wText();
     $("ruheA").value=ruhe[0]; $("ruheB").value=ruhe[1];
-    $("ruheA").parentNode.classList.toggle("aus",ton==="stumm");
   }
-  $("setTon").hidden=$("setRuhe").hidden=!APP.remind;
-  $("ofenSeg").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; ofen=b.dataset.o; merkEin(); einUI(); render(); });
-  $("tonSeg").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; ton=b.dataset.t; merkEin(); einUI(); melde(); });
+  $("setRuhe").hidden=!APP.remind;
+  var FEST=null, Q10DE=$("q10hint").innerHTML;
+  function fest(){
+    var w, n, l=[];
+    if(!FEST){
+      w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+      while((n=w.nextNode())) if(EN[n.data]!==undefined&&!n.parentNode.closest("script,#q10hint,#sprSeg")) l.push([n,"data",n.data]);
+      ["aria-label","placeholder"].forEach(function(a){ each(document.querySelectorAll("["+a+"]"),function(e){ var t=e.getAttribute(a); if(EN[t]!==undefined) l.push([e,a,t]); }); });
+      FEST=l;
+    }
+    FEST.forEach(function(x){ if(x[1]==="data") x[0].data=tr(x[2]); else x[0].setAttribute(x[1],tr(x[2])); });
+    each($("tbS").children,function(b,i){ b.setAttribute("aria-label",i+1+(i?zw(" Sterne"," stars"):zw(" Stern"," star"))); });
+    $("q10hint").innerHTML=zw(Q10DE,Q10DE.replace("-Modell (Q"," model (Q").replace("): Jede Stunde zählt mit dem Faktor ","): every hour counts with the factor ").replace("Reife&nbsp;=&nbsp;Hefe × gewichtete Stunden&nbsp;/&nbsp;5,2. Kalibriert auf 48&nbsp;h bei 5&nbsp;°C + 3&nbsp;h bei 22&nbsp;°C = 0,4&nbsp;% Frischhefe. Richtwert: Mehl, Salz und Küchenklima beeinflussen die Gare. Der gezeichnete Teigling ist eine Schätzung: Im Kühlschrank geht er langsam auf, am Ende bei Raumtemperatur deutlich schneller.",
+      "Readiness&nbsp;=&nbsp;yeast × weighted hours&nbsp;/&nbsp;5.2. Calibrated to 48&nbsp;h at 5&nbsp;°C + 3&nbsp;h at 22&nbsp;°C = 0.4% fresh yeast. A guide only: flour, salt, and your kitchen all affect the proof. The dough ball in the drawing is an estimate: it rises slowly in the fridge and much faster at room temperature at the end."));
+  }
+  function sprache(){
+    root.lang=spr; NF=[]; fest(); stile();
+    each(document.querySelectorAll(".btn"),function(b){ clearTimeout(b.off); delete b.dataset.o; b.classList.remove("flash"); });
+    $("copy").querySelector("span").textContent=tr(copyLabel);
+    $("sprSeg").value=spr; themeUI(); lineUI(); einUI(); pushToUI(); CH=null; render(); renderSaves(); playUI(); if(tbA.length||curTab==="tage") tbListe();
+    fitted=""; fit(); chart();
+  }
+  function setSprache(l){
+    if(l===spr) return;
+    var gleich=erin&&!erNeu();
+    spr=l; merkEin(); sprache();
+    if(gleich) erSetz(kommt(PLAN));
+  }
+  $("sprSeg").addEventListener("change",function(){ setSprache($("sprSeg").value); });
+  $("ofenSeg").addEventListener("change",function(){ ofen=$("ofenSeg").value; merkEin(); einUI(); render(); });
   ["ruheA","ruheB"].forEach(function(k,i){
     $(k).addEventListener("input",function(){ if(!$(k).value) return; ruhe[i]=$(k).value; merkEin(); melde(); });
     $(k).addEventListener("focusout",einUI);
@@ -2358,7 +2717,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   $("erNo").addEventListener("click",function(){ $("erDlg").close(); if(erin) erSetz(null); });
   $("erOk").addEventListener("click",function(){
     $("erDlg").close();
-    if(!APP.remind) datei("Pizzaiolo-Plan.ics","text/calendar",ics(kommt(PLAN))).catch(function(){});
+    if(!APP.remind) datei(zw("Pizzaiolo-Plan.ics","Pizzaiolo-plan.ics"),"text/calendar",ics(kommt(PLAN))).catch(function(){});
     else if(!erin||erNeu()) erSetz(kommt(PLAN));
   });
   var tbSicht="back", zurueck=["rezept",0];
@@ -2375,7 +2734,8 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     pan:["knusprig","kkruste","detroit","teigig","matschig"]
   };
   var MINUS=Object.keys(TAG).slice(Object.keys(TAG).indexOf("verkohlt")), tbEig=[], tbTippt=false;
-  function tgTeil(t,m){ return Object.keys(TAG).filter(function(k){ return t.indexOf(k)>=0&&(MINUS.indexOf(k)>=0)===m; }).map(function(k){ return TAG[k]; }); }
+  function nw(k){ return tr(NOT[k]); }
+  function tgTeil(t,m){ return Object.keys(TAG).filter(function(k){ return t.indexOf(k)>=0&&(MINUS.indexOf(k)>=0)===m; }).map(function(k){ return tr(TAG[k]); }); }
   function tgRein(t){ return Array.isArray(t)?Object.keys(TAG).filter(function(k){ return t.indexOf(k)>=0; }):[]; }
   function egWort(t){ return String(t).replace(/\s+/g," ").trim().slice(0,20); }
   function egRein(t){ return Array.isArray(t)?t.filter(function(x){ return typeof x==="string"&&egWort(x); }).map(egWort).filter(function(x,i,a){ return a.indexOf(x)===i; }).slice(0,9):[]; }
@@ -2384,14 +2744,14 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     var n=e.noten||{}, t=e.tags||[];
     return Object.keys(NOT).filter(function(k){ return n[k]; }).map(function(k){
       var v=n[k];
-      return "<div class='nt"+(v>3?" hoch":"")+"' role='img' aria-label='"+NOT[k]+" "+TBST[v]+"'><b>"+NOT[k]+"</b><span class='bahn'>"+[1,2,3,4,5].map(function(i){ return "<i class='"+(i<=v?"an":"")+(i===v?" da":"")+"'></i>"; }).join("")+"</span><output>"+TBST[v]+"</output></div>";
+      return "<div class='nt"+(v>3?" hoch":"")+"' role='img' aria-label='"+nw(k)+" "+tr(TBST[v])+"'><b>"+nw(k)+"</b><span class='bahn'>"+[1,2,3,4,5].map(function(i){ return "<i class='"+(i<=v?"an":"")+(i===v?" da":"")+"'></i>"; }).join("")+"</span><output>"+tr(TBST[v])+"</output></div>";
     }).join("")+(t.length||(e.eigen||[]).length?"<div class='tgz'>":"<div hidden>")+[["",tgTeil(t,false)],[" minus",tgTeil(t,true)],[" eig",(e.eigen||[]).map(esc)]].map(function(x){ return x[1].length?"<p class='tgl"+x[0]+"'><span>"+x[1].join(", ")+"</span></p>":""; }).join("")+"</div>";
   }
-  function skWort(x,v,p){ return v===2&&x[0]==="biss"&&p==="neapel"?"zart":x[v+2]; }
-  function skTx(s){ return TBW.filter(function(x){ return s[x[0]]!==undefined&&s[x[0]]!==2; }).map(function(x){ return x[1]+" "+skWort(x,s[x[0]]); }); }
+  function skWort(x,v,p){ return tr(v===2&&x[0]==="biss"&&p==="neapel"?"zart":x[v+2]); }
+  function skTx(s){ return TBW.filter(function(x){ return s[x[0]]!==undefined&&s[x[0]]!==2; }).map(function(x){ return tr(x[1])+" "+skWort(x,s[x[0]]); }); }
   function skHtml(s,p){ return TBW.filter(function(x){ return s[x[0]]!==undefined; }).map(function(x){
     var v=s[x[0]], g=v===2?" gut":"";
-    return "<div class='sk' role='img' aria-label='"+x[1]+" "+skWort(x,v,p)+"'><b>"+x[1]+"</b><span class='bahn'>"+[0,1,2,3,4].map(function(i){ return "<i"+(i===v?" class='da"+g+"'":"")+"></i>"; }).join("")+"</span><output class='"+g+"'>"+skWort(x,v,p)+"</output></div>";
+    return "<div class='sk' role='img' aria-label='"+tr(x[1])+" "+skWort(x,v,p)+"'><b>"+tr(x[1])+"</b><span class='bahn'>"+[0,1,2,3,4].map(function(i){ return "<i"+(i===v?" class='da"+g+"'":"")+"></i>"; }).join("")+"</span><output class='"+g+"'>"+skWort(x,v,p)+"</output></div>";
   }).join(""); }
   function skRein(s){ var o={}; TBW.forEach(function(x){ var v=s&&s[x[0]]; if([0,1,2,3,4].indexOf(v)>=0) o[x[0]]=v; }); return o; }
   function tbDrin(){ return tabs(); }
@@ -2416,27 +2776,27 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   function tbHolen(){ return tbAlle().then(function(l){ Object.keys(tbU).forEach(function(k){ URL.revokeObjectURL(tbU[k]); }); tbU={}; tbA=l; }); }
   function tbFind(id){ return tbA.find(function(x){ return x.id===id; }); }
   function tbBild(e){ return tbU[e.id]||(tbU[e.id]=URL.createObjectURL(e.foto)); }
-  function tbTag(z,l){ return new Date(z+"T12:00").toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:l?"long":"short",year:"numeric"}); }
-  function sterne(n){ var h="", i; if(n) for(i=1;i<=5;i++) h+=i<=n?STERN.replace("<svg","<svg class='an'"):STERN; return "<span class='stern'"+(n?" role='img' aria-label='"+n+" von 5 Sternen'":"")+">"+h+"</span>"; }
+  function tbTag(z,l){ return new Date(z+"T12:00").toLocaleDateString(zw("de-DE","en-US"),{weekday:"short",day:"numeric",month:l?"long":"short",year:"numeric"}); }
+  function sterne(n){ var h="", i; if(n) for(i=1;i<=5;i++) h+=i<=n?STERN.replace("<svg","<svg class='an'"):STERN; return "<span class='stern'"+(n?" role='img' aria-label='"+n+zw(" von 5 Sternen"," out of 5 stars")+"'":"")+">"+h+"</span>"; }
   function tbLogo(p){ return "<svg viewBox='0 0 64 64' aria-hidden='true'>"+LOGO[p]+"</svg>"; }
   function tbListe(){
     $(tbDrin()?"tbIn":"tbLb").innerHTML=tbA.length ? "<div class='tbl'>"+tbA.map(function(e){
       var tx=(e.notiz?[e.notiz]:[]).concat(tgTeil(e.tags||[],true),tgTeil(e.tags||[],false),e.eigen||[],skTx(e.skala)).join(", ");
-      return "<button class='tbk' type='button' data-i='"+esc(e.id)+"'><span class='tbf'>"+(e.foto?"<img src='"+tbBild(e)+"' alt='' loading='lazy' decoding='async'>":tbLogo(e.rezept.preset))+"</span><span class='tbt'><b>"+PRESETS[e.rezept.preset].name+"</b><small>"+tbTag(e.zeit)+"</small>"+sterne(e.sterne)+(tx?"<span class='tbx'>"+esc(tx)+"</span>":"")+"</span></button>";
-    }).join("")+"</div>" : "<div class='tble'><svg class='g' viewBox='0 0 64 64' aria-hidden='true'>"+LOGO[state.preset]+"</svg><p>Noch keine Pizza eingetragen.<br>Tippe auf „Eintrag“, dein aktuelles Rezept ist schon drin.</p></div>";
+      return "<button class='tbk' type='button' data-i='"+esc(e.id)+"'><span class='tbf'>"+(e.foto?"<img src='"+tbBild(e)+"' alt='' loading='lazy' decoding='async'>":tbLogo(e.rezept.preset))+"</span><span class='tbt'><b>"+tr(PRESETS[e.rezept.preset].name)+"</b><small>"+tbTag(e.zeit)+"</small>"+sterne(e.sterne)+(tx?"<span class='tbx'>"+esc(tx)+"</span>":"")+"</span></button>";
+    }).join("")+"</div>" : "<div class='tble'><svg class='g' viewBox='0 0 64 64' aria-hidden='true'>"+LOGO[state.preset]+"</svg><p>"+zw("Noch keine Pizza eingetragen.<br>Tippe auf „Eintrag“, dein aktuelles Rezept ist schon drin.","No pizzas logged yet.<br>Tap “Entry” to add one. Your current recipe is already filled in.")+"</p></div>";
   }
   function tbZeig(){
     var d=$("tbL");
     if(tbDrin()){ tbSegUI(); if(curTab!=="tage") go("tage"); } else if(!d.open) d.showModal();
-    return tbHolen().then(tbListe,function(){ $(tbDrin()?"tbIn":"tbLb").innerHTML="<p class='warn'>Dieser Browser lässt das Speichern gerade nicht zu, zum Beispiel im privaten Fenster.</p>"; });
+    return tbHolen().then(tbListe,function(){ $(tbDrin()?"tbIn":"tbLb").innerHTML="<p class='warn'>"+tr("Dieser Browser lässt das Speichern gerade nicht zu, zum Beispiel im privaten Fenster.")+"</p>"; });
   }
   function tbAnsicht(id){
     var e=tbFind(id), s=e&&e.rezept; if(!e) return;
     tbVi=id; $("tbVh").textContent=tbTag(e.zeit,1);
     $("tbVb").className="tbb"+(e.foto?" mit":"");
-    $("tbVb").innerHTML=(e.foto?"<img class='tbg' src='"+tbBild(e)+"' alt='Foto der Pizza'>":"")+"<div class='tbi'><div class='tbz'><b>"+PRESETS[s.preset].name+"</b>"+sterne(e.sterne)+"</div>"+
+    $("tbVb").innerHTML=(e.foto?"<img class='tbg' src='"+tbBild(e)+"' alt='"+tr("Foto der Pizza")+"'>":"")+"<div class='tbi'><div class='tbz'><b>"+tr(PRESETS[s.preset].name)+"</b>"+sterne(e.sterne)+"</div>"+
       (e.notiz?"<p class='notiz'>"+esc(e.notiz)+"</p>":"")+"<div class='tbw'>"+ntHtml(e)+skHtml(e.skala,s.preset)+"</div>"+
-      "<dl>"+[["Menge",s.count+" × "+n1(s.weight)+" g"],["Wasser",n1(s.hydration)+" %"],[s.yeastType==="dry"?"Trockenhefe":"Frischhefe",nf(r3(s.yeast*(s.yeastType==="dry"?.4:1)),3).replace(/0$/,"")+" %"],["Kühlschrank",s.fridgeH>0?n1(s.fridgeH)+" h":"ohne"],["Raum",s.roomH>0?n1(s.roomH)+" h":"ohne"],["Vorteig",s.preType==="none"?"ohne":s.preType==="biga"?"Biga":"Poolish"]].map(function(x){ return fact(x[0],nb(x[1])); }).join("")+"</dl></div>";
+      "<dl>"+[["Menge",s.count+" × "+n1(s.weight)+" g"],["Wasser",n1(s.hydration)+" %"],[s.yeastType==="dry"?"Trockenhefe":"Frischhefe",nf(r3(s.yeast*(s.yeastType==="dry"?.4:1)),3).replace(/0$/,"")+" %"],["Kühlschrank",s.fridgeH>0?n1(s.fridgeH)+" h":tr("ohne")],["Raum",s.roomH>0?n1(s.roomH)+" h":tr("ohne")],["Vorteig",s.preType==="none"?tr("ohne"):s.preType==="biga"?"Biga":"Poolish"]].map(function(x){ return fact(tr(x[0]),nb(x[1])); }).join("")+"</dl></div>";
     if(!$("tbV").open) $("tbV").showModal();
     $("tbVb").scrollTop=0;
   }
@@ -2444,14 +2804,14 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     if(tbVor) URL.revokeObjectURL(tbVor);
     tbVor=tbE.foto?URL.createObjectURL(tbE.foto):"";
     var bild=I("<rect x='3.5' y='5' width='17' height='14' rx='2'/><path d='M4 16l4.5-4.5 4 4 2.5-2.5 5 5M15.5 9.5h.01'/>");
-    $("tbP").innerHTML=tbVor ? "<div class='bild'><img src='"+tbVor+"' alt='Dein Foto'><div><button class='btn' type='button' data-f='dreh' aria-label='Foto nach rechts drehen'>"+I("<path d='M19 12a7 7 0 1 1-2.3-5.2L19 9M19 4.5V9h-4.5'/>")+"Drehen</button><button class='btn' type='button' data-f='weg'>Entfernen</button></div></div>"
-      : (matchMedia("(pointer:coarse)").matches?"<button class='wahl' type='button' data-f='tbKam'>"+I("<path d='M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4z'/><circle cx='12' cy='13' r='3.2'/>")+"Aufnehmen</button><button class='wahl' type='button' data-f='tbGal'>"+bild+"Galerie</button>":"<button class='wahl' type='button' data-f='tbGal'>"+bild+"Foto auswählen</button>");
+    $("tbP").innerHTML=tbVor ? "<div class='bild'><img src='"+tbVor+"' alt='"+tr("Dein Foto")+"'><div><button class='btn' type='button' data-f='dreh' aria-label='"+tr("Foto nach rechts drehen")+"'>"+I("<path d='M19 12a7 7 0 1 1-2.3-5.2L19 9M19 4.5V9h-4.5'/>")+tr("Drehen")+"</button><button class='btn' type='button' data-f='weg'>"+tr("Entfernen")+"</button></div></div>"
+      : (matchMedia("(pointer:coarse)").matches?"<button class='wahl' type='button' data-f='tbKam'>"+I("<path d='M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4z'/><circle cx='12' cy='13' r='3.2'/>")+tr("Aufnehmen")+"</button><button class='wahl' type='button' data-f='tbGal'>"+bild+tr("Galerie")+"</button>":"<button class='wahl' type='button' data-f='tbGal'>"+bild+tr("Foto auswählen")+"</button>");
   }
-  function tbS(){ each($("tbS").children,function(b,i){ b.classList.toggle("an",i<tbE.sterne); b.setAttribute("aria-pressed",String(i+1===tbE.sterne)); }); $("tbSt").textContent=TBST[tbE.sterne]; }
+  function tbS(){ each($("tbS").children,function(b,i){ b.classList.toggle("an",i<tbE.sterne); b.setAttribute("aria-pressed",String(i+1===tbE.sterne)); }); $("tbSt").textContent=tr(TBST[tbE.sterne]); }
   function tbWBau(){
     var p=tbE.rezept.preset, w=$("tbW");
-    w.innerHTML="<div class='nt kopf2' aria-hidden='true'><span>"+TBST.slice(1).map(function(t){ return "<i>"+t+"</i>"; }).join("")+"</span></div>"+NOTEN[p].map(function(k){
-      return "<div class='nt' role='group' data-z='"+k+"' aria-label='"+NOT[k]+"'><b>"+NOT[k]+"</b><span class='bahn'>"+[1,2,3,4,5].map(function(v){ return "<button type='button' data-k='"+k+"' data-v='"+v+"' aria-label='"+NOT[k]+" "+TBST[v]+"'></button>"; }).join("")+"</span></div>";
+    w.innerHTML="<div class='nt kopf2' aria-hidden='true'><span>"+TBST.slice(1).map(function(t){ return "<i>"+tr(t)+"</i>"; }).join("")+"</span></div>"+NOTEN[p].map(function(k){
+      return "<div class='nt' role='group' data-z='"+k+"' aria-label='"+nw(k)+"'><b>"+nw(k)+"</b><span class='bahn'>"+[1,2,3,4,5].map(function(v){ return "<button type='button' data-k='"+k+"' data-v='"+v+"' aria-label='"+nw(k)+" "+tr(TBST[v])+"'></button>"; }).join("")+"</span></div>";
     }).join("")+"<div class='tags' id='tbT' role='group' aria-label='Tags'></div>";
     tbEig=tbE.eigen.slice();
     tbA.slice().sort(function(a,b){ return a.zeit<b.zeit?1:-1; }).forEach(function(e){ if(e.rezept.preset===p) (e.eigen||[]).forEach(function(x){ if(tbEig.length<3&&tbEig.indexOf(x)<0) tbEig.push(x); }); });
@@ -2466,9 +2826,9 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   }
   function tbT(){
     var g=TAGS[tbE.rezept.preset].concat(tbE.tags.filter(function(k){ return TAGS[tbE.rezept.preset].indexOf(k)<0; })), n=g.length+tbEig.length+1;
-    $("tbT").innerHTML=g.map(function(k){ return "<button type='button' data-t='"+k+"'"+(MINUS.indexOf(k)>=0?" class='minus'":"")+" aria-pressed='"+(tbE.tags.indexOf(k)>=0)+"'>"+TAG[k]+"</button>"; }).join("")
+    $("tbT").innerHTML=g.map(function(k){ return "<button type='button' data-t='"+k+"'"+(MINUS.indexOf(k)>=0?" class='minus'":"")+" aria-pressed='"+(tbE.tags.indexOf(k)>=0)+"'>"+tr(TAG[k])+"</button>"; }).join("")
       +tbEig.map(function(x,i){ return "<button type='button' class='eig' data-e='"+i+"' aria-pressed='"+(tbE.eigen.indexOf(x)>=0)+"'>"+esc(x)+"</button>"; }).join("")
-      +(tbTippt?"<input id='tbEw' type='text' maxlength='20' enterkeyhint='done' autocomplete='off' aria-label='Eigenes Wort'>":"<button type='button' class='plus' data-n='1'>+ Eigenes</button>")
+      +(tbTippt?"<input id='tbEw' type='text' maxlength='20' enterkeyhint='done' autocomplete='off' aria-label='"+tr("Eigenes Wort")+"'>":"<button type='button' class='plus' data-n='1'>"+tr("+ Eigenes")+"</button>")
       +(n%3?new Array(4-n%3).join("<span></span>"):"");
   }
   function tbEigen(){
@@ -2493,7 +2853,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       }
       tbE=Object.assign({},e,{skala:Object.assign({},e.skala),noten:Object.assign({},e.noten),tags:(e.tags||[]).slice(),eigen:(e.eigen||[]).slice(),neu:neu,anders:false});
     }
-    $("tbEh").textContent=neu?"Ins Tagebuch":"Bearbeiten";
+    $("tbEh").textContent=tr(neu?"Ins Tagebuch":"Bearbeiten");
     $("tbR").textContent=saveInfo(tbE.rezept); $("tbZ").value=tbE.zeit; $("tbN").value=tbE.notiz;
     $("tbOk").disabled=false; tbFehl(""); tbFoto(); tbS(); tbWBau();
     $("tbEd").showModal(); $("tbEd").focus(); $("tbEd").querySelector(".tbb").scrollTop=0;
@@ -2546,7 +2906,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       var i=$("tbP").querySelector("img"), u=tbVor;
       $("tbOk").disabled=false;
       if(i){ tbVor=URL.createObjectURL(b); i.src=tbVor; URL.revokeObjectURL(u); }
-    },function(){ if(tbE===e){ $("tbOk").disabled=false; tbFehl("Drehen ging bei diesem Bild nicht."); } });
+    },function(){ if(tbE===e){ $("tbOk").disabled=false; tbFehl(tr("Drehen ging bei diesem Bild nicht.")); } });
   }
   $("tbP").addEventListener("click",function(e){
     var b=e.target.closest("button"); if(!b) return;
@@ -2555,8 +2915,8 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   });
   ["tbKam","tbGal"].forEach(function(k){ $(k).addEventListener("change",function(){
     var f=$(k).files[0], e=tbE; $(k).value=""; if(!f||!e) return;
-    tbFehl(""); $("tbOk").disabled=true; $("tbP").innerHTML="<div class='wart'>Foto wird verkleinert</div>";
-    klein(f).then(function(b){ e.foto=b; e.roh=null; e.dreh=0; e.anders=true; },function(){ if(tbE===e) tbFehl("Dieses Bild lässt sich hier nicht öffnen. Nimm am besten ein JPG oder PNG."); }).then(function(){ if(tbE===e){ $("tbOk").disabled=false; tbFoto(); } });
+    tbFehl(""); $("tbOk").disabled=true; $("tbP").innerHTML="<div class='wart'>"+tr("Foto wird verkleinert")+"</div>";
+    klein(f).then(function(b){ e.foto=b; e.roh=null; e.dreh=0; e.anders=true; },function(){ if(tbE===e) tbFehl(tr("Dieses Bild lässt sich hier nicht öffnen. Nimm am besten ein JPG oder PNG.")); }).then(function(){ if(tbE===e){ $("tbOk").disabled=false; tbFoto(); } });
   }); });
   $("tbNo").addEventListener("click",function(){ tbE=null; $("tbEd").close(); });
   $("tbOk").addEventListener("click",function(){
@@ -2568,7 +2928,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(function(){});
       tbSicht="back";
       return tbZeig().then(function(){ if($("tbV").open) tbAnsicht(e.id); });
-    },function(){ $("tbOk").disabled=false; tbFehl("Speichern ging nicht. Vielleicht ist der Speicher voll oder du bist in einem privaten Fenster."); });
+    },function(){ $("tbOk").disabled=false; tbFehl(tr("Speichern ging nicht. Vielleicht ist der Speicher voll oder du bist in einem privaten Fenster.")); });
   });
   $("tbPlus").addEventListener("click",function(){ tbForm(); });
   $("tbOffen").addEventListener("click",tbZeig);
@@ -2579,7 +2939,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   $("tbBe").addEventListener("click",function(){ tbForm(tbFind(tbVi)); });
   $("tbDel").addEventListener("click",function(){
     var e=tbFind(tbVi); if(!e) return;
-    ask("Eintrag vom "+tbTag(e.zeit,1)+" löschen?","Löschen",function(){ tbTu("readwrite",function(s){ return s.delete(e.id); }).then(function(){ $("tbV").close(); tbZeig(); },function(){}); });
+    ask(zw("Eintrag vom "+tbTag(e.zeit,1)+" löschen?","Delete the entry from "+tbTag(e.zeit,1)+"?"),tr("Löschen"),function(){ tbTu("readwrite",function(s){ return s.delete(e.id); }).then(function(){ $("tbV").close(); tbZeig(); },function(){}); });
   });
   $("tbNoch").addEventListener("click",function(){
     var e=tbFind(tbVi); if(!e) return;
@@ -2587,7 +2947,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     if(!(schedule(state,new Date(state.eat)).start>=Date.now())){ state.eat=""; renew(state); }
     $("tbV").close(); if($("tbL").open) $("tbL").close(); pushToUI(); update();
     if(tabs()) go("rezept"); else window.scrollTo(0,0);
-    wakeTip("Rezept geladen");
+    wakeTip(tr("Rezept geladen"));
   });
   ["tbV","tbL"].forEach(function(k){
     $(k).querySelector(".zu").addEventListener("click",function(){ $(k).close(); });
@@ -2615,7 +2975,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   }
   $("sichern").addEventListener("click",function(){
     var d=toLocalInput(new Date()).slice(0,10);
-    tbAlle().catch(function(){ return []; }).then(tbRaus).then(function(l){ return datei("Pizzaiolo-"+d+".json","application/json",JSON.stringify({app:"pizzaiolo",version:2,datum:d,rezepte:getSaves(),tagebuch:l,einstellungen:{ofen:ofen,ton:ton,ruhe:ruhe,farben:root.getAttribute("data-linie"),darstellung:root.getAttribute("data-theme")||"auto"}},null,1)); }).then(function(){ flash($("sichern"),"Gesichert"); },function(){});
+    tbAlle().catch(function(){ return []; }).then(tbRaus).then(function(l){ return datei("Pizzaiolo-"+d+".json","application/json",JSON.stringify({app:"pizzaiolo",version:2,datum:d,rezepte:getSaves(),tagebuch:l,einstellungen:{sprache:spr,ofen:ofen,ruhe:ruhe,farben:root.getAttribute("data-linie"),darstellung:root.getAttribute("data-theme")||"auto"}},null,1)); }).then(function(){ flash($("sichern"),tr("Gesichert")); },function(){});
   });
   $("laden").addEventListener("click",function(){ if(APP.load) APP.load().then(einlesen,function(){}); else $("datei").click(); });
   function gleich(a,b){ function s(x){ var o=clean(Object.assign(fresh(PRESETS[x.preset]?x.preset:"neapel"),x)); delete o.eat; return JSON.stringify(Object.keys(o).sort().map(function(k){ return [k,o[k]]; })); } return s(a)===s(b); }
@@ -2634,24 +2994,24 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
         a.push({name:name,state:st}); n++;
       });
       putSaves(a); renderSaves();
-      e=d.einstellungen||{}; einstellungen(e); merkEin(); einUI(); melde();
-      [["themeSeg","m",e.darstellung],["lineSeg","l",e.farben]].forEach(function(x){ each($(x[0]).children,function(b){ if(b.dataset[x[1]]===x[2]) b.click(); }); });
+      e=d.einstellungen||{}; einstellungen(e); merkEin(); sprache(); melde();
+      [["themeSeg",e.darstellung],["lineSeg",e.farben]].forEach(function(x){ var s=$(x[0]); if([].some.call(s.options,function(o){ return o.value===x[1]; })){ s.value=x[1]; s.dispatchEvent(new Event("change")); } });
       render(); fitted=""; fit();
       tbRein(d.tagebuch).then(function(m){
-        var t=(n?[n===1?"1 Rezept":n+" Rezepte"]:[]).concat(m?[m===1?"1 Tagebucheintrag":m+" Tagebucheinträge"]:[]).join(" und ");
-        wakeTip(t?t+" geladen":"Alles war schon da");
-      },function(){ wakeTip("Das Tagebuch konnte nicht geladen werden"); });
-    }catch(e){ wakeTip("Das ist keine Pizzaiolo-Datei"); }
+        var t=(n?[n===1?tr("1 Rezept"):n+tr(" Rezepte")]:[]).concat(m?[m===1?tr("1 Tagebucheintrag"):m+tr(" Tagebucheinträge")]:[]).join(zw(" und "," and "));
+        wakeTip(t?t+zw(" geladen"," restored"):tr("Alles war schon da"));
+      },function(){ wakeTip(tr("Das Tagebuch konnte nicht geladen werden")); });
+    }catch(e){ wakeTip(tr("Das ist keine Pizzaiolo-Datei")); }
   }
   window.addEventListener("meldungen-gesperrt",function(){
     if(erin) erSetz(null);
-    ask("Dein Handy sperrt Meldungen von Pizzaiolo. In den Handy-Einstellungen erlauben?","Öffnen",function(){ APP.erlauben(); });
+    ask(tr("Dein Handy sperrt Meldungen von Pizzaiolo. In den Handy-Einstellungen erlauben?"),tr("Öffnen"),function(){ APP.erlauben(); });
   });
-  function lineUI(){ press("lineSeg","l",root.getAttribute("data-linie")); }
-  $("lineSeg").addEventListener("click",function(e){
-    var b=e.target.closest("button[data-l]"); if(!b) return;
-    root.setAttribute("data-linie",b.dataset.l);
-    try{ localStorage.setItem(KEY+"-linie",b.dataset.l); }catch(x){}
+  function lineUI(){ $("lineSeg").value=root.getAttribute("data-linie"); wText(); }
+  $("lineSeg").addEventListener("change",function(){
+    var l=$("lineSeg").value;
+    root.setAttribute("data-linie",l);
+    try{ localStorage.setItem(KEY+"-linie",l); }catch(x){}
     lineUI();
   });
 
@@ -2723,15 +3083,15 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   $("playB").addEventListener("click",function(){ if(playing) stopPlay(true); else play(); });
 
   var copyLabel = navigator.share && matchMedia("(pointer:coarse)").matches ? "Rezept teilen" : "Rezept kopieren";
-  $("copy").querySelector("span").textContent = copyLabel;
+  $("copy").querySelector("span").textContent = tr(copyLabel);
 
   var wl=null, wantWake=false;
   var wtT=null;
   function wakeTip(t){ var e=$("wtip"); e.textContent=t; e.classList.add("on"); clearTimeout(wtT); wtT=setTimeout(function(){ e.classList.remove("on"); },2200); }
-  function wachUI(){ $("wake").setAttribute("aria-pressed",String(wantWake)); press("wachSeg","w",wantWake?"an":"aus"); }
+  function wachUI(){ $("wake").setAttribute("aria-pressed",String(wantWake)); $("wachSw").setAttribute("aria-checked",String(wantWake)); }
   function setWake(on,leise){
     wantWake=on; merk("-wach",on?"an":null); wachUI();
-    if(on){ navigator.wakeLock.request("screen").then(function(l){ wl=l; l.addEventListener("release",function(){ wl=null; }); }).catch(function(){ if(document.visibilityState!=="visible") return; if(leise) return; wantWake=false; merk("-wach",null); wachUI(); wakeTip("Geht in diesem Browser gerade nicht"); }); }
+    if(on){ navigator.wakeLock.request("screen").then(function(l){ wl=l; l.addEventListener("release",function(){ wl=null; }); }).catch(function(){ if(document.visibilityState!=="visible") return; if(leise) return; wantWake=false; merk("-wach",null); wachUI(); wakeTip(tr("Geht in diesem Browser gerade nicht")); }); }
     else if(wl){ wl.release(); wl=null; }
   }
   document.addEventListener("visibilitychange",function(){
@@ -2742,8 +3102,8 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   if("wakeLock" in navigator){
     $("wake").hidden=$("setWach").hidden=false;
     setWake(lies("-wach")==="an",true);
-    $("wachSeg").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b||(b.dataset.w==="an")===wantWake) return; setWake(!wantWake); });
-    $("wake").addEventListener("click",function(){ setWake(!wantWake); wakeTip(wantWake?"Bildschirm bleibt an":"Bildschirm geht wieder aus"); });
+    $("setWach").addEventListener("click",function(){ setWake(!wantWake); });
+    $("wake").addEventListener("click",function(){ setWake(!wantWake); wakeTip(tr(wantWake?"Bildschirm bleibt an":"Bildschirm geht wieder aus")); });
   }
 
 
@@ -2833,7 +3193,8 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   $("gtiles").addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; gSel=b.dataset.k; gtiles(); fit(); chart(); });
 
   state=load();
-  relayout(); setTab(curTab); pushToUI(); render(); themeUI(); lineUI(); einUI(); renderSaves(); fit(); melde();
+  root.lang=spr; if(spr!=="de"){ fest(); stile(); }
+  $("sprSeg").value=spr; relayout(); setTab(curTab); pushToUI(); render(); themeUI(); lineUI(); einUI(); renderSaves(); fit(); melde();
 
   if(window.ResizeObserver) new ResizeObserver(function(){ if(CH&&CH.g&&shown()&&!printing&&(CH.g.bw!==chartEl.clientWidth||CH.g.bh!==chartEl.clientHeight)) chart(); }).observe(chartEl);
   if(window.IntersectionObserver){
