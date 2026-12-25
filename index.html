@@ -233,7 +233,7 @@ button{font:inherit;color:inherit}
 .txt{flex:1;min-width:0;height:44px;padding:0 13px;border:1px solid var(--line-2);background:var(--well);color:var(--ink);font:inherit;font-size:16px}
 .txt::placeholder{color:var(--muted)}
 .txt:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
-.saves{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.saves{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 @media (min-width:880px){.saves{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .saves li{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;background:var(--paper);box-shadow:var(--sh-paper)}
 .saves .sv{flex:1;min-width:0}
@@ -244,7 +244,7 @@ button{font:inherit;color:inherit}
 .reset-row{margin-top:22px}
 .dlg{max-width:min(360px,calc(100vw - 32px));padding:20px;border:0;background:var(--paper);color:var(--ink);box-shadow:0 24px 60px -20px rgba(0,0,0,.55)}
 .dlg::backdrop{background:rgba(20,16,14,.45)}
-.dlg p{margin:0 0 18px;font-size:16px;line-height:1.45}
+.dlg p{margin:0 0 18px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
 .dlg-btns{display:flex;justify-content:flex-end;gap:8px}
 .flash{color:var(--ok)!important}
 
@@ -575,8 +575,8 @@ html.tabs .pane.t3 .styles button,html.tabs .pane.t3 .seg button{height:32px}
 #pane-teig.t1 .hyd{margin-bottom:14px}
 #pane-teig.t1 .pre-fields{margin-top:12px}
 #pane-teig.t2 .fgrid{row-gap:8px}
-#pane-teig.t2 .opt{margin-top:10px}
-#pane-teig.t2 .hyd{margin-bottom:10px}
+#pane-teig.t2 .opt{margin-top:8px}
+#pane-teig.t2 .hyd{margin-bottom:8px}
 #pane-teig.t2 .pre-fields{margin-top:8px}
 
 html.desk .profile{overflow:hidden}
