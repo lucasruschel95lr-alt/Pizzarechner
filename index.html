@@ -17,6 +17,7 @@
   try{ t=localStorage.getItem(k+"-mode"); l=localStorage.getItem(k+"-linie"); }catch(e){}
   if(t==="light"||t==="dark"){ d.setAttribute("data-theme",t); document.querySelectorAll("meta[name='theme-color']").forEach(function(m){ m.content=t==="dark"?"#161412":"#f6f1e8"; }); }
   d.setAttribute("data-linie",l==="grau"?l:"flagge");
+  try{ if(/"preset":"(ny|pan)"/.test(localStorage.getItem(k))) d.setAttribute("data-land","us"); }catch(e){}
   d.setAttribute("data-tab","rezept");
   d.className=matchMedia("(max-width:879px)").matches?"tabs":matchMedia("(min-width:1500px) and (min-height:860px)").matches?"desk":"";
 })(document.documentElement);
@@ -529,6 +530,13 @@ html.tabs .wake[aria-pressed="true"]{background:var(--ok);border-color:var(--ok)
 html[data-linie="grau"]:root{--cold:#2f78c4;--cold-ink:#1f5d9c;--cold-soft:#e1ecf8}
 @media (prefers-color-scheme:dark){html[data-linie="grau"]:root:not([data-theme="light"]){--cold:#68acf0;--cold-ink:#8fc2f6;--cold-soft:#16283a}}
 html[data-linie="grau"][data-theme="dark"]:root{--cold:#68acf0;--cold-ink:#8fc2f6;--cold-soft:#16283a}
+html[data-linie="flagge"][data-land="us"]:root{--cold:#2f78c4;--cold-ink:#1f5d9c;--cold-soft:#e1ecf8;--ok:#1f5d9c;--ok-soft:#e1ecf8;--basil:#1f4f96;--navy:#1f4386}
+@media (prefers-color-scheme:dark){html[data-linie="flagge"][data-land="us"]:root:not([data-theme="light"]){--cold:#68acf0;--cold-ink:#8fc2f6;--cold-soft:#16283a;--ok:#68acf0;--ok-soft:#16283a;--basil:#68acf0;--navy:#3563b0}}
+html[data-linie="flagge"][data-land="us"][data-theme="dark"]:root{--cold:#68acf0;--cold-ink:#8fc2f6;--cold-soft:#16283a;--ok:#68acf0;--ok-soft:#16283a;--basil:#68acf0;--navy:#3563b0}
+html[data-linie="flagge"][data-land="us"] .top::after{height:15px;margin-bottom:-6px;border-radius:0;box-shadow:none;background:var(--stern) 50% 50%/48px 15px no-repeat,linear-gradient(90deg,var(--navy) 0 calc(50% - 27px),transparent 0 calc(50% + 27px),var(--accent) 0) 0 50%/100% 3px no-repeat}
+html[data-linie="flagge"][data-land="us"]{--stern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='15' viewBox='0 0 48 15'%3E%3Cpath fill='%231f4386' transform='translate(2 3.3) scale(0.9)' d='M5 0l1.18 3.4 3.57.07-2.85 2.16 1.04 3.42L5 7l-2.94 2.05L3.1 5.63.25 3.47l3.57-.07z'/%3E%3Cpath fill='%231f4386' transform='translate(17 0.9) scale(1.4)' d='M5 0l1.18 3.4 3.57.07-2.85 2.16 1.04 3.42L5 7l-2.94 2.05L3.1 5.63.25 3.47l3.57-.07z'/%3E%3Cpath fill='%231f4386' transform='translate(37 3.3) scale(0.9)' d='M5 0l1.18 3.4 3.57.07-2.85 2.16 1.04 3.42L5 7l-2.94 2.05L3.1 5.63.25 3.47l3.57-.07z'/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){html[data-linie="flagge"][data-land="us"]:not([data-theme="light"]){--stern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='15' viewBox='0 0 48 15'%3E%3Cpath fill='%23fff' transform='translate(2 3.3) scale(0.9)' d='M5 0l1.18 3.4 3.57.07-2.85 2.16 1.04 3.42L5 7l-2.94 2.05L3.1 5.63.25 3.47l3.57-.07z'/%3E%3Cpath fill='%23fff' transform='translate(17 0.9) scale(1.4)' d='M5 0l1.18 3.4 3.57.07-2.85 2.16 1.04 3.42L5 7l-2.94 2.05L3.1 5.63.25 3.47l3.57-.07z'/%3E%3Cpath fill='%23fff' transform='translate(37 3.3) scale(0.9)' d='M5 0l1.18 3.4 3.57.07-2.85 2.16 1.04 3.42L5 7l-2.94 2.05L3.1 5.63.25 3.47l3.57-.07z'/%3E%3C/svg%3E")}}
+html[data-linie="flagge"][data-land="us"][data-theme="dark"]{--stern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='15' viewBox='0 0 48 15'%3E%3Cpath fill='%23fff' transform='translate(2 3.3) scale(0.9)' d='M5 0l1.18 3.4 3.57.07-2.85 2.16 1.04 3.42L5 7l-2.94 2.05L3.1 5.63.25 3.47l3.57-.07z'/%3E%3Cpath fill='%23fff' transform='translate(17 0.9) scale(1.4)' d='M5 0l1.18 3.4 3.57.07-2.85 2.16 1.04 3.42L5 7l-2.94 2.05L3.1 5.63.25 3.47l3.57-.07z'/%3E%3Cpath fill='%23fff' transform='translate(37 3.3) scale(0.9)' d='M5 0l1.18 3.4 3.57.07-2.85 2.16 1.04 3.42L5 7l-2.94 2.05L3.1 5.63.25 3.47l3.57-.07z'/%3E%3C/svg%3E")}
 @media (hover:hover) and (min-width:880px){
   .styles button:hover{color:var(--ink)}
   .num:hover{border-color:var(--muted)}
@@ -613,6 +621,7 @@ html.desk .t3 .profile{min-height:140px}
 @media print{
   .brand .i,.brand .i.g{background:none}
   html[data-linie="grau"]:root:not(#_){--cold:#2f78c4;--cold-ink:#1f5d9c;--cold-soft:#e1ecf8}
+  html[data-linie="flagge"][data-land="us"]:root:not(#_){--cold:#2f78c4;--cold-ink:#1f5d9c;--cold-soft:#e1ecf8;--ok:#1f5d9c;--ok-soft:#e1ecf8}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 28px}
   .two .cols{grid-column:1/-1}
@@ -760,7 +769,7 @@ html.desk .c4 .num input{field-sizing:content;width:auto!important}
     <div class="theme-row"><span class="lab" id="themeLbl">Darstellung</span>
       <div class="seg" id="themeSeg" role="group" aria-labelledby="themeLbl"><button type="button" data-m="auto">Automatisch</button><button type="button" data-m="light">Hell</button><button type="button" data-m="dark">Dunkel</button></div></div>
     <div class="theme-row"><span class="lab" id="lineLbl">Linie unter dem Kopf</span>
-      <div class="seg" id="lineSeg" role="group" aria-labelledby="lineLbl"><button type="button" data-l="flagge">Italienische Flagge</button><button type="button" data-l="grau">Grau</button></div></div>
+      <div class="seg" id="lineSeg" role="group" aria-labelledby="lineLbl"><button type="button" data-l="flagge">Flagge</button><button type="button" data-l="grau">Grau</button></div></div>
   </section>
 
 </main>
@@ -915,6 +924,7 @@ html.desk .c4 .num input{field-sizing:content;width:auto!important}
       var fi=document.querySelector("link[rel='icon']"); if(fi) fi.href="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>"+LOGO[logoKey]+"</svg>");
     }
     press("presets","p",s.preset);
+    if(s.preset==="ny"||s.preset==="pan") root.setAttribute("data-land","us"); else root.removeAttribute("data-land");
     if(s.preset!=="ny") s.sugar=0;
     $("sugarWrap").hidden = s.preset!=="ny";
     $("doughRow").classList.toggle("c4", s.preset==="ny");
