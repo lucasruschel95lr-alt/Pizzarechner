@@ -19,7 +19,7 @@
   d.setAttribute("data-linie",l==="grau"?l:"flagge");
   try{ if(/"preset":"(ny|pan)"/.test(localStorage.getItem(k))) d.setAttribute("data-land","us"); }catch(e){}
   d.setAttribute("data-tab","rezept");
-  d.className=matchMedia("(orientation:landscape) and (max-height:520px) and (min-width:560px) and (pointer:coarse)").matches?"tabs quer":matchMedia("(max-width:879px)").matches?"tabs":matchMedia("(min-width:1500px) and (min-height:860px)").matches?"desk":"";
+  d.className=matchMedia("(orientation:landscape) and (max-height:520px) and (min-width:640px) and (pointer:coarse)").matches?"tabs quer":matchMedia("(max-width:879px)").matches?"tabs":matchMedia("(min-width:1500px) and (min-height:860px)").matches?"desk":"";
 })(document.documentElement);
 </script>
 <style>
@@ -61,10 +61,10 @@ button{font:inherit;color:inherit}
 
 .num{display:flex;align-items:stretch;height:48px;background:var(--well);border:1px solid var(--line-2);transition:border-color .15s,box-shadow .15s}
 .num:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
-.num .st{flex:0 0 40px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:var(--muted);font-size:21px;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;border-radius:8px}
+.num .st{flex:0 99 40px;min-width:20px;display:grid;place-items:center;padding:0;border:0;background:transparent;color:var(--muted);font-size:21px;line-height:1;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;border-radius:8px}
 .num .st:active{background:var(--accent-soft);color:var(--accent)}
 @media (pointer:fine){.num .st{flex-basis:34px}}
-.num .in{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;cursor:text}
+.num .in{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;cursor:text}
 .num input{flex:none;width:3ch;max-width:100%;margin:0;padding:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;text-align:right;font-variant-numeric:tabular-nums;outline:none;-moz-appearance:textfield;appearance:textfield}
 .num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .num .u{font-size:14px;color:var(--muted);white-space:nowrap}
@@ -373,7 +373,8 @@ html.tabs:not([data-tab="teig"]) .dock{display:none}
 
 .dock{position:fixed;z-index:30;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:2px;border:0;background:var(--dock-bg);color:var(--dock-fg);box-shadow:var(--sh-dock);text-align:left;cursor:pointer;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s}
 .dock.off{transform:translateY(calc(100% + 28px));opacity:0;pointer-events:none}
-.dock .it{flex:1 1 0;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.dock>.it{padding-right:4px}
+.dock .it{flex:1 1 0;min-width:max-content;display:flex;flex-direction:column;line-height:1.2}
 .dock small{font-size:11.5px;opacity:.72}
 .dock b{font-size:15.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dock svg{flex:none;width:20px;height:20px;opacity:.75}
@@ -561,7 +562,7 @@ html.tabs .saves{overflow:auto}
 .pane .fgrid.tri,.pane .pre-fields .fgrid{gap:8px}
 .pane .tri .num .st,.pane .pre-fields .num .st{flex-basis:28px}
 .pane .tri .num .in,.pane .pre-fields .num .in{gap:3px}
-.pane .tri .num input,.pane .pre-fields .num input{font-size:16px;field-sizing:content;width:auto!important}
+.pane .tri .num input,.pane .pre-fields .num input{font-size:16px}
 .pane .tri .num .u,.pane .pre-fields .num .u{font-size:13px}
 
 html.tabs .pane.t2>*+*{margin-top:8px}
@@ -627,8 +628,24 @@ html.desk .t3 .profile{min-height:140px}
   .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 28px}
   .two .cols{grid-column:1/-1}
   .two .stage+.stage{margin-top:0}
+  .band,.plan{margin-top:16px}
+  .band-head,.suggest{margin-bottom:10px}
+  .recipe{padding:16px 20px 12px}
+  .facts{margin:8px 0 10px}
+  .ing li{padding:4px 0}
+  .ing li.add{margin-top:4px;padding-top:7px}
+  .sgtop .stats{grid-template-columns:repeat(4,auto)}
+  .ball{overflow:hidden}
+  .plan-sheet{padding:16px 20px 4px}
+  .steps{margin-top:12px}
+  .steps .tb{padding-bottom:12px}
+  .steps li.day .tb{padding-bottom:8px}
+  .steps p{max-width:none;font-size:13.5px;line-height:1.42}
+  .tips-box{margin-top:14px;break-inside:avoid}
+  .tips-box h3{margin:0 0 8px}
+  .tips li{padding-bottom:6px;font-size:13px;line-height:1.42}
 }
-html.desk .c4 .num input{field-sizing:content;width:auto!important}
+@supports (field-sizing:content){.pane .tri .num input,.pane .pre-fields .num input,html.desk .c4 .num input,html.quer #pane-teig .c4 .num input{field-sizing:content;width:auto!important}}
 
 html.quer .wrap{padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(84px + env(safe-area-inset-left))}
 html.quer .top{padding:0 0 18px;flex-wrap:nowrap}
@@ -667,9 +684,9 @@ html.quer .gr.on[data-k="e"]{grid-template-columns:minmax(0,1fr)}
 html.quer .yrow{flex-wrap:wrap}
 html.quer .dock{display:flex;left:calc(84px + env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom))}
 html.quer .dock .rows{flex-direction:row;gap:14px}
-html.quer .dock .row{flex:4 1 0;min-width:0}
+html.quer .dock .row{flex:4 1 0;min-width:max-content}
 html.quer .dock .row+.row{flex:5 1 0;padding:0 0 0 14px;border-top:0;border-left:1px solid rgba(127,127,127,.35)}
-html.quer .dock .grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+html.quer .dock .grid{display:flex;gap:4px}
 html.quer .dock .rl{flex-basis:46px}
 html.quer #pane-gaer .suggest{margin-top:-4px}
 html.quer .yrow{gap:4px 12px}
@@ -679,7 +696,7 @@ html.quer #pane-teig .pre-fields .fgrid.c3{grid-template-columns:repeat(3,minmax
 html.quer #pane-teig .fgrid .opt .seg{padding:3px}
 html.quer #pane-teig .fgrid .opt .seg button{padding:0 2px;font-size:14px}
 html.quer #pane-teig .c4 .num .st{flex-basis:30px}
-html.quer #pane-teig .c4 .num input{font-size:16px;field-sizing:content;width:auto!important}
+html.quer #pane-teig .c4 .num input{font-size:16px}
 html.quer #pane-teig .hyd{margin-bottom:10px}
 html.quer #pane-teig .hyd-head{margin-bottom:2px}
 html.quer #pane-teig .sec>.opt{margin-top:14px}
@@ -693,6 +710,11 @@ html.quer #pane-mehr .theme-row .seg button{font-size:14px;padding:0 4px}
   html.quer #pane-gaer.on{grid-template-columns:minmax(0,1fr) 232px;column-gap:10px}
   html.quer .ghead b{font-size:20px}
   html.quer .ghead div{column-gap:7px}
+  html.quer #pane-teig .fgrid .opt .seg button{padding:0;font-size:12.5px}
+}
+@media (max-width:659px){
+  html.quer #pane-gaer.on{grid-template-columns:minmax(0,1fr) 204px}
+  html.quer .yrow>.sg-ic{display:none}
 }
 html.quer .plan-sheet{padding-top:16px}
 html.quer .steps p{max-width:none}
@@ -897,16 +919,25 @@ html.quer .saves{max-height:none!important}
   }
   var FIELDS = ["fridgeH","fridgeT","roomH","roomT","count","weight","loss","hydration","salt","yeast","oil","sugar","preShare","preHyd","preYeast"];
   var LIM = {fridgeH:[0,500],roomH:[0,500],fridgeT:[0,50],roomT:[0,50],count:[1,999],weight:[1,99999],hydration:[0,300],preHyd:[0,500]};
-  function valid(k,v){ var l=LIM[k]||[0,100]; return v>=l[0] && v<=l[1]; }
+  function valid(k,v){ var l=LIM[k]||[0,100]; return v>=l[0] && v<=l[1] && (k!=="count"||v%1===0); }
   function clean(o){
-    var f=fresh(PRESETS[o.preset]?o.preset:"neapel");
-    FIELDS.forEach(function(k){ var v=parseFloat(o[k]); o[k]=valid(k,v)?v:f[k]; });
+    if(!PRESETS[o.preset]) o.preset="neapel";
+    var f=fresh(o.preset);
+    FIELDS.forEach(function(k){ var v=parseFloat(o[k]); if(k==="count") v=Math.round(v); o[k]=valid(k,v)?v:f[k]; });
     if(!PRE_DEFAULT[o.preType]) o.preType="none";
     if(o.yeastType!=="dry") o.yeastType="fresh";
     return o;
   }
   var GRACE = 6*3600000;
-  function renew(o){ var d=new Date(o.eat); if(isNaN(d)||d<Date.now()-GRACE) o.eat=defaultEat(o.fridgeH+o.roomH+3); return o; }
+  function renew(o){
+    var d=new Date(o.eat);
+    if(isNaN(d)||d<Date.now()-GRACE){
+      d=new Date(defaultEat(o.fridgeH+o.roomH+3));
+      while(schedule(o,d).start<Date.now()) d.setDate(d.getDate()+1);
+      o.eat=toLocalInput(d);
+    }
+    return o;
+  }
   function load(){
     try{ var s=JSON.parse(localStorage.getItem(KEY)); if(s && PRESETS[s.preset]) return renew(clean(Object.assign(fresh("neapel"),s))); }catch(e){}
     return fresh("neapel");
@@ -942,7 +973,8 @@ html.quer .saves{max-height:none!important}
       var pw = pf*s.preHyd/100;
       var py = pf*s.preYeast*YF()/100;
       var pre = {flour:pf, water:pw, yeast:py};
-      var main = {flour:tot.flour-pf, water:tot.water-pw, salt:tot.salt, yeast:tot.yeast-py, oil:tot.oil, sugar:tot.sugar};
+      var rest = function(v){ return Math.abs(v)<.005 ? 0 : v; };
+      var main = {flour:rest(tot.flour-pf), water:rest(tot.water-pw), salt:tot.salt, yeast:rest(tot.yeast-py), oil:tot.oil, sugar:tot.sugar};
       if(main.water<0){ r.warn.push("Der Vorteig braucht mehr Wasser, als der Teig hat – Hydration erhöhen oder Mehlanteil senken."); main.water=0; }
       if(main.yeast<0){ r.warn.push("Die Hefe im Vorteig übersteigt die Gesamthefe – Hefe erhöhen oder Vorteig-Hefe senken."); main.yeast=0; }
       r.pre = pre; r.main = main;
@@ -1067,7 +1099,7 @@ html.quer .saves{max-height:none!important}
     if(dl>=mn && dl<=mx) ok.push(dl);
     if(de>=mn && de<=mx) ok.push(de);
     ok.sort(function(a,b){ return Math.abs(a-def)-Math.abs(b-def); });
-    return ok.length ? ok[0] : def;
+    return ok.length ? ok[0] : mx;
   }
   var PORE, NOI;
   function pores(){
@@ -1300,8 +1332,9 @@ html.quer .saves{max-height:none!important}
     var gr=ctx.createRadialGradient(0,0,.45,0,0,1); gr.addColorStop(0,"rgba(29,18,10,.34)"); gr.addColorStop(.7,"rgba(29,18,10,.14)"); gr.addColorStop(1,"rgba(29,18,10,0)");
     ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(0,0,1,0,7); ctx.fill(); ctx.restore();
   }
+  function glasTon(k,hell){ return !printing&&getComputedStyle(root).getPropertyValue(k).trim()||hell; }
   function glasVorn(ctx,g,O,auf,marke){
-    var cs=getComputedStyle(root), gl=cs.getPropertyValue("--tl-gl").trim()||"70,50,32", a=g.a, b=g.b, T=g.T, F=g.F, th=g.th, bt=g.bt, fl=F-bt, hoch=marke!==undefined;
+    var gl=glasTon("--tl-gl","70,50,32"), a=g.a, b=g.b, T=g.T, F=g.F, th=g.th, bt=g.bt, fl=F-bt, hoch=marke!==undefined;
     function shape(o,f){ umriss(ctx,g,o,f); }
     function line(o,w){ ctx.strokeStyle="rgba("+gl+","+o+")"; ctx.lineWidth=w; ctx.stroke(); }
     ctx.save(); ctx.lineJoin="round"; ctx.lineCap="round";
@@ -1326,7 +1359,7 @@ html.quer .saves{max-height:none!important}
         ctx.beginPath(); ctx.moveTo(a+8,T-7); ctx.lineTo(b-16,T-7); ctx.strokeStyle="rgba(255,255,255,.5)"; ctx.lineWidth=1.4; ctx.stroke();
       } else {
         var n=-2, x0=a+n, lw=b-a-2*n, L=g.lid;
-        rrect(ctx,x0+5,T-.6,lw-10,3.4,1); ctx.fillStyle="rgb("+cs.getPropertyValue("--tl-lid").trim()+")"; ctx.fill(); line(.3,.6);
+        rrect(ctx,x0+5,T-.6,lw-10,3.4,1); ctx.fillStyle="rgb("+glasTon("--tl-lid","236,229,217")+")"; ctx.fill(); line(.3,.6);
         rrect(ctx,x0,T-L,lw,L,2.2); ctx.fillStyle="#cf9f64"; ctx.fill();
         ctx.save(); ctx.clip(); ctx.strokeStyle="rgba(120,76,32,.32)"; ctx.lineWidth=.6;
         [[.22,.5],[.45,-.7],[.66,.6],[.85,-.3]].forEach(function(l){ var y=T-L+L*l[0]; ctx.beginPath(); ctx.moveTo(x0,y); ctx.bezierCurveTo(38,y+l[1]*2,66,y-l[1]*2,x0+lw,y+l[1]); ctx.stroke(); });
@@ -1354,7 +1387,7 @@ html.quer .saves{max-height:none!important}
     return ty==="Biga"?{box:1,a:12,b:98,T:43,th:2,bt:2.6,F:79,w:42.5,px:97,py:43,sk:.34,ly:11.5}:Object.assign(glasMass(true),{w:31.8,px:87,py:17,sk:.43,ly:9});
   }
   function boxVorn(ctx,g,auf){
-    var gl=getComputedStyle(root).getPropertyValue("--tl-gl").trim()||"70,50,32", a=g.a, b=g.b, T=g.T, F=g.F, x;
+    var gl=glasTon("--tl-gl","70,50,32"), a=g.a, b=g.b, T=g.T, F=g.F, x;
     function pfad(o,f){ umriss(ctx,g,o,f); }
     function line(o,w){ ctx.strokeStyle="rgba("+gl+","+o+")"; ctx.lineWidth=w; ctx.stroke(); }
     ctx.save(); ctx.lineJoin="round"; ctx.lineCap="round";
@@ -1497,10 +1530,10 @@ html.quer .saves{max-height:none!important}
     if(!CH||!CH.g) return;
     clearTimeout(tipTimer);
     var last=null, S=CH.segs.filter(function(q){ return q.b>q.a; }), form=S.some(function(q){ return q.name==="Stockgare"; });
-    var W=S.map(function(q){ var w=Math.pow(q.b-q.a,.25); if(form){ w*=.5; if(q.name==="Stockgare") form=false; } return w; }), vor=S[0].ph==="pre", ms=PLAY_MS;
+    var W=S.map(function(q){ var w=Math.pow(q.b-q.a,.25); if(form){ w*=.5; if(q.name==="Stockgare") form=false; } return w; }), vor=S[0].ph==="pre";
     if(vor) W[0]=W[1]=0;
-    var sum=W.reduce(function(x,y){ return x+y; },0);
-    if(vor){ W[0]=sum*VORMS/PLAY_MS; W[1]=sum*WECHSEL/PLAY_MS; sum+=W[0]+W[1]; ms+=VORMS+WECHSEL; }
+    var sum=W.reduce(function(x,y){ return x+y; },0), ms=sum?PLAY_MS:0, je=sum?sum/PLAY_MS:1;
+    if(vor){ W[0]=je*VORMS; W[1]=je*WECHSEL; sum+=W[0]+W[1]; ms+=VORMS+WECHSEL; }
     function tm(p){ var z=p*sum; for(var k=0;k<S.length;k++){ if(z<=W[k]||k===S.length-1) return S[k].a+(S[k].b-S[k].a)*Math.min(1,z/W[k]); z-=W[k]; } }
     function f(n){
       if(last!==null) playP=Math.min(1,playP+(n-last)/ms); last=n;
@@ -1571,31 +1604,39 @@ html.quer .saves{max-height:none!important}
     var P=schedule(s,eat), roomH=P.roomH, fridgeH=P.fridgeH, stock=P.stock, proof=P.proof, mixMin=MIX_MIN;
     var tOut=P.tOut, tIn=P.tIn, tMix=P.tMix, tPre=P.tPre, preH=P.preH;
     $("roomSplit").textContent = roomH>0 ? nb(fmtH(stock)+" Stock- + "+fmtH(proof)+" Stückgare") : "Dauer gesamt";
-    var main = r.main || r.tot, hasPre=!!r.pre, pn=s.preType==="poolish"?"Poolish":"Biga";
+    var main = r.main || r.tot, hasPre=!!r.pre, biga=s.preType==="biga", pn=biga?"Biga":"Poolish";
+    var one=r.n===1, tl=one?"Teigling":"Teiglinge", teil=one?"Teig rundwirken":"In "+r.n+" Teiglinge à "+g(r.perBall)+" teilen, rundwirken", geht=proof>=.25;
     function add(d,title,text,sub,ph){ list.push({d:d,i:list.length,title:title,text:text,sub:sub,ph:ph}); }
+    var zu=[];
+    if(!(main.water>0) && main.yeast>0) zu.push(gYeast(main.yeast)+" "+yName());
+    if(main.flour>0) zu.push(g(main.flour)+" Mehl");
+    if(hasPre) zu.push((biga?"die ":"den ")+pn);
+    var mit=(zu.length>1 ? zu.slice(0,-1).join(", ")+" und " : "")+zu[zu.length-1];
     var ytxt = !(main.yeast>0) ? "" : ", dazu "+gYeast(main.yeast)+(s.yeastType==="dry" ? " Trockenhefe (Instant) direkt unters Mehl mischen oder in etwas Wasser anrühren"
                                     : " Frischhefe im Wasser zerbröseln und auflösen");
     if(hasPre){
       add(new Date(tMix.getTime()-preH*3600000),pn+" ansetzen",
-        g(r.pre.flour)+" Mehl, "+g(r.pre.water)+" Wasser und "+gYeast(r.pre.yeast)+" "+yName()+" verrühren"+(s.preType==="biga"?" (krümelig, nicht glatt)":" bis glatt")+". Abgedeckt ca. "+fmtH(preH)+" bei "+(s.preType==="poolish"?"Raumtemperatur":"16–18 °C")+" reifen lassen, bis er blasig/aufgegangen ist.","Vorteig","ph-pre");
+        g(r.pre.flour)+" Mehl, "+g(r.pre.water)+" Wasser und "+gYeast(r.pre.yeast)+" "+yName()+" verrühren"+(biga?" (krümelig, nicht glatt)":" bis glatt")+". Abgedeckt ca. "+fmtH(preH)+" bei "+(biga?"16–18 °C":"Raumtemperatur")+" reifen lassen, bis "+(biga?"sie":"er")+" blasig/aufgegangen ist.","Vorteig","ph-pre");
     }
     add(tMix,"Teig kneten",
-      (hasPre?"Hauptteig: ":"")+g(main.water)+" Wasser (ca. 18–20 °C)"+ytxt+". "+g(main.flour)+" Mehl"+(hasPre?" und den "+pn:"")+" zugeben, grob mischen und optional 15–20 min ruhen lassen (Autolyse). Dann "+g(main.salt)+" Salz"+(s.oil>0?" und "+g(main.oil)+" Olivenöl":"")+(s.sugar>0?" sowie "+g(main.sugar)+" Zucker/Honig":"")+" zugeben und 8–10 min kneten, bis der Teig glatt, geschmeidig und leicht klebrig ist. Ziel-Teigtemperatur ca. 22–24 °C.","","ph-mix");
-    if(stock>0) add(new Date(tMix.getTime()+mixMin*60000),"Stockgare",
+      (hasPre?"Hauptteig: ":"")+(main.water>0?g(main.water)+" Wasser (ca. 18–20 °C)"+ytxt+". ":"")+mit.charAt(0).toUpperCase()+mit.slice(1)+" zugeben, grob mischen und optional 15–20 min ruhen lassen (Autolyse). Dann "+g(main.salt)+" Salz"+(s.oil>0?" und "+g(main.oil)+" Olivenöl":"")+(s.sugar>0?" sowie "+g(main.sugar)+" Zucker/Honig":"")+" zugeben und 8–10 min kneten, bis der Teig glatt, geschmeidig und leicht klebrig ist. Ziel-Teigtemperatur ca. 22–24 °C.","","ph-mix");
+    if(stock>=.25) add(new Date(tMix.getTime()+mixMin*60000),"Stockgare",
       fmtH(stock)+" abgedeckt bei ca. "+n1(s.roomT)+" °C ruhen lassen. Optional einmal dehnen und falten.","","ph-room");
-    var one=r.n===1, panTx=(one?"":"Je Teigling ")+"1–2 EL Olivenöl in eine runde Pfanne mit ca. "+nf(Math.round(23*Math.sqrt(r.perBall/280)),0)+" cm geben"+(one?"":" (jede Pizza braucht ihre eigene Pfanne oder Form)")+". Teigling darin wenden und mit den Fingern flach bis zum Rand drücken. Zieht er sich zurück, 10–15 min warten und nachdrücken.",
+    var panTx=(one?"":"Je Teigling ")+"1–2 EL Olivenöl in eine runde Pfanne mit ca. "+nf(Math.round(23*Math.sqrt(r.perBall/280)),0)+" cm geben"+(one?"":" (jede Pizza braucht ihre eigene Pfanne oder Form)")+". Teigling darin wenden und mit den Fingern flach bis zum Rand drücken. Zieht er sich zurück, 10–15 min warten und nachdrücken.",
+        teilt=one?"Teig rundwirken. ":"In "+r.n+" Teiglinge à "+g(r.perBall)+" teilen und rundwirken. ",
         panGo=" Abgedeckt "+fmtH(proof)+" bei ca. "+n1(s.roomT)+" °C in der Pfanne gehen lassen, bis er luftig ist.";
-    if(p0.pan && fridgeH>0) add(tIn,one?"Teigling formen & kalt stellen":"Teiglinge formen & kalt stellen",
-      (one?"Teig":"In "+r.n+" Teiglinge à "+g(r.perBall)+" teilen,")+" rundwirken und in eine leicht geölte, gut schließende Box legen. "+fmtH(fridgeH)+" bei ca. "+n1(s.fridgeT)+" °C im Kühlschrank reifen lassen.","Kühlschrank","ph-cold");
-    else if(p0.pan && proof>0) add(new Date(tMix.getTime()+(mixMin+stock*60)*60000),"Teig in die Pfanne geben",(one?"Teig rundwirken. ":"In "+r.n+" Teiglinge à "+g(r.perBall)+" teilen und rundwirken. ")+panTx+panGo,"Stückgare","ph-room");
-    else if(!p0.pan && fridgeH>0) add(tIn,"Teiglinge formen & kalt stellen",
-      "In "+r.n+" Teiglinge à "+g(r.perBall)+" teilen, rundwirken und in eine leicht geölte, gut schließende Box oder Pizzaballenbox legen. "+fmtH(fridgeH)+" bei ca. "+n1(s.fridgeT)+" °C im Kühlschrank reifen lassen.","Kühlschrank","ph-cold");
-    else if(!p0.pan) add(new Date(tMix.getTime()+(mixMin+stock*60)*60000),"Teiglinge formen & Stückgare","In "+r.n+" Teiglinge à "+g(r.perBall)+" teilen, rundwirken, in eine leicht geölte Box oder Pizzaballenbox legen und "+fmtH(proof)+" abgedeckt bei ca. "+n1(s.roomT)+" °C gehen lassen, bis sie luftig aufgegangen sind.","Stückgare","ph-room");
-    if(p0.pan && proof>0 && fridgeH>0) add(tOut,"Teig in die Pfanne geben",panTx+panGo,"Stückgare","ph-room");
-    else if(proof>0 && fridgeH>0) add(tOut,"Aus dem Kühlschrank nehmen",
-      "Teiglinge abgedeckt "+fmtH(proof)+" bei Raumtemperatur akklimatisieren (Stückgare). Sie sollen weich, luftig und gut aufgegangen sein, aber nicht zerfallen.","Stückgare","ph-room");
+    if(p0.pan && fridgeH>0) add(tIn,tl+" formen & kalt stellen",
+      teil+" und in eine leicht geölte, gut schließende Box legen. "+fmtH(fridgeH)+" bei ca. "+n1(s.fridgeT)+" °C im Kühlschrank reifen lassen.","Kühlschrank","ph-cold");
+    else if(p0.pan && geht) add(new Date(tMix.getTime()+(mixMin+stock*60)*60000),"Teig in die Pfanne geben",teilt+panTx+panGo,"Stückgare","ph-room");
+    else if(!p0.pan && fridgeH>0) add(tIn,tl+" formen & kalt stellen",
+      teil+" und in eine leicht geölte, gut schließende Box oder Pizzaballenbox legen. "+fmtH(fridgeH)+" bei ca. "+n1(s.fridgeT)+" °C im Kühlschrank reifen lassen.","Kühlschrank","ph-cold");
+    else if(!p0.pan && geht) add(new Date(tMix.getTime()+(mixMin+stock*60)*60000),tl+" formen & Stückgare",teil+", in eine leicht geölte Box oder Pizzaballenbox legen und "+fmtH(proof)+" abgedeckt bei ca. "+n1(s.roomT)+" °C gehen lassen, bis "+(one?"er luftig aufgegangen ist.":"sie luftig aufgegangen sind."),"Stückgare","ph-room");
+    else if(!p0.pan) add(new Date(tMix.getTime()+(mixMin+stock*60)*60000),tl+" formen",teilt.trim(),"","ph-room");
+    if(p0.pan && geht && fridgeH>0) add(tOut,"Teig in die Pfanne geben",panTx+panGo,"Stückgare","ph-room");
+    else if(geht && fridgeH>0) add(tOut,"Aus dem Kühlschrank nehmen",
+      tl+" abgedeckt "+fmtH(proof)+" bei Raumtemperatur akklimatisieren lassen (Stückgare). "+(one?"Er soll":"Sie sollen")+" weich, luftig und gut aufgegangen sein, aber nicht zerfallen.","Stückgare","ph-room");
     add(tPre,"Ofen vorheizen",p0.heat,"","ph-oven");
-    add(eat,"Backen & genießen",(p0.pan&&!(proof>0)?panTx+" ":"")+p0.bake,"Essen","ph-eat");
+    add(eat,"Backen & genießen",(p0.pan&&!geht?(fridgeH>0?"":teilt)+panTx+" ":"")+p0.bake,"Essen","ph-eat");
     renderStatus(r,sf,hasT?P.start:null,hasT?eat:null);
     list.sort(function(a,b){ return (a.d-b.d)||(a.i-b.i); });
     var now=new Date(), day=null, ph="", h="";
@@ -1702,7 +1743,7 @@ html.quer .saves{max-height:none!important}
       var txt = wd>full.length*6.7+14 ? full : (wd>hs.length*6.7+10 ? hs : "");
       if(!txt) return;
       var yT=Y(q.T), y = q.ph==="cold" && y0-yT>=17 ? yT+Math.min(16,(y0-yT)/2+4.5) : yT-8, c=(x0+x1)/2, r=txt.length*3.4;
-      if(y<pt+10) y=yT+16;
+      if(y<pt+10){ y=yT+16; if(y+4>yr && y-12<yr) y=yr+15; }
       if(tabs() && y-11<Y(10) && y+3>Y(20) && c+r>jx && c-r<jx+jw) y=y0-8;
       rects.push([c-r,y-11,c+r,y+3]);
       names.push("<text class='sl "+q.ph+"' x='"+f1(c)+"' y='"+f1(y)+"' text-anchor='middle'>"+txt+"</text>");
@@ -1736,7 +1777,7 @@ html.quer .saves{max-height:none!important}
     M.forEach(function(q){ if(q.model) all+=CH.k*act(q.T)*(q.b-q.a)/3600000; });
     for(i=0;i<M.length;i++) if(M[i].name==="Stockgare"&&i<M.length-1) form=i;
     function gas(q){ return q.model?CH.k*act(q.T)*gasW(q.T)*(q.b-q.a)/3600000:0; }
-    var m=0, v=0, lim=all, o=[], hit=null;
+    var m=0, v=0, lim=Math.max(VOL0,all), o=[], hit=null;
     M.forEach(function(q,n){
       var d=q.model?CH.k*act(q.T)*(q.b-q.a)/3600000:0, on=form===null||n>form;
       if(hit===null&&m+d>=1){ hit=q.a+(q.b-q.a)*(d?(1-m)/d:0); if(on) end+=gas(q)*(hit-q.a)/(q.b-q.a); lim=1; }
@@ -1914,12 +1955,12 @@ html.quer .saves{max-height:none!important}
   });
 
   var SKEY=KEY+"-saves";
-  function getSaves(){ try{ var a=JSON.parse(localStorage.getItem(SKEY)); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function getSaves(){ try{ var a=JSON.parse(localStorage.getItem(SKEY)); return Array.isArray(a)?a.filter(function(x){ return x&&x.state; }):[]; }catch(e){ return []; } }
   function putSaves(a){ try{ localStorage.setItem(SKEY,JSON.stringify(a)); }catch(e){} }
   function esc(t){ return String(t).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function saveInfo(st){
     var p=PRESETS[st.preset];
-    return nb(p.name+", "+st.count+" × "+st.weight+" g, "+nf(+st.hydration,1).replace(/,0$/,"")+" % Wasser"+(st.preType!=="none"?", "+(st.preType==="poolish"?"Poolish":"Biga"):"")+", "+st.fridgeH+" h Kühlschrank");
+    return nb(p.name+", "+st.count+" × "+n1(st.weight)+" g, "+nf(+st.hydration,1).replace(/,0$/,"")+" % Wasser"+(st.preType!=="none"?", "+(st.preType==="poolish"?"Poolish":"Biga"):"")+", "+n1(st.fridgeH)+" h Kühlschrank");
   }
   function renderSaves(){
     var a=getSaves();
@@ -1963,7 +2004,7 @@ html.quer .saves{max-height:none!important}
   $("copy").addEventListener("click",function(){
     var s=state,r=last,lines=[];
     var yl = yName();
-    lines.push(PRESETS[s.preset].name+" – "+r.n+" × "+g(r.perBall)+" (Hydration "+nf(s.hydration,1)+" %)");
+    lines.push(PRESETS[s.preset].name+" – "+r.n+" × "+g(r.perBall)+" (Hydration "+n1(s.hydration)+" %)");
     function add(label,v,y){lines.push("  "+label+": "+(y?gYeast(v):g(v)));}
     if(r.pre){
       var pn=s.preType==="poolish"?"Poolish":"Biga";
@@ -2013,20 +2054,20 @@ html.quer .saves{max-height:none!important}
     if(mult===1) nv = dir>0 ? (Math.floor(v/st+1e-6)+1)*st : (Math.ceil(v/st-1e-6)-1)*st;
     else nv = Math.round((v+dir*st*mult)/st)*st;
     var mn=parseFloat(el.min), mx=parseFloat(el.max);
-    if(isFinite(mn)) nv=Math.max(mn,nv);
-    if(isFinite(mx)) nv=Math.min(mx,nv);
+    if(isFinite(mn)) nv=Math.max(Math.min(mn,v),nv);
+    if(isFinite(mx)) nv=Math.min(Math.max(mx,v),nv);
     nv=+nv.toFixed(decOf(st));
     if(nv===v) return false;
     el.value=nv; el.dispatchEvent(new Event("input",{bubbles:true}));
     return true;
   }
-  var lastScroll=0, wAcc=0, wLast=0;
+  var lastScroll=0, wAcc=0, wTime=0;
   window.addEventListener("scroll",function(){ lastScroll=Date.now(); },{passive:true});
   function wheelSteps(e,el){
     if(document.activeElement!==el && Date.now()-lastScroll<300) return 0;
     var dy=e.deltaY||e.deltaX; if(!dy) return 0;
     e.preventDefault();
-    var now=Date.now(); if(now-wLast>250) wAcc=0; wLast=now;
+    var now=Date.now(); if(now-wTime>250) wAcc=0; wTime=now;
     if(e.deltaMode===0){ wAcc+=dy; if(Math.abs(wAcc)<25) return 0; dy=wAcc; wAcc=0; }
     return dy<0 ? 1 : -1;
   }
@@ -2094,7 +2135,7 @@ html.quer .saves{max-height:none!important}
   }
 
 
-  var DESK_MQ=window.matchMedia("(min-width:1500px) and (min-height:860px)"), TABS_MQ=window.matchMedia("(max-width:879px)"), QUER_MQ=window.matchMedia("(orientation:landscape) and (max-height:520px) and (min-width:560px) and (pointer:coarse)");
+  var DESK_MQ=window.matchMedia("(min-width:1500px) and (min-height:860px)"), TABS_MQ=window.matchMedia("(max-width:879px)"), QUER_MQ=window.matchMedia("(orientation:landscape) and (max-height:520px) and (min-width:640px) and (pointer:coarse)");
   var LN={};
   [["presets","#presets"],["ytype","#yTypeRow"],["menge","[aria-labelledby='h-menge']"],["teig","[aria-labelledby='h-teig']"],["inputs",".inputs"],["zones",".zones"],["results",".results"],["bandHead",".band-head"],["profile",".profile"],["sug","#ySuggest"],["q10","#q10hint"],["planSheet",".plan-sheet"],["tips",".tips-box"],["store",".store"],["wake","#wake"],["gset","#gset"]].forEach(function(x){
     var n=document.querySelector(x[1]), ph=document.createComment(""); n.parentNode.insertBefore(ph,n); LN[x[0]]={n:n,ph:ph};
@@ -2106,6 +2147,7 @@ html.quer .saves{max-height:none!important}
     desk:[["inputs","colA"],["zones","colA"],["results","colB"],["bandHead","colB"],["sug","colB"],["profile","colB"],["q10","colB"],["planSheet","colC"],["tips","planSheet"],["store","colC"]],
     tabs:[["ytype","doughRow"],["presets","pane-rezept"],["menge","pane-rezept"],["results","pane-rezept"],["teig","pane-teig"],["profile","pane-gaer"],["gset","pane-gaer"],["sug","pane-gaer"],["q10","pane-gaer"],["fridgeH","gr-f"],["fridgeT","gr-f"],["roomH","gr-r"],["roomT","gr-r"],["eatTime","gr-e"],["eatDays","gr-e"],["planSheet","pane-plan"],["tips","planSheet"],["store","pane-mehr"],["wake","top"]]};
   function relayout(){
+    if(!printing&&typing()) return false;
     var m=printing?"flow":TABS_MQ.matches||QUER_MQ.matches?"tabs":DESK_MQ.matches?"desk":"flow"; root.classList.toggle("quer",m==="tabs"&&QUER_MQ.matches); if(m===layMode) return false;
     layMode=m;
     Object.keys(LN).forEach(function(k){ var o=LN[k]; o.ph.parentNode.insertBefore(o.n,o.ph.nextSibling); });
@@ -2126,7 +2168,7 @@ html.quer .saves{max-height:none!important}
     var a=layMode==="desk" ? [$("colA").scrollHeight,$("colB").scrollHeight,LN.inputs.n.offsetHeight,LN.results.n.offsetHeight,LN.sug.n.offsetHeight,LN.bandHead.n.offsetHeight] : [curTab,wrapEl.offsetHeight,$("dock").offsetTop,chartEl.offsetHeight];
     return a.concat(layMode,window.innerWidth,window.innerHeight).join();
   }
-  function typing(){ var e=document.activeElement; return tabs() && !!e && e.tagName==="INPUT" && e.type!=="range" && window.innerWidth===fitW && window.innerHeight<fitH-120; }
+  function typing(){ var e=document.activeElement; return (tabs()||matchMedia("(pointer:coarse)").matches) && !!e && e.tagName==="INPUT" && e.type!=="range" && window.innerWidth===fitW && window.innerHeight<fitH-120; }
   function fit(){
     if(typing()||sizes()===fitted) return;
     var st=$("stages"), sv=$("saves");
@@ -2171,8 +2213,8 @@ html.quer .saves{max-height:none!important}
   function go(t){ stopPlay(); setTab(t); window.scrollTo(0,0); fit(); chart(); }
   function refit(){ if(relayout()) render(); else { fit(); chart(); } }
   window.addEventListener("resize",refit);
-  window.addEventListener("beforeprint",function(){ printing=true; relayout(); render(); });
-  window.addEventListener("afterprint",function(){ printing=false; relayout(); render(); });
+  window.addEventListener("beforeprint",function(){ printing=true; jarV=null; relayout(); render(); });
+  window.addEventListener("afterprint",function(){ printing=false; jarV=null; relayout(); render(); });
   function repaint(){ jarV=null; stell(); }
   new MutationObserver(repaint).observe(root,{attributes:true,attributeFilter:["data-theme"]});
   matchMedia("(prefers-color-scheme:dark)").addEventListener("change",repaint);
