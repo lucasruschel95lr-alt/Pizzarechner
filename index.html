@@ -19,7 +19,7 @@
   d.setAttribute("data-linie",l==="grau"?l:"flagge");
   try{ if(/"preset":"(ny|pan)"/.test(localStorage.getItem(k))) d.setAttribute("data-land","us"); }catch(e){}
   d.setAttribute("data-tab","rezept");
-  d.className=matchMedia("(max-width:879px)").matches?"tabs":matchMedia("(min-width:1500px) and (min-height:860px)").matches?"desk":"";
+  d.className=matchMedia("(orientation:landscape) and (max-height:520px) and (min-width:560px) and (pointer:coarse)").matches?"tabs quer":matchMedia("(max-width:879px)").matches?"tabs":matchMedia("(min-width:1500px) and (min-height:860px)").matches?"desk":"";
 })(document.documentElement);
 </script>
 <style>
@@ -629,6 +629,74 @@ html.desk .t3 .profile{min-height:140px}
   .two .stage+.stage{margin-top:0}
 }
 html.desk .c4 .num input{field-sizing:content;width:auto!important}
+
+html.quer .wrap{padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(84px + env(safe-area-inset-left))}
+html.quer .top{padding:0 0 18px;flex-wrap:nowrap}
+html.quer .top::after{bottom:9px}
+html.quer .brand{font-size:22px}
+html.quer .bsub{display:none}
+html.quer .logo{width:28px;height:28px}
+html.quer .wake:not([hidden]){width:36px;height:36px}
+html.quer .wtip{top:52px;right:max(16px,env(safe-area-inset-right))}
+html.quer .tabbar{top:0;right:auto;width:calc(68px + env(safe-area-inset-left));flex-direction:column;justify-content:center;padding:max(4px,env(safe-area-inset-top)) 4px max(4px,env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left));border-top:0;border-right:1px solid var(--line)}
+html.quer .tabbar button{flex:0 1 68px;justify-content:center;padding:2px}
+html.quer #pane-rezept.on,html.quer #pane-gaer.on,html.quer #pane-mehr .store{display:grid;align-items:start}
+html.quer .pane.on>*{margin:0}
+html.quer #pane-rezept.on{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px 16px}
+html.quer #pane-rezept .styles{grid-row:1}
+html.quer #pane-rezept .results{grid-column:2;grid-row:1/3}
+html.quer #pane-rezept .styles button{flex:1 1 auto;padding:0 4px;font-size:14.5px;font-stretch:100%}
+html.quer #pane-gaer.on{grid-template-columns:minmax(0,1fr) 248px;grid-template-rows:auto auto 1fr;gap:12px 14px}
+html.quer #pane-gaer .profile{grid-column:1;grid-row:1/4;padding:10px 8px 2px 4px}
+html.quer #pane-gaer .gset,html.quer #pane-gaer .suggest,html.quer #pane-gaer .hint{grid-column:2}
+html.quer .ghead{padding:0 8px 4px 12px}
+html.quer .ghead div{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 10px}
+html.quer .ghead b{grid-column:1;grid-row:1/3;font-size:24px;line-height:32px}
+html.quer .ghead small{grid-column:2;font-size:12.5px;line-height:15px}
+html.quer .ghead div+div b{grid-column:2}
+html.quer .ghead div+div small{grid-column:1}
+html.quer #stages{margin-top:8px}
+html.quer .ghead small{white-space:nowrap}
+html.quer .gtiles{grid-template-columns:minmax(0,1fr);gap:2px}
+html.quer .gtiles button{display:flex;align-items:baseline;padding:4px 10px;min-height:38px}
+html.quer .gtiles small{flex:1;font-size:14px;line-height:28px}
+html.quer .gtiles b{line-height:28px}
+html.quer .gtiles span{min-width:40px;text-align:right}
+html.quer .gr .num .st{flex-basis:32px}
+html.quer .gr.on[data-k="e"]{grid-template-columns:minmax(0,1fr)}
+html.quer .yrow{flex-wrap:wrap}
+html.quer .dock{display:flex;left:calc(84px + env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom))}
+html.quer .dock .rows{flex-direction:row;gap:14px}
+html.quer .dock .row{flex:4 1 0;min-width:0}
+html.quer .dock .row+.row{flex:5 1 0;padding:0 0 0 14px;border-top:0;border-left:1px solid rgba(127,127,127,.35)}
+html.quer .dock .grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+html.quer .dock .rl{flex-basis:46px}
+html.quer #pane-gaer .suggest{margin-top:-4px}
+html.quer .yrow{gap:4px 12px}
+html.quer #pane-teig .fgrid.c3,html.quer #pane-teig .fgrid.c3.c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html.quer #pane-teig .fgrid.c3.c4{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+html.quer #pane-teig .pre-fields .fgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.quer #pane-teig .fgrid .opt .seg{padding:3px}
+html.quer #pane-teig .fgrid .opt .seg button{padding:0 2px;font-size:14px}
+html.quer #pane-teig .c4 .num .st{flex-basis:30px}
+html.quer #pane-teig .c4 .num input{font-size:16px;field-sizing:content;width:auto!important}
+html.quer #pane-teig .hyd{margin-bottom:10px}
+html.quer #pane-teig .hyd-head{margin-bottom:2px}
+html.quer #pane-teig .sec>.opt{margin-top:14px}
+html.quer #pane-mehr .store{grid-template-columns:minmax(0,1fr) 288px;grid-template-rows:auto auto auto 1fr;gap:0 24px}
+html.quer #pane-mehr .store>*{grid-column:1}
+html.quer #pane-mehr .theme-row{grid-column:2;grid-row:1/3;margin-top:0}
+html.quer #pane-mehr .theme-row+.theme-row{grid-row:3/5;margin-top:16px}
+html.quer #pane-mehr .theme-row .seg button{font-size:14px;padding:0 4px}
+@media (max-width:719px){
+  html.quer #pane-rezept .styles button,html.quer #countSeg button{font-size:13px;padding:0 2px}
+  html.quer #pane-gaer.on{grid-template-columns:minmax(0,1fr) 232px;column-gap:10px}
+  html.quer .ghead b{font-size:20px}
+  html.quer .ghead div{column-gap:7px}
+}
+html.quer .plan-sheet{padding-top:16px}
+html.quer .steps p{max-width:none}
+html.quer .saves{max-height:none!important}
 </style>
 </head>
 <body>
@@ -2026,7 +2094,7 @@ html.desk .c4 .num input{field-sizing:content;width:auto!important}
   }
 
 
-  var DESK_MQ=window.matchMedia("(min-width:1500px) and (min-height:860px)"), TABS_MQ=window.matchMedia("(max-width:879px)");
+  var DESK_MQ=window.matchMedia("(min-width:1500px) and (min-height:860px)"), TABS_MQ=window.matchMedia("(max-width:879px)"), QUER_MQ=window.matchMedia("(orientation:landscape) and (max-height:520px) and (min-width:560px) and (pointer:coarse)");
   var LN={};
   [["presets","#presets"],["ytype","#yTypeRow"],["menge","[aria-labelledby='h-menge']"],["teig","[aria-labelledby='h-teig']"],["inputs",".inputs"],["zones",".zones"],["results",".results"],["bandHead",".band-head"],["profile",".profile"],["sug","#ySuggest"],["q10","#q10hint"],["planSheet",".plan-sheet"],["tips",".tips-box"],["store",".store"],["wake","#wake"],["gset","#gset"]].forEach(function(x){
     var n=document.querySelector(x[1]), ph=document.createComment(""); n.parentNode.insertBefore(ph,n); LN[x[0]]={n:n,ph:ph};
@@ -2038,7 +2106,7 @@ html.desk .c4 .num input{field-sizing:content;width:auto!important}
     desk:[["inputs","colA"],["zones","colA"],["results","colB"],["bandHead","colB"],["sug","colB"],["profile","colB"],["q10","colB"],["planSheet","colC"],["tips","planSheet"],["store","colC"]],
     tabs:[["ytype","doughRow"],["presets","pane-rezept"],["menge","pane-rezept"],["results","pane-rezept"],["teig","pane-teig"],["profile","pane-gaer"],["gset","pane-gaer"],["sug","pane-gaer"],["q10","pane-gaer"],["fridgeH","gr-f"],["fridgeT","gr-f"],["roomH","gr-r"],["roomT","gr-r"],["eatTime","gr-e"],["eatDays","gr-e"],["planSheet","pane-plan"],["tips","planSheet"],["store","pane-mehr"],["wake","top"]]};
   function relayout(){
-    var m=printing?"flow":TABS_MQ.matches?"tabs":DESK_MQ.matches?"desk":"flow"; if(m===layMode) return false;
+    var m=printing?"flow":TABS_MQ.matches||QUER_MQ.matches?"tabs":DESK_MQ.matches?"desk":"flow"; root.classList.toggle("quer",m==="tabs"&&QUER_MQ.matches); if(m===layMode) return false;
     layMode=m;
     Object.keys(LN).forEach(function(k){ var o=LN[k]; o.ph.parentNode.insertBefore(o.n,o.ph.nextSibling); });
     LAYOUTS[m].forEach(function(x){ (LN[x[1]]?LN[x[1]].n:$(x[1])).appendChild(LN[x[0]].n); });
@@ -2079,16 +2147,22 @@ html.desk .c4 .num input{field-sizing:content;width:auto!important}
     }
   }
   function fitTab(st,sv){
-    var p=$("pane-"+curTab), k=0, n, f;
+    var p=$("pane-"+curTab), k=0, n, f, quer=root.classList.contains("quer");
     tight(p,0); p.style.removeProperty("--gg");
-    if(curTab==="plan") return;
+    if(curTab==="plan"||quer&&curTab==="mehr") return;
     function dock(){ if(curTab==="teig") wrapEl.style.paddingBottom=(window.innerHeight-$("dock").offsetTop+12)+"px"; }
     dock();
+    if(quer&&curTab==="gaer"){
+      n=getComputedStyle(wrapEl);
+      chartEl.style.height=Math.max(190,Math.min(300,chartEl.clientHeight+window.innerHeight-parseFloat(n.paddingBottom)-LN.profile.n.getBoundingClientRect().bottom-window.scrollY))+"px";
+      return;
+    }
     if(curTab==="gaer"){
       chartEl.style.height=Math.max(110,Math.min(280,chartEl.clientHeight+spare()))+"px";
       f=spare(); if(f>0) p.style.setProperty("--gg",Math.min(20,12+Math.floor(f/3))+"px");
     }
-    while(k<3 && spare()<0){ tight(p,++k); dock(); }
+    while(k<(quer?2:3) && spare()<0){ tight(p,++k); dock(); }
+    if(quer&&spare()<0){ tight(p,k=0); dock(); }
     f=spare();
     if(curTab==="mehr" && f<0) sv.style.maxHeight=Math.max(120,sv.offsetHeight+f)+"px";
     if(curTab==="rezept" && f>0){ n=st.querySelectorAll(".ing li").length; st.style.setProperty("--ingpad",(k?Math.min(2,Math.floor(f/2/n)):Math.min(6,2+Math.floor(f/2/n)))+"px"); }
