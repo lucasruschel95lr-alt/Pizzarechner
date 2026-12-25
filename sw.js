@@ -1,4 +1,4 @@
-const CACHE = "pizzaiolo-16";
+const CACHE = "pizzaiolo-17";
 const FILES = ["./", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, {cache: "reload"})))));

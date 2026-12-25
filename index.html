@@ -784,8 +784,6 @@ html.quer .tbk1{margin-bottom:12px!important}
 .tbk1 .seg{flex:1}
 .tbk1 .btn{height:44px}
 #tbIn .tble{padding-top:56px}
-.tbrow{padding:0 0 18px}
-.tbrow .btn{width:100%}
 .tbd{width:min(500px,calc(100vw - 32px));max-width:none;max-height:min(860px,calc(100dvh - 48px));padding:0;overflow:hidden}
 .tbd[open]{display:flex;flex-direction:column}
 #tbL{width:min(940px,calc(100vw - 48px));height:min(760px,calc(100dvh - 64px));background:var(--bg)}
@@ -930,7 +928,6 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
   #tbEd .tbw{grid-row:2}
   #tbEd textarea{grid-row:3}
 }
-@media print{.tbrow{display:none}}
 </style>
 </head>
 <body>
@@ -1056,7 +1053,6 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     <div class="sheet plan-sheet">
       <div class="plan-head"><h2 class="h2" id="h-plan">Anleitung</h2><button class="btn sm erin" id="erin" type="button" hidden></button><button class="btn sm wake" id="wake" type="button" aria-label="Bildschirm an lassen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/><g class="sun"><circle cx="12" cy="10.5" r="1.9"/><path d="M12 6.2v.6M12 14.2v.6M7.9 10.5h.4M15.7 10.5h.4M9.2 7.7l.4.4M14.4 12.9l.4.4M9.2 13.3l.4-.4M14.4 8.1l.4-.4"/></g></svg><span>Bildschirm an lassen</span></button></div>
       <ol class="steps" id="steps"></ol>
-      <div class="tbrow"><button class="btn" id="tbNeu" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.8C10.3 5.4 7.6 4.8 4 5v13.3c3.6-.2 6.3.4 8 1.7 1.7-1.3 4.4-1.9 8-1.7V5c-3.6-.2-6.3.4-8 1.8zM12 6.8V20"/></svg>Ins Tagebuch</button></div>
     </div>
     <aside class="tips-box"><h3>Tipps</h3><ul class="tips" id="tips"></ul></aside>
   </section>
@@ -2424,7 +2420,7 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
     $(tbDrin()?"tbIn":"tbLb").innerHTML=tbA.length ? "<div class='tbl'>"+tbA.map(function(e){
       var tx=(e.notiz?[e.notiz]:[]).concat(tgTeil(e.tags||[],true),tgTeil(e.tags||[],false),e.eigen||[],skTx(e.skala)).join(", ");
       return "<button class='tbk' type='button' data-i='"+esc(e.id)+"'><span class='tbf'>"+(e.foto?"<img src='"+tbBild(e)+"' alt='' loading='lazy' decoding='async'>":tbLogo(e.rezept.preset))+"</span><span class='tbt'><b>"+PRESETS[e.rezept.preset].name+"</b><small>"+tbTag(e.zeit)+"</small>"+sterne(e.sterne)+(tx?"<span class='tbx'>"+esc(tx)+"</span>":"")+"</span></button>";
-    }).join("")+"</div>" : "<div class='tble'><svg class='g' viewBox='0 0 64 64' aria-hidden='true'>"+LOGO[state.preset]+"</svg><p>Noch keine Pizza eingetragen.<br>Den Knopf „Ins Tagebuch“ findest du auch am Ende der Anleitung.</p></div>";
+    }).join("")+"</div>" : "<div class='tble'><svg class='g' viewBox='0 0 64 64' aria-hidden='true'>"+LOGO[state.preset]+"</svg><p>Noch keine Pizza eingetragen.<br>Tippe auf „Eintrag“, dein aktuelles Rezept ist schon drin.</p></div>";
   }
   function tbZeig(){
     var d=$("tbL");
@@ -2571,7 +2567,6 @@ textarea.txt{display:block;width:100%;height:auto;min-height:74px;padding:11px 1
       return tbZeig().then(function(){ if($("tbV").open) tbAnsicht(e.id); });
     },function(){ $("tbOk").disabled=false; tbFehl("Speichern ging nicht. Vielleicht ist der Speicher voll oder du bist in einem privaten Fenster."); });
   });
-  $("tbNeu").addEventListener("click",function(){ tbForm(); });
   $("tbPlus").addEventListener("click",function(){ tbForm(); });
   $("tbOffen").addEventListener("click",tbZeig);
   ["tbLb","tbIn"].forEach(function(k){ $(k).addEventListener("click",function(e){ var b=e.target.closest("button[data-i]"); if(b) tbAnsicht(b.dataset.i); }); });
