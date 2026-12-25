@@ -1723,7 +1723,7 @@ html.desk .c4 .num input{field-sizing:content;width:auto!important}
     each(document.querySelectorAll(".pane"),function(p){ p.classList.toggle("on",p.id==="pane-"+t); });
     press("tabbar","tab",t);
   }
-  var wrapEl=document.querySelector(".wrap"), fitted="";
+  var wrapEl=document.querySelector(".wrap"), fitted="", fitW=0, fitH=0;
   function over(e){ return e.scrollHeight-e.clientHeight; }
   function spare(){ return window.innerHeight-wrapEl.offsetHeight; }
   function tight(e,n){ [1,2,3].forEach(function(k){ e.classList.toggle("t"+k,k<=n); }); }
@@ -1731,12 +1731,13 @@ html.desk .c4 .num input{field-sizing:content;width:auto!important}
     var a=layMode==="desk" ? [$("colA").scrollHeight,$("colB").scrollHeight,LN.inputs.n.offsetHeight,LN.results.n.offsetHeight,LN.sug.n.offsetHeight,LN.bandHead.n.offsetHeight] : [curTab,wrapEl.offsetHeight,$("dock").offsetTop,chartEl.offsetHeight];
     return a.concat(layMode,window.innerWidth,window.innerHeight).join();
   }
+  function typing(){ var e=document.activeElement; return tabs() && !!e && e.tagName==="INPUT" && e.type!=="range" && window.innerWidth===fitW && window.innerHeight<fitH-120; }
   function fit(){
-    if(sizes()===fitted) return;
+    if(typing()||sizes()===fitted) return;
     var st=$("stages"), sv=$("saves");
     st.style.removeProperty("--ingpad"); sv.style.maxHeight=""; chartEl.style.height=""; wrapEl.style.paddingBottom="";
     if(layMode==="desk") fitDesk(st); else if(tabs()) fitTab(st,sv);
-    fitted=sizes();
+    fitted=sizes(); fitW=window.innerWidth; fitH=window.innerHeight;
   }
   function fitDesk(st){
     var A=$("colA"), B=$("colB"), rows=[].map.call(st.querySelectorAll(".ing"),function(l){ return l.children.length; }), n, k=0, o;
