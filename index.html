@@ -445,6 +445,7 @@ html.tabs:not([data-tab="teig"]) .dock{display:none}
 .range::-moz-range-progress{height:4px;background:var(--ink)}
 .range::-moz-range-thumb{border:1px solid var(--line-2)}
 .tips li::before{background:var(--muted)}
+.tips b{font-weight:600;color:var(--ink)}
 .chip2{padding:0;background:none!important;color:var(--muted)!important;font-weight:400;margin-left:4px}
 .ph-cold .chip2{color:var(--cold-ink)!important}
 .ph-room .chip2,.ph-pre .chip2{color:var(--warm-ink)!important}
@@ -1212,10 +1213,10 @@ html.desk .c4 .num input{field-sizing:content;width:auto!important}
       ph=x.ph;
     });
     put("steps",h);
-    var tips=["Je länger die Kühlschrank-Gare, desto weniger Hefe wird gebraucht – zu viel Hefe macht den Teig bei langer Gare überreif und säuerlich.",
-              "Reifer Teig: ca. 1,5–2× im Volumen, Blasen an Seiten/Boden, schwabbelig aber formstabil.",
-              "Kühlschrankhinweis: Jedes Grad mehr beschleunigt die Gare spürbar – lieber den Teig im unteren, kältesten Fach lagern (ca. 4–5 °C).",
-              "Alle Zeiten sind Richtwerte. Am besten auf Sicht backen, bis die gewünschte Bräune erreicht ist."];
+    var tips=["<b>Teig klebt stark?</b> Ruhen lassen, falten, bei Bedarf wiederholen. So baut sich das Glutengerüst auf, und die Oberfläche klebt kaum noch. Zum Schluss rundschleifen, das gibt Spannung.",
+              "<b>Ist er reif?</b> Etwa 1,5- bis 2-mal so groß, Blasen an Seiten und Boden, luftig und weich, aber formstabil.",
+              "<b>Kühlschrank:</b> Ganz unten lagern, bei 4 bis 5 °C. Jedes Grad mehr beschleunigt die Gare spürbar.",
+              "<b>Backen:</b> Zeiten sind Richtwerte. Raus damit, wenn die Bräune passt."];
     put("tips","<li>"+tips.map(nb).join("</li><li>")+"</li>");
 
     put("legend","<li><i class='c'></i>Kühlschrank</li><li><i class='w'></i>Raumtemperatur</li>"+(hasPre?"<li><i class='h'></i>"+pn+"</li>":"")+"<li><i class='l'></i>Reife (Modell)</li><li><i class='r'></i>reif</li>");
