@@ -975,6 +975,54 @@ html[lang="en"].quer .tabbar button{flex-basis:76px;font-size:10px}
 html[lang="en"].tabs #tbW .nt,html[lang="en"] #tbW .nt{grid-template-columns:68px minmax(0,1fr)}
 html[lang="en"] .nt,html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 66px}
 html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
+
+.zg+.zg{margin-top:20px}
+.zg h3{margin:0 0 8px;font-size:15px;line-height:1.3;font-weight:600;font-stretch:106%}
+.zk{padding:14px 16px;border-radius:var(--r-card);background:var(--paper);box-shadow:var(--sh-paper)}
+.zm{display:flex;align-items:center;gap:14px}
+.zm>div{flex:1;min-width:0}
+.zm b,.zz b{display:block;font-size:16px;line-height:1.3;font-weight:600}
+.zm small{display:block;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.zm strong{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.zf{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2px 12px;margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.zf dt{font-size:13px;color:var(--muted)}
+.zf dd{margin:0;font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#zutD .zh{margin:8px 0 0;padding:0 2px;font-size:13px;line-height:1.4;color:var(--muted)}
+.zb{flex:none;display:block;width:52px;height:52px;border-radius:12px;background:var(--bg-2)}
+.zz{list-style:none;margin:0;padding:2px 16px;border-radius:var(--r-card);background:var(--paper);box-shadow:var(--sh-paper)}
+.zz li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 14px;padding:10px 0}
+.zz li+li{border-top:1px solid var(--line)}
+.zz .zb{grid-row:1/4}
+.zg h3 small{float:right;font-size:13px;line-height:19px;font-weight:400;font-stretch:100%;color:var(--muted)}
+.zx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;padding:12px 16px;border-radius:var(--r-card);background:var(--paper);box-shadow:var(--sh-paper);font-size:14px;line-height:1.4}
+.zi{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.zg .zi h3{margin:0}
+.zi .ibtn{position:relative;margin:-4px 0}
+.zi .ibtn::after{content:"";position:absolute;inset:-9px}
+.zx dt{color:var(--muted)}
+.zx dd{margin:0}
+.zz b{grid-row:1/3;grid-column:2;align-self:center}
+.zz span{grid-row:1;grid-column:3}
+.zz small{grid-row:2;grid-column:3}
+.zz p{grid-row:3;grid-column:2/4;margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.zz span{font-size:18px;line-height:1.15;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.zz small{margin-top:2px;font-size:13px;line-height:1.4;font-variant-numeric:tabular-nums;text-align:right;color:var(--muted);white-space:nowrap}
+@media (min-width:880px) and (min-height:521px){#zutD{width:540px}}
+#zutD{background:var(--bg)}
+#zutL{outline:none}
+#zutD .tbb{display:block;padding-top:16px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+#zutD .h2 small{display:block;margin-top:2px;font:400 14px/1.3 var(--font);letter-spacing:0;color:var(--muted)}
+.zlink{display:inline-flex;align-items:center;gap:4px;margin-top:6px;padding:8px 0;border:0;background:none;color:var(--accent-tx);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.zlink svg{width:16px;height:16px}
+#zutB svg{width:18px;height:18px}
+.pane .actions .btn{padding:0 14px}
+.pane .actions #print{padding:0}
+.pane #zutB svg{display:none}
+html.tabs[lang="en"] .actions .btn:not(#print){padding:0 10px}
+html.quer .actions{gap:6px}
+html.quer .actions .btn:not(#print){padding:0 9px;font-size:14px}
+@media (max-width:379px){.pane .actions{gap:6px}.pane .actions .btn:not(#print){padding:0 9px;font-size:14px}}
+@media print{.zlink{display:none!important}}
 </style>
 </head>
 <body>
@@ -1059,6 +1107,7 @@ html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
         <p class="warn" id="warn" hidden></p>
         <div class="actions">
           <button class="btn primary" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11.5" rx="2"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2"/></svg><span>Rezept kopieren</span></button>
+          <button class="btn" id="zutB" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9.5h14l-1.2 9a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3zM8.5 9.5L11 4M15.5 9.5L13 4"/></svg><span>Zutaten</span></button>
           <button class="btn" id="print" type="button" aria-label="Drucken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8.5V4h10v4.5"/><rect x="3.5" y="8.5" width="17" height="8" rx="2"/><path d="M7.5 13.5h9V20h-9z"/></svg><span>Drucken</span></button>
         </div>
       </article>
@@ -1134,6 +1183,7 @@ html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
 <nav class="tabbar" id="tabbar" aria-label="Bereiche"><button type="button" data-tab="rezept" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 7h10.5M8.5 12h10.5M8.5 17h10.5M4.6 7h.01M4.6 12h.01M4.6 17h.01"/></svg><span>Rezept</span></button><button type="button" data-tab="teig" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 7.5h7M16.5 7.5h3M4.5 16.5h3M12.5 16.5h7"/><circle cx="14" cy="7.5" r="2.4"/><circle cx="10" cy="16.5" r="2.4"/></svg><span>Teig</span></button><button type="button" data-tab="gaer" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5v15h15"/><path d="M7.5 15.5l3.5-4 3 2 4.5-6.5"/></svg><span>Gärung</span></button><button type="button" data-tab="plan" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Anleitung</span></button><button type="button" data-tab="tage" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.8C10.3 5.4 7.6 4.8 4 5v13.3c3.6-.2 6.3.4 8 1.7 1.7-1.3 4.4-1.9 8-1.7V5c-3.6-.2-6.3.4-8 1.8zM12 6.8V20"/></svg><span>Tagebuch</span></button><button type="button" data-tab="mehr" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Mehr</span></button></nav>
 <dialog class="dlg" id="dlg"><p id="dlgText"></p><div class="dlg-btns"><button class="btn" id="dlgNo" type="button">Abbrechen</button><button class="btn primary" id="dlgOk" type="button">OK</button></div></dialog>
 <dialog class="dlg erdlg" id="erDlg" aria-labelledby="erH"><h2 class="h2" id="erH"></h2><ul id="erList"></ul><p id="erTx"></p><div class="dlg-btns"><button class="btn" id="erNo" type="button"></button><button class="btn primary" id="erOk" type="button"></button></div></dialog>
+<dialog class="dlg tbd" id="zutD" aria-labelledby="zutH"><div class="tbo"><h2 class="h2" id="zutH"></h2><button class="btn zu" id="zutZ" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tbb" id="zutL" tabindex="-1"></div></dialog>
 <dialog class="wmenu" id="wMenu"><div role="listbox" id="wList"></div></dialog>
 <dialog class="dlg tbd" id="tbEd" aria-labelledby="tbEh"><div class="tbo"><h2 class="h2" id="tbEh"></h2><input class="dt" id="tbZ" type="date" aria-label="Tag"></div><div class="tbb"><p class="tbr" id="tbR"></p><div class="tbp" id="tbP"></div><input id="tbKam" type="file" accept="image/*" capture="environment" hidden><input id="tbGal" type="file" accept="image/*" hidden><div class="tbst"><div class="tbs" id="tbS" role="group" aria-label="Sterne"></div><output id="tbSt"></output></div><div class="tbw" id="tbW" role="group" aria-label="Bewertung"></div><textarea class="txt" id="tbN" rows="2" maxlength="300" placeholder="Notiz, z. B. Mehl oder Belag" aria-label="Notiz"></textarea><p class="warn" id="tbF" role="alert" hidden></p></div><div class="dlg-btns"><button class="btn" id="tbNo" type="button">Abbrechen</button><button class="btn primary" id="tbOk" type="button">Speichern</button></div></dialog>
 <dialog class="dlg tbd" id="tbV" aria-labelledby="tbVh"><div class="tbo"><h2 class="h2" id="tbVh"></h2><button class="btn zu" type="button" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tbb" id="tbVb"></div><div class="dlg-btns"><button class="btn quiet del" id="tbDel" type="button" aria-label="Löschen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg></button><button class="btn" id="tbBe" type="button">Bearbeiten</button><button class="btn primary" id="tbNoch" type="button">Nochmal backen</button></div></dialog>
@@ -1155,6 +1205,49 @@ html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
     rom:"<circle cx='32' cy='32' r='30' fill='#d69b4c'/><ellipse cx='55.4' cy='48.0' rx='2.2' ry='0.8' transform='rotate(124 55.4 48.0)' fill='#8c5a24' opacity='.8'/><ellipse cx='15.3' cy='55.0' rx='1.8' ry='0.7' transform='rotate(216 15.3 55.0)' fill='#8c5a24' opacity='.8'/><ellipse cx='11.4' cy='12.5' rx='2.4' ry='0.8' transform='rotate(313 11.4 12.5)' fill='#8c5a24' opacity='.8'/><ellipse cx='47.7' cy='8.4' rx='1.6' ry='0.7' transform='rotate(393 47.7 8.4)' fill='#8c5a24' opacity='.8'/><circle cx='32' cy='32' r='26.6' fill='#d12f25'/><ellipse cx='21' cy='23' rx='5.6' ry='4.4' transform='rotate(-25 21 23)' fill='#fff6e8'/><ellipse cx='43' cy='25' rx='5' ry='4.1' transform='rotate(30 43 25)' fill='#fff6e8'/><ellipse cx='27' cy='44' rx='5.8' ry='4.4' transform='rotate(10 27 44)' fill='#fff6e8'/><ellipse cx='44.5' cy='42' rx='4.2' ry='3.6' transform='rotate(-15 44.5 42)' fill='#fff6e8'/><path transform='translate(32 32) rotate(35) scale(1.05)' d='M0 5.50c-3.40-2.90-3.40-8 0-11 3.40 3 3.40 8.10 0 11z' fill='#2f7a46'/><path transform='translate(17.5 34.5) rotate(-50) scale(0.8)' d='M0 5.50c-3.40-2.90-3.40-8 0-11 3.40 3 3.40 8.10 0 11z' fill='#2f7a46'/><path transform='translate(36 17.5) rotate(100) scale(0.8)' d='M0 5.50c-3.40-2.90-3.40-8 0-11 3.40 3 3.40 8.10 0 11z' fill='#2f7a46'/>",
     ny:"<circle cx='32' cy='32' r='30' fill='#e0a85a'/><circle cx='32' cy='32' r='25.4' fill='#d12f25'/><circle cx='32' cy='32' r='24' fill='#f5cb62'/><circle cx='21' cy='22' r='3.7' fill='#b3261e'/><circle cx='38' cy='18.5' r='3.7' fill='#b3261e'/><circle cx='44.5' cy='31' r='3.7' fill='#b3261e'/><circle cx='39.5' cy='44.5' r='3.7' fill='#b3261e'/><circle cx='25.5' cy='45' r='3.7' fill='#b3261e'/><circle cx='17.5' cy='34' r='3.7' fill='#b3261e'/><circle cx='31' cy='32' r='3.7' fill='#b3261e'/><path d='M55.1 41.6L8.9 22.4' stroke='#c2852a' stroke-width='.9' stroke-linecap='round' opacity='.75'/><path d='M41.6 55.1L22.4 8.9' stroke='#c2852a' stroke-width='.9' stroke-linecap='round' opacity='.75'/><path d='M22.4 55.1L41.6 8.9' stroke='#c2852a' stroke-width='.9' stroke-linecap='round' opacity='.75'/><path d='M8.9 41.6L55.1 22.4' stroke='#c2852a' stroke-width='.9' stroke-linecap='round' opacity='.75'/>",
     pan:"<path d='M44 44L57 57' stroke='#4b4541' stroke-width='11' stroke-linecap='round'/><circle cx='56' cy='56' r='2.2' fill='#f6f1e8'/><circle cx='28.5' cy='28.5' r='27' fill='#4b4541'/><circle cx='28.5' cy='28.5' r='24.6' fill='none' stroke='#746b64' stroke-width='1.2'/><circle cx='28.5' cy='28.5' r='22.4' fill='#a5602a'/><circle cx='28.5' cy='28.5' r='20' fill='#d12f25'/><circle cx='28.5' cy='28.5' r='16.6' fill='#eeb550'/><circle cx='28.5' cy='17.9' r='3.7' fill='#b3261e'/><circle cx='38.6' cy='25.2' r='3.7' fill='#b3261e'/><circle cx='34.7' cy='37.1' r='3.7' fill='#b3261e'/><circle cx='22.3' cy='37.1' r='3.7' fill='#b3261e'/><circle cx='18.4' cy='25.2' r='3.7' fill='#b3261e'/><circle cx='28.5' cy='28.5' r='3.7' fill='#b3261e'/>"}, logoKey="neapel";
+  var BILD = {
+    mehl:"<path d='M14 15c-5 7-7 14-5.5 21 .6 3.5 3 5 7 5h17c4 0 6.4-1.5 7-5C41 29 39 22 34 15z' fill='#fffaf0'/><path d='M13 7q11 4 22 0-1 5-3 8H16q-2-3-3-8z' fill='#dccdb2'/><path d='M15 15.5h18' stroke='#9a6328' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M24 37V24' stroke='#9a6328' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/><ellipse cx='24' cy='22' rx='1.7' ry='3' fill='#d9a43c'/><ellipse cx='20.9' cy='26' rx='1.7' ry='3' fill='#d9a43c' transform='rotate(-34 20.9 26)'/><ellipse cx='27.1' cy='26' rx='1.7' ry='3' fill='#d9a43c' transform='rotate(34 27.1 26)'/><ellipse cx='20.9' cy='31' rx='1.7' ry='3' fill='#d9a43c' transform='rotate(-34 20.9 31)'/><ellipse cx='27.1' cy='31' rx='1.7' ry='3' fill='#d9a43c' transform='rotate(34 27.1 31)'/>",
+    tomate:"<g transform='translate(31 26) rotate(16)'><path d='M0-15c6.5 0 8.8 4 9.3 10.5C10 5 8.5 16 0 16S-10 5-9.3-4.5C-8.8-11-6.5-15 0-15z' fill='#a8241b'/><path d='M0-19.5V-14' stroke='#3f7d3a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M0-15.5l7.5 3.2-4.7.6L4-7.5 0-11l-4 3.5 1.2-4.2-4.7-.6z' fill='#3f7d3a'/></g><g transform='translate(18 26) rotate(-12)'><path d='M0-15c6.5 0 8.8 4 9.3 10.5C10 5 8.5 16 0 16S-10 5-9.3-4.5C-8.8-11-6.5-15 0-15z' fill='#d12f25'/><path d='M-5.5-6.5c-.8 4-.6 8 .6 11.5' stroke='#ec7565' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><path d='M0-19.5V-14' stroke='#3f7d3a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M0-15.5l7.5 3.2-4.7.6L4-7.5 0-11l-4 3.5 1.2-4.2-4.7-.6z' fill='#3f7d3a'/></g>",
+    passata:"<rect x='18.5' y='4' width='11' height='6' rx='1.5' fill='#dccdb2'/><path d='M19.5 10h9v5c0 3 5.5 5 5.5 10v15a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V25c0-5 5.5-7 5.5-10z' fill='#d12f25'/><rect x='14' y='26' width='20' height='10' rx='0' fill='#fffaf0'/><g transform='translate(24 31) rotate(35) scale(.24)'><path d='M0-15c6.5 0 8.8 4 9.3 10.5C10 5 8.5 16 0 16S-10 5-9.3-4.5C-8.8-11-6.5-15 0-15z' fill='#d12f25'/><path d='M0-19.5V-14' stroke='#3f7d3a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M0-15.5l7.5 3.2-4.7.6L4-7.5 0-11l-4 3.5 1.2-4.2-4.7-.6z' fill='#3f7d3a'/></g><path d='M17.5 22.5c.6-2 2-3 3-4.3' stroke='#ec7565' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/>",
+    sosse:"<path d='M6 24h36c0 10-7.5 16-18 16S6 34 6 24z' fill='#9a6328'/><ellipse cx='24' cy='24' rx='18' ry='7' fill='#e3a95e'/><ellipse cx='24' cy='24' rx='15' ry='5.2' fill='#d12f25'/><path d='M15 23.5c3-2 7-2.4 10-1.5' stroke='#ec7565' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/><g transform='translate(26 27) rotate(62)'><path d='M0 0C-5 -2.2 -4.2 -8 0 -10C4.2 -8 5 -2.2 0 0z' fill='#5a9a50'/><path d='M0 -1.2V-7.19' stroke='#a9cf98' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/></g>",
+    fior:"<circle cx='18' cy='18' r='14' fill='#dccdb2'/><circle cx='16.74' cy='16.6' r='12.6' fill='#fffaf0'/><ellipse cx='28.5' cy='32' rx='15.5' ry='12' fill='#dccdb2' transform='rotate(-20 28.5 32)'/><ellipse cx='28' cy='30.5' rx='15.5' ry='12' fill='#fffaf0' transform='rotate(-20 28 30.5)'/><path d='M20 31c4-3.5 10-5.5 15-4M23.5 36c3-2 7-3.5 11-3' stroke='#dccdb2' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/>",
+    moz:"<path d='M4 19l24-8 16 7-24 9z' fill='#fdf0c6'/><path d='M4 19l16 8v15L4 33z' fill='#d9a43c'/><path d='M20 27l24-9v14l-24 10z' fill='#f5cb62'/><path d='M30 23.5v14' stroke='#d9a43c' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/>",
+    salami:"<circle cx='31' cy='18' r='13' fill='#a8241b'/><circle cx='31' cy='18' r='11.18' fill='#d12f25'/><circle cx='25.8' cy='13.45' r='1.69' fill='#f3b9a5'/><circle cx='34.9' cy='11.76' r='1.3' fill='#f3b9a5'/><circle cx='36.85' cy='19.95' r='1.82' fill='#f3b9a5'/><circle cx='30.35' cy='19.04' r='1.43' fill='#f3b9a5'/><circle cx='24.5' cy='22.16' r='1.3' fill='#f3b9a5'/><circle cx='32.04' cy='25.15' r='1.69' fill='#f3b9a5'/><circle cx='18' cy='30' r='14' fill='#a8241b'/><circle cx='18' cy='30' r='12.04' fill='#d12f25'/><circle cx='12.39' cy='25.1' r='1.82' fill='#f3b9a5'/><circle cx='22.2' cy='23.28' r='1.40' fill='#f3b9a5'/><circle cx='24.3' cy='32.1' r='1.96' fill='#f3b9a5'/><circle cx='17.3' cy='31.12' r='1.54' fill='#f3b9a5'/><circle cx='11' cy='34.48' r='1.40' fill='#f3b9a5'/><circle cx='19.12' cy='37.7' r='1.82' fill='#f3b9a5'/>",
+    parmesan:"<path d='M5 30L33 11q8.5 4 10 13z' fill='#fbe39d'/><path d='M5 30l38-6v11.5L5 39z' fill='#f5cb62'/><path d='M33 11q8.5 4 10 13v11.5l-3 .3V25Q38 16.5 31 12.4z' fill='#9a6328'/><path d='M13 34l3.5-.4M23 35l4-.5M30 29.5l3-.4M20 30.5h.1' stroke='#d9a43c' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/>",
+    basilikum:"<path d='M20 45c2-4 3.4-8 4-13' stroke='#3f7d3a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/><g transform='rotate(10 24 33)'><g transform='translate(23 34) rotate(-64)'><path d='M0 0C-10.35 -2.52 -11.25 -15.12 0 -21C11.25 -15.12 10.35 -2.52 0 0z' fill='#3f7d3a'/><path d='M0 0C10.35 -2.52 11.25 -15.12 0 -21z' fill='#4c8c44'/><path d='M0 -2.1V-16.8' stroke='#a9cf98' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/><path d='M0 -6.3l-3.78 -2.52M0 -6.3l3.78 -2.52M0 -10.5l-3.78 -2.52M0 -10.5l3.78 -2.52' stroke='#a9cf98' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/></g><g transform='translate(25 34) rotate(64)'><path d='M0 0C-10.35 -2.52 -11.25 -15.12 0 -21C11.25 -15.12 10.35 -2.52 0 0z' fill='#4c8c44'/><path d='M0 0C10.35 -2.52 11.25 -15.12 0 -21z' fill='#3f7d3a'/><path d='M0 -2.1V-16.8' stroke='#a9cf98' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/><path d='M0 -6.3l-3.78 -2.52M0 -6.3l3.78 -2.52M0 -10.5l-3.78 -2.52M0 -10.5l3.78 -2.52' stroke='#a9cf98' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/></g><g transform='translate(24 34) rotate(0)'><path d='M0 0C-12.64 -3.48 -13.75 -20.88 0 -29C13.75 -20.88 12.64 -3.48 0 0z' fill='#5a9a50'/><path d='M0 0C12.64 -3.48 13.75 -20.88 0 -29z' fill='#4c8c44'/><path d='M0 -2.90V-23.20' stroke='#a9cf98' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/><path d='M0 -8.7l-4.62 -3.48M0 -8.7l4.62 -3.48M0 -14.5l-4.62 -3.48M0 -14.5l4.62 -3.48' stroke='#a9cf98' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/></g></g>",
+    oel:"<rect x='20.5' y='3' width='7' height='6' rx='1.5' fill='#9a6328'/><path d='M20.5 9h7v7c0 4 6.5 6 6.5 12v12a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V28c0-6 6.5-8 6.5-12z' fill='#7f8f35'/><rect x='14' y='28' width='20' height='12' rx='0' fill='#fffaf0'/><path d='M17.5 25.5c.5-2.5 2-4 3.5-5.5' stroke='#b9c86f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/><path d='M21.2 30L21.1 31.5M25 31.1L24.9 32.5' stroke='#a98a55' stroke-width='0.7' stroke-linecap='round' stroke-linejoin='round'/><path d='M16.5 30.5c4-1 9-.6 14.5 2.5' stroke='#9a6328' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/><g transform='translate(25 30.8) rotate(68)'><path d='M0 0C-1.40 -1.32 -1.23 -3.30 0 -4.4C1.23 -3.30 1.40 -1.32 0 0z' fill='#5a9a50'/></g><g transform='translate(28.5 31.8) rotate(150)'><path d='M0 0C-1.6 -1.5 -1.40 -3.75 0 -5C1.40 -3.75 1.6 -1.5 0 0z' fill='#3f7d3a'/></g><ellipse cx='20.5' cy='34.7' rx='2.5' ry='3.5' fill='#64732a' transform='rotate(12 20.5 34.7)'/><g transform='translate(20.5 34.7) rotate(12)'><path d='M-1.05 -0.35c0-0.70 .1-1.12 0.62-1.57' stroke='#d5df9f' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/></g><ellipse cx='25.3' cy='35.7' rx='2.5' ry='3.5' fill='#7f8f35' transform='rotate(-6 25.3 35.7)'/><g transform='translate(25.3 35.7) rotate(-6)'><path d='M-1.05 -0.35c0-0.70 .1-1.12 0.62-1.57' stroke='#d5df9f' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/></g>"
+  };
+  var MEHLE = [
+    {bis:12, w:[220,260], de:"11 bis 12 %", en:"11 to 12%"},
+    {bis:30, w:[260,300], de:"12 bis 13 %", en:"12 to 13%"},
+    {bis:54, w:[300,330], de:"etwa 13 %", en:"about 13%"},
+    {bis:80, w:[320,360], de:"13 bis 14 %", en:"13 to 14%"},
+    {bis:1e9, w:[340,380], de:"14 % oder mehr", en:"14% or more"}
+  ];
+  var OO = {de:"Tipo 00", en:"Tipo 00"}, BROT = {de:"Type 550 oder Tipo 0", en:"Bread flour"};
+  var OEL = {de:"Olivenöl", en:"Olive oil"};
+  var SALAMI = {b:"salami", de:"Scharfe Salami", en:"Pepperoni", g:[30,40], tde:"In dünnen Scheiben auf den Käse.", ten:"Thin slices on top of the cheese."};
+  var ZUTAT = {
+    neapel:{mehl:OO, kl:["Margherita", "Margherita"], vor:["Pilze, Kochschinken, Sardellen", "Mushrooms, ham, anchovies"], nach:["Rucola, roher Schinken", "Arugula, prosciutto"], belag:[
+      {b:"tomate", de:"San-Marzano-Tomaten", en:"San Marzano tomatoes", g:[60,80], tde:"Geschält, aus der Dose. Zerdrücken und salzen, nicht kochen.", ten:"Canned, whole peeled. Crush and salt, don’t cook."},
+      {b:"fior", de:"Fior di Latte", en:"Fior di latte", g:[80,100], tde:"Am besten die trockenere Sorte für Pizza, in Stiften (Taglio Napoli). Frische Kugeln erst gut abtropfen lassen.", ten:"Best is the drier kind made for pizza, cut into sticks (Taglio Napoli). Drain fresh balls well first."},
+      {b:"basilikum", de:"Basilikum", en:"Basil", txt:["einige Blätter","a few leaves"], tde:"Frisch, vor oder nach dem Backen.", ten:"Fresh, before or after baking."},
+      {b:"oel", de:OEL.de, en:OEL.en, g:[6,7], tde:"Vor dem Backen dünn darüberträufeln.", ten:"Drizzle lightly over the top before baking."}]},
+    rom:{mehl:OO, kl:["Margherita", "Margherita"], vor:["Zucchini, Pilze, Artischocken", "Zucchini, mushrooms, artichokes"], nach:["Pecorino, Rucola mit Bresaola, roher Schinken mit Feigen", "Pecorino, arugula with bresaola, prosciutto with figs"], belag:[
+      {b:"passata", de:"Passierte Tomaten", en:"Tomato purée (passata)", g:[60,80], tde:"Mit Salz und Olivenöl verrühren, dünn verstreichen.", ten:"Stir in salt and olive oil, spread thinly."},
+      {b:"fior", de:"Fior di Latte", en:"Fior di latte", g:[60,80], tde:"Am besten die trockenere Sorte für Pizza, in kleinen Würfeln (Taglio Roma). So bleibt der dünne Boden knusprig.", ten:"Best is the drier kind made for pizza, cut into small cubes (Taglio Roma). It keeps the thin crust crispy."},
+      {b:"basilikum", de:"Basilikum", en:"Basil", txt:["einige Blätter","a few leaves"], tde:"Frisch, vor oder nach dem Backen.", ten:"Fresh, before or after baking."}]},
+    ny:{mehl:BROT, kl:["mit Salami", "Pepperoni"], vor:["Pilze, Zwiebeln, Paprika, Salsiccia", "Mushrooms, onions, peppers, sausage"], nach:["Rucola, Chiliflocken", "Arugula, red pepper flakes"], belag:[
+      {b:"sosse", de:"Gewürzte Tomatensoße", en:"Seasoned pizza sauce", g:[70,90], tde:"Passierte Tomaten mit Knoblauch, Oregano, etwas Öl und einer Prise Zucker dick einkochen.", ten:"Simmer tomato purée with garlic, oregano, a little oil, and a pinch of sugar until thick."},
+      {b:"moz", de:"Fester Mozzarella, gerieben", en:"Low-moisture mozzarella, shredded", g:[110,130], tde:"Der trockene Block ohne Lake, oft als „Pizza-Mozzarella“ verkauft.", ten:"The firm block, not the fresh ball in water."},
+      SALAMI,
+      {b:"parmesan", de:"Parmesan", en:"Parmesan", g:[5,10], tde:"Fein gerieben nach dem Backen darüber.", ten:"Finely grated, added after baking."}]},
+    pan:{mehl:BROT, kl:["mit Salami", "Pepperoni"], vor:["Pilze, Paprika, Oliven, Jalapeños", "Mushrooms, peppers, olives, jalapeños"], nach:["Basilikum, scharfer Honig", "Basil, hot honey"], belag:[
+      {b:"sosse", de:"Gewürzte Tomatensoße", en:"Seasoned pizza sauce", g:[60,80], tde:"Passierte Tomaten mit Knoblauch und Oregano dick einkochen, sonst weicht der Teig durch.", ten:"Simmer tomato purée with garlic and oregano until thick, or the dough gets soggy."},
+      {b:"moz", de:"Fester Mozzarella, gerieben", en:"Low-moisture mozzarella, shredded", g:[120,140], tde:"Der trockene Block ohne Lake, oft als „Pizza-Mozzarella“ verkauft. Bis an den Rand streuen, dort wird er knusprig.", ten:"The firm block, not the fresh ball in water. Sprinkle it all the way to the edge, where it gets crispy."},
+      Object.assign({},SALAMI,{g:[40,50]}),
+      {b:"oel", de:OEL.de, en:OEL.en, el:[1,2], tde:"Für die Pfanne, damit der Boden knusprig wird.", ten:"For the pan, so the bottom gets crispy."}]}
+  };
   var PRE_DEFAULT = {poolish:{share:30,hyd:100}, biga:{share:30,hyd:50}};
   var KEY = "pizzarechner-v7";
   var NB = " ";
@@ -1313,6 +1406,7 @@ html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
     "Bildschirm geht wieder aus":"Screen turns off as usual",
     "Dein Handy sperrt Meldungen von Pizzaiolo. In den Handy-Einstellungen erlauben?":"Your phone blocks notifications from Pizzaiolo. Allow them in your phone settings?",
     "Öffnen":"Open",
+    "Zutaten":"Ingredients",
     "Tag":"Day",
     "Sterne":"Stars",
     "Bewertung":"Rating",
@@ -1500,6 +1594,36 @@ html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
     chev:I("<path d='M6 14.5l6-6 6 6'/>")
   };
 
+  function mehlWahl(s){
+    var h=(+s.fridgeH||0)+(+s.roomH||0), i=0;
+    while(h>MEHLE[i].bis) i++;
+    if(s.preType==="poolish") i=Math.max(i,1);
+    if(s.preType==="biga"||s.hydration>=80) i=Math.max(i,2);
+    return {m:MEHLE[i],h:h};
+  }
+  function rund(v){ var q=v<20?1:v<100?5:10; return Math.max(1,Math.round(v/q)*q); }
+  function spanne(a,b,u){ a=rund(a); b=rund(b); return nb((a===b?nf(a,0):nf(a,0)+"–"+nf(b,0))+" "+u).replace(/ /g,NB); }
+  function zutMenge(x,r,n){
+    var f=x.el?1:r.perBall/PRESETS[state.preset].weight, m=x.g||x.el, a, b;
+    if(!m) return n===1 ? zw(x.txt[0],x.txt[1]) : "";
+    a=rund(m[0]*f)*n; b=rund(m[1]*f)*n;
+    return nb((a===b?nf(a,0):nf(a,0)+"–"+nf(b,0))+" "+(x.g?"g":zw("EL","tbsp"))).replace(/ /g,NB);
+  }
+  function bild(k){ return "<svg class='zb' viewBox='0 0 48 48' fill='none' aria-hidden='true'>"+BILD[k]+"</svg>"; }
+  var mehlAuf=false;
+  function zutHtml(r){
+    var z=ZUTAT[state.preset], x=mehlWahl(state), n=r.n, mn=zw(z.mehl.de,z.mehl.en), mg=nb(g(r.tot.flour)), h;
+    var fx="<dl class='zf'>"+[[zw("Eiweiß","Protein"),zw(x.m.de,x.m.en)],[zw("W-Wert","W value"),x.m.w[0]+"–"+x.m.w[1]],[zw("Gärzeit","Fermentation"),fmtH(x.h)]].map(function(q){ return "<div><dt>"+q[0]+"</dt><dd>"+nb(q[1].charAt(0).toUpperCase()+q[1].slice(1))+"</dd></div>"; }).join("")+"</dl>";
+    var oo=z.mehl===OO, kurz=x.h<=30&&state.preType!=="biga"&&state.hydration<80; if(!oo&&!kurz) mn=zw("Tipo 0",z.mehl.en); var hin="<p class='zh'>"+nb(((oo||!kurz&&zw(1,0))?(kurz?zw("Bei kurzer Gärzeit reicht ein Tipo 00 mit weniger Eiweiß, das gibt es oft im Supermarkt.","For a short rise, a 00 with less protein is enough. Many supermarkets carry it."):zw("Starkes "+(oo?"Tipo 00":"Tipo 0")+" gibt es selten im Supermarkt, eher im Feinkostladen oder online.","Look for strong 00 pizza flour at larger supermarkets, Italian markets, or online."))+"</p><p class='zh'>":"")+zw("Der W-Wert zeigt, wie stark das Mehl ist. Er steht selten auf der Packung.","The W value shows how strong the flour is. It’s rarely on the package."))+"</p>";
+    var kopf="<h3><small>"+zw("pro Pizza","per pizza")+"</small>"+zw("Klassisch: ","Classic: ")+zw(z.kl[0],z.kl[1])+"</h3>";
+    function ges(b){ var t=n>1?zutMenge(b,r,n):""; return t ? zw("für ","for ")+n+": "+t : ""; }
+    return "<section class='zg'><div class='zi'><h3>"+zw("Mehl","Flour")+"</h3><button class='ibtn' id='mehlI' type='button' aria-label='"+zw("Tipps zum Mehl","Flour tips")+"' aria-expanded='"+mehlAuf+"'>i</button></div><div class='zk'><div class='zm'>"+bild("mehl")+"<div><b>"+mn+"</b><small>"+zw("Für den ganzen Teig","For the whole dough")+"</small></div><strong>"+mg+"</strong></div>"+fx+"</div>"+(mehlAuf?hin:"")+"</section><section class='zg'>"+kopf+"<ul class='zz'>"+
+      z.belag.map(function(b){ return "<li>"+bild(b.b)+"<b>"+zw(b.de,b.en)+"</b><span>"+zutMenge(b,r,1)+"</span><p>"+nb(zw(b.tde,b.ten))+"</p><small>"+ges(b)+"</small></li>"; }).join("")+"</ul></section><section class='zg'><h3>"+zw("Dazu passt","More toppings")+"</h3><dl class='zx'><dt>"+zw("Vor dem Backen","Before baking")+"</dt><dd>"+zw(z.vor[0],z.vor[1])+"</dd><dt>"+zw("Nach dem Backen","After baking")+"</dt><dd>"+zw(z.nach[0],z.nach[1])+"</dd></dl></section>";
+  }
+  function renderZut(r){
+    put("zutL",zutHtml(r));
+    put("zutH",tr("Zutaten")+"<small>"+tr(PRESETS[state.preset].name)+", "+r.n+NB+"×"+NB+g(r.perBall).replace(" ",NB)+"</small>");
+  }
   function rowHtml(it){
     var val = it[3] ? gYeast(it[1]) : g(it[1]);
     return "<li"+(it[4]?" class='"+it[4]+"'":"")+"><span class='n'>"+tr(it[0])+"</span><span class='d'></span><span class='v'>"+val+"</span><span class='p'>"+it[2]+"</span></li>";
@@ -1579,6 +1703,7 @@ html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
     rangeFill();
 
     last=r;
+    renderZut(r);
     renderPlan(r);
     renderEat();
     renderDock(r);
@@ -2230,7 +2355,7 @@ html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
     if(hasT && P.start<now) h="<li class='late'><p>"+zw("Der Start war "+(P.start.toDateString()===now.toDateString()?"heute":"am "+fmtWd(P.start)+", "+fmtDate(P.start)+",")+" um "+fmtClock(P.start)+" Uhr. Noch nicht angefangen? Dann eine spätere Essenszeit wählen.","The start was "+(P.start.toDateString()===now.toDateString()?"today":"on "+fmtWd(P.start)+", "+fmtDate(P.start)+",")+" at "+fmtClock(P.start)+". Not started yet? Then pick a later time to eat.")+"</p></li>";
     list.forEach(function(x){
       if(hasT && x.d.toDateString()!==day){ h+="<li class='day"+(day===null?" first":"")+(ph?" "+ph:"")+"'><div class='tb'>"+fmtDay(x.d)+"</div></li>"; day=x.d.toDateString(); }
-      h+="<li class='step "+x.ph+"'><div class='tt'>"+(hasT?fmtClock(x.d).replace(NB," ")+(glocke(x.d)?ICON.bell:""):"")+"</div><div class='tb'><h3>"+x.title+(x.sub?" <span class='chip2'>"+x.sub+"</span>":"")+"</h3><p>"+nb(x.text)+"</p></div></li>";
+      h+="<li class='step "+x.ph+"'><div class='tt'>"+(hasT?fmtClock(x.d).replace(NB," ")+(glocke(x.d)?ICON.bell:""):"")+"</div><div class='tb'><h3>"+x.title+(x.sub?" <span class='chip2'>"+x.sub+"</span>":"")+"</h3><p>"+nb(x.text)+"</p>"+(x.ph==="ph-eat"?"<button type='button' class='zlink'>"+zw("Zutaten ansehen","See ingredients")+"</button>":"")+"</div></li>";
       ph=x.ph;
     });
     put("steps",h);
@@ -2283,22 +2408,35 @@ html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
       if(q.model) m+=CH.k*act(q.T)*(q.b-q.a)/3600000;
       pts.push([q.b,m]);
     });
-    var ms=0.5; while(n*ms<m*1.05) ms*=2;
+    var y0=f1(pt+h), ms=0.5; while(n*ms<m*1.05) ms*=2;
     var top=Math.min(Tmax,Math.max(20,Tmx,m/ms*10)+2.5);
     function YM(v){ return Y(v/ms*10); }
-    var gs=f1(Y(10)-Y(20)), jh=Math.min(96,gs-2), M0=CH.segs.filter(function(q){ return q.ph!=="pre"; }), j0=X(M0[0].a), jk=CH.segs.filter(function(q){ return q.ph==="cold"; })[0], jp=Y(20)+4, jx=null, jw, jq, jr;
-    function platz(q,lo){
-      var b=jh*q*110/86, x;
-      for(x=pl+w-8-b;x>=lo;x--) if(YM(at(pts,t0+(x+b*.91-pl)/w*span))>=jp+jh*q*.92+6) return [Math.min(j0+20,(lo+x)/2),q];
-      return null;
+    var gs=f1(Y(10)-Y(20)), jh=Math.min(96,gs-2), jp=Y(20)+4, jx=pl+4, jw, jq, jb=-1e9, jv=Math.max(jh,Math.min(96,h*.36)), jl=[], ju=[], jv0=-1, jy=jp;
+    pts.forEach(function(p,k){
+      if(!k) return;
+      var xa=X(pts[k-1][0]), xb=X(p[0]), ya=YM(pts[k-1][1]), yb=YM(p[1]), c=Math.max(1,Math.ceil(Math.max(Math.abs(xb-xa),Math.abs(yb-ya))/7)), e;
+      for(e=0;e<=c;e++) jl.push([xa+(xb-xa)*e/c,ya+(yb-ya)*e/c]);
+    });
+    CH.segs.forEach(function(q,k){
+      var v=CH.segs[k-1]; ju.push([X(q.a),Y(q.T),X(q.b),Y(q.T)]); if(q.ph==="pre") jv0=X(q.b);
+      if(v&&Math.abs(Y(v.T)-Y(q.T))>.5) ju.push([X(q.a),Math.min(Y(v.T),Y(q.T)),X(q.a),Math.max(Y(v.T),Y(q.T))]);
+    });
+    ju.push([pl,YM(1),pl+w,YM(1)]);
+    function weit(l,t,r,b,x0,y0,x1,y1){ var dx=Math.max(l-x1,x0-r,0), dy=Math.max(t-y1,y0-b,0); return Math.sqrt(dx*dx+dy*dy); }
+    function lage(q,x,y){
+      var b=jv*q*110/86, l=x+b*.07, r=x+b*.93, t=y+jv*q*.08, u=y+jv*q*.94, d=1e9, e=1e9;
+      jl.forEach(function(p){ d=Math.min(d,weit(l,t,r,u,p[0],p[1],p[0],p[1])); });
+      ju.forEach(function(p){ e=Math.min(e,weit(l,t,r,u,p[0],p[1],p[2],p[3])); });
+      return q*100-(d<7?200-d*10:0)-(e<1?60:0)-(l<jv0?22:0)-(y-jp)*.2+Math.min(d,e<1?14:e,14)*1.5-(x-pl)*.02;
     }
-    function links(q,x){ return Math.min(j0+20,x+6-jh*q*.093); }
-    for(jq=1;jq>(jk?.69:.99)&&!jr;jq-=.05) jr=platz(jq,links(jq,X((jk||M0[0])[jk?"a":"b"])));
-    if(!jr&&M0[0]===CH.segs[0]) for(jq=1;jq>.54&&!jr;jq-=.05) jr=platz(jq,pl+4);
-    if(jr){ jx=jr[0]; jh*=jr[1]; }
-    jw=jh*110/86; if(jx===null) jx=Math.max(pl+4,j0-jw-12);
-    chartEl.style.setProperty("--gy",f1(Y(20))+"px"); chartEl.style.setProperty("--gh",f1(jh)+"px"); $("ballC").style.left=f1(jx)+"px";
-    var o=[], y0=f1(Y(0)), i;
+    for(jq=1;jq>.49;jq-=.05) for(var jo=Y(20)+4;jo<=y0-20-jv*jq;jo+=6){
+      if(jq*100+21-(jo-jp)*.2<=jb) break;
+      for(var jn=pl+4;jn<=pl+w-6-jv*jq*110/86;jn+=3){ var js=lage(jq,jn,jo); if(js>jb){ jb=js; jx=jn; jy=jo; jh=jv*jq; } }
+    }
+    jp=jy;
+    jw=jh*110/86;
+    chartEl.style.setProperty("--gy",f1(jp-4)+"px"); chartEl.style.setProperty("--gh",f1(jh)+"px"); $("ballC").style.left=f1(jx)+"px";
+    var o=[], i;
     o.push("<svg width='"+W+"' height='"+H+"' viewBox='0 0 "+W+" "+H+"' aria-hidden='true'>");
     o.push("<defs><pattern id='hatch' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect class='hatch' width='2.4' height='6'/></pattern></defs>");
     for(i=0;i*10<=top;i++){
@@ -2337,7 +2475,7 @@ html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
       if(ov.length) o.push("<path class='ripe over' d='"+pth(ov)+"'/>");
     }
     var rects=[[pl,yr-1,pl+w,yr+1]], names=[];
-    if(tabs()) rects.push([jx+jw*.05,jp,jx+jw*.95,Y(10)]);
+    if(tabs()) rects.push([jx+jw*.05,jp,jx+jw*.95,jp+jh]);
     CH.segs.forEach(function(q){
       if(q.ph==="mix") return;
       var x0=X(q.a), x1=X(q.b), wd=x1-x0, hs=fmtH((q.b-q.a)/3600000).replace(" ",NB), full=tr(q.name)+" "+hs;
@@ -2345,17 +2483,17 @@ html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
       if(!txt) return;
       var yT=Y(q.T), y = q.ph==="cold" && y0-yT>=17 ? yT+Math.min(16,(y0-yT)/2+4.5) : yT-8, c=(x0+x1)/2, r=txt.length*3.4;
       if(y<pt+10){ y=yT+16; if(y+4>yr && y-12<yr) y=yr+15; }
-      if(tabs() && y-11<Y(10) && y+3>Y(20) && c+r>jx && c-r<jx+jw) y=y0-8;
+      if(tabs() && y-11<jp+jh && y+3>jp && c+r>jx && c-r<jx+jw) y=y0-8;
       rects.push([c-r,y-11,c+r,y+3]);
       names.push("<text class='sl "+q.ph+"' x='"+f1(c)+"' y='"+f1(y)+"' text-anchor='middle'>"+txt+"</text>");
     });
     var wide=CH.segs.filter(function(q){ return q.model && X(q.b)-X(q.a)>90; }).sort(function(a,b){ return (b.b-b.a)-(a.b-a.a); }), spot=null;
     [0,1].some(function(u){
       return (!u||tabs())&&wide.some(function(q){
-        return (tabs()?[.88,.8,.7,.6,.5,.94,.98]:[.72,.8,.7,.6,.5]).some(function(k){
+        return (tabs()?[.88,.8,.7,.6,.5,.94,.98,.4,.3,.2,1]:[.72,.8,.7,.6,.5]).some(function(k){
           var t=q.a+(q.b-q.a)*k, x=X(t), y=u?YM(at(pts,t-36/w*span))+16:YM(at(pts,t))-9;
           if(!spot) spot=[x,y];
-          if(rects.some(function(r){ return x>r[0] && x-34<r[2] && y+3>r[1] && y-11<r[3]; })) return false;
+          if(rects.some(function(r){ return x>r[0] && x-tr("Reife").length*6.9<r[2] && y+3>r[1] && y-11<r[3]; })) return false;
           spot=[x,y]; return true;
         });
       });
@@ -3181,6 +3319,12 @@ html[lang="en"] .sk{grid-template-columns:68px minmax(0,1fr) 82px}
     f=spare();
     if(curTab==="rezept" && f>0){ n=st.querySelectorAll(".ing li").length; st.style.setProperty("--ingpad",(k?Math.min(2,Math.floor(f/2/n)):Math.min(6,2+Math.floor(f/2/n)))+"px"); }
   }
+  $("zutL").addEventListener("click",function(e){ if(e.target.closest("#mehlI")){ mehlAuf=!mehlAuf; renderZut(last); } });
+  function zutAuf(){ mehlAuf=false; renderZut(last); $("zutD").showModal(); $("zutL").focus(); $("zutL").scrollTop=0; }
+  $("zutB").addEventListener("click",zutAuf);
+  $("steps").addEventListener("click",function(e){ if(e.target.closest(".zlink")) zutAuf(); });
+  $("zutZ").addEventListener("click",function(){ $("zutD").close(); });
+  $("zutD").addEventListener("click",function(e){ if(e.target===this) this.close(); });
   $("tabbar").addEventListener("click",function(e){ var b=e.target.closest("button[data-tab]"); if(b) go(b.dataset.tab); });
   function go(t){ stopPlay(); setTab(t); window.scrollTo(0,0); fit(); chart(); if(t==="tage") tbZeig(); }
   function refit(){ if(relayout()) render(); else { fit(); chart(); } }
